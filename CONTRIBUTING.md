@@ -25,9 +25,12 @@ Open `http://localhost:4321`. The editor is at `/admin` (choose **Work with Loca
 - **Support both languages.** Text the reader sees must work in English and Indonesian.
 - **Keep the theme and the core apart.** Logic goes in `src/utils/` and `src/pages/`; markup and styles go in `src/layouts/` and `src/components/`.
 
+Using an AI coding agent? Point it to [AGENTS.md](AGENTS.md). It holds the project map and the rules above.
+
 ## Before you open a pull request
 
 ```sh
+npm test        # all tests must pass
 npm run check   # must show 0 errors
 npm run build   # must finish without errors
 ```

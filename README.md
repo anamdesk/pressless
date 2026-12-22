@@ -43,6 +43,7 @@ To edit content locally, open `http://localhost:4321/admin`, choose **Work with 
 | Command | What it does |
 |---|---|
 | `npm run dev` | Starts the dev server with live reload. |
+| `npm test` | Runs the unit tests for the core helpers. |
 | `npm run check` | Type-checks the project. |
 | `npm run build` | Builds the site to `dist/` and creates the search index. |
 | `npm run preview` | Serves the built site locally. |
@@ -79,6 +80,7 @@ Sveltia CMS can translate posts between languages, suggest edits in a chat panel
 
 - Planned work is in [ROADMAP.md](ROADMAP.md).
 - To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
+- Working with an AI coding agent? Its instructions are in [AGENTS.md](AGENTS.md).
 
 ## License
 
