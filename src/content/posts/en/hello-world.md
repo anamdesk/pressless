@@ -3,10 +3,21 @@ title: Hello World
 status: published
 date: 2026-12-20
 category: technology
-description: Pos pertama di Sveltia CMS.
+description: Your first Pressless post. A quick tour of what you can do from the editor.
+directAnswer: Pressless gives you a WordPress-style editor at /admin, while your posts are stored as Markdown in your own Git repository and published as fast static pages.
 tags: [astro, sveltia]
+faqs:
+  - question: Do I need a database or a server?
+    answer: No. Posts are Markdown files in Git, and the site is built as static pages that can be hosted for free on Cloudflare Pages.
+  - question: How do I write a new post?
+    answer: Open /admin, sign in, and click New Post. Saving publishes the change after the site rebuilds.
 ---
 
-Ini adalah isi pos pertama di **Sveltia CMS** berbasis Astro.
+Welcome to **Pressless**. This post was created as a sample, so feel free to edit or delete it from the editor at `/admin`.
 
-Selamat mencoba fitur halaman detail, arsip kategori, dan SEO Open Graph.
+Here is what you can try:
+
+- **Drafts:** set a post's status to *draft* to keep it off the site.
+- **Categories and tags:** group posts and give readers more ways to browse.
+- **Quick Answer and FAQ:** fill these in on the *SEO & AEO* tab. They show up on the page and as structured data that search engines and AI assistants can read.
+- **Two languages:** write the same post in English and Indonesian from one screen.
