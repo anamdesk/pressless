@@ -10,6 +10,7 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 - **Sign In with GitHub** on the live admin works through a `sveltia-cms-auth` worker, set with `base_url` in `public/admin/config.yml`.
 
 ### Fixed
+- The admin at `/admin` shows the Pressless name, logo and favicon instead of the Sveltia CMS defaults.
 - Theme styles now reach post cards, the Quick Answer box and pagination. Links in post cards no longer show as default blue underlined links.
 
 ### Security
