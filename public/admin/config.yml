@@ -99,7 +99,7 @@ collections:
         label: General, SEO, Analytics & Ads
         file: src/data/settings.json
         fields:
-          - { label: "Site Title", name: "siteTitle", widget: "string", default: "PressLess" }
+          - { label: "Site Title", name: "siteTitle", widget: "string", default: "Pressless" }
           - { label: "Tagline", name: "tagline", widget: "string", default: "Built with Astro & Sveltia CMS" }
           - { label: "Site Logo", name: "logo", widget: "image", required: false }
           - { label: "Default Social Share Image (OG Image)", name: "defaultOgImage", widget: "image", required: false }

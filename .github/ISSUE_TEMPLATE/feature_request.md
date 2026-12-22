@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an idea for PressLess
+about: Suggest an idea for Pressless
 labels: enhancement
 ---
 

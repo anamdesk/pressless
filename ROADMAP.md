@@ -1,13 +1,13 @@
 # Roadmap
 
-PressLess is a lean core that is easy to extend: what most blogs need is built in and can be turned on or off in **Site Settings**, and the rest comes as optional plugins (standard [Astro integrations](https://docs.astro.build/en/guides/integrations-guide/)).
+Pressless is a lean core that is easy to extend: what most blogs need is built in and can be turned on or off in **Site Settings**, and the rest comes as optional plugins (standard [Astro integrations](https://docs.astro.build/en/guides/integrations-guide/)).
 
 Want to help? Pick an item and open an issue first, so we can agree on the approach.
 
 ## Now
 
 - [ ] **Split the theme from the core:** keep the layouts and components in one theme folder that gets ready-made data, so a new theme is just a copied folder.
-- [ ] **WordPress importer:** a script that turns a WordPress export (WXR XML) into PressLess Markdown posts, pages, categories and images.
+- [ ] **WordPress importer:** a script that turns a WordPress export (WXR XML) into Pressless Markdown posts, pages, categories and images.
 
 ## Next: built-in features, each with an on/off switch
 

@@ -1,4 +1,4 @@
-# Contributing to PressLess
+# Contributing to Pressless
 
 Thanks for helping! Bug reports, ideas and pull requests are all welcome.
 

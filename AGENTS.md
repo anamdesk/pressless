@@ -1,6 +1,6 @@
-# PressLess: instructions for AI coding agents
+# Pressless: instructions for AI coding agents
 
-PressLess is a bilingual (English/Indonesian) static blog built with Astro and Sveltia CMS. Content is Markdown in Git; the CMS at `/admin` edits those files. There is no server or database.
+Pressless is a bilingual (English/Indonesian) static blog built with Astro and Sveltia CMS. Content is Markdown in Git; the CMS at `/admin` edits those files. There is no server or database.
 
 This file is the single source of instructions for every agent (Codex, Cursor, Copilot, Windsurf, Zed and others read it directly; Claude Code reads it through `CLAUDE.md`). For Gemini CLI, set `"context": { "fileName": ["AGENTS.md"] }` in `.gemini/settings.json`.
 
