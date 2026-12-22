@@ -1,6 +1,6 @@
 {
   "siteTitle": "Pressless",
-  "tagline": "Built with Astro & Sveltia CMS",
+  "tagline": "WordPress experience without servers, databases, or bloat.",
   "logo": "/logo.svg",
   "defaultOgImage": "",
   "language": "en",

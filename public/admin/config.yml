@@ -100,7 +100,7 @@ collections:
         file: src/data/settings.json
         fields:
           - { label: "Site Title", name: "siteTitle", widget: "string", default: "Pressless" }
-          - { label: "Tagline", name: "tagline", widget: "string", default: "Built with Astro & Sveltia CMS" }
+          - { label: "Tagline", name: "tagline", widget: "string", default: "WordPress experience without servers, databases, or bloat." }
           - { label: "Site Logo", name: "logo", widget: "image", required: false }
           - { label: "Default Social Share Image (OG Image)", name: "defaultOgImage", widget: "image", required: false }
           - { label: "Posts Per Page", name: "postsPerPage", widget: "number", value_type: "int", min: 1, max: 50, default: 5 }
