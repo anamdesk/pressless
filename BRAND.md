@@ -9,9 +9,9 @@ Use this guide when you make anything that carries the Pressless name: themes, d
 
 ## Tagline and story
 
-**Tagline:** WordPress experience without servers, databases, or bloat.
+**Tagline:** Publish everything. Maintain nothing.
 
-**The name:** *Press* is the publishing experience people love in WordPress: posts, drafts, categories, settings, and an editor anyone can use. *-less* is everything you no longer carry: no server, no database, no plugin updates, and no hosting bill.
+**The name:** *Press* is everything you love about publishing: posts, drafts, categories, settings, and an editor anyone can use. *-less* is everything you no longer carry: no server, no database, no plugin updates, and no hosting bill.
 
 **One-line pitch:** A fast, bilingual blog you edit in the browser. Your posts live as Markdown in your own Git repo, and your site ships as static pages, hosted for free.
 
@@ -59,4 +59,8 @@ The blue nods to WordPress and the orange to Svelte (Sveltia CMS is built with i
 
 ## WordPress trademark
 
-Pressless is not affiliated with or endorsed by the WordPress Foundation or Automattic. Say "WordPress experience" or "WordPress-style" to describe the feel; never suggest Pressless is an official WordPress product. Write "WordPress", not "WP".
+Pressless is not affiliated with or endorsed by the WordPress Foundation or Automattic.
+
+- Don't use WordPress (or any other product name) in the tagline or a headline. Pressless stands on its own.
+- Mention WordPress only in factual comparisons, such as the table in the README, or to describe the feel ("WordPress-style editor").
+- Never suggest Pressless is an official WordPress product. Write "WordPress", not "WP".

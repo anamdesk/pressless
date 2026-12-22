@@ -7,7 +7,7 @@
 
 # Pressless
 
-### WordPress experience without servers, databases, or bloat.
+### Publish everything. Maintain nothing.
 
 A fast, bilingual blog you edit in the browser. Your posts live as Markdown in your own Git repo,<br>and your site ships as static pages, hosted for free.
 
@@ -33,7 +33,7 @@ A fast, bilingual blog you edit in the browser. Your posts live as Markdown in y
 
 ## Why Pressless
 
-*Press* is the publishing experience people love in WordPress: posts, drafts, categories, settings, and an editor anyone can use. *-less* is everything you no longer carry: no server, no database, no plugin updates, and no hosting bill.
+*Press* is everything you love about publishing: posts, drafts, categories, settings, and an editor anyone can use. *-less* is everything you no longer carry: no server, no database, no plugin updates, and no hosting bill.
 
 | | WordPress | Pressless |
 |---|---|---|
