@@ -6,8 +6,17 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+### Added
+- **Sign In with GitHub** on the live admin works through a `sveltia-cms-auth` worker, set with `base_url` in `public/admin/config.yml`.
+
 ### Fixed
 - Theme styles now reach post cards, the Quick Answer box and pagination. Links in post cards no longer show as default blue underlined links.
+
+### Security
+- `.gitignore` now covers every `.env.*` file, so local secret files such as `.env.local` cannot be committed by accident.
+
+### How to upgrade
+- Deploy your own [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) worker and set `base_url` in `public/admin/config.yml` to its URL. Without your own worker, keep using **Sign In Using Access Token**.
 
 ## [0.1.0] - 2026-12-22
 
