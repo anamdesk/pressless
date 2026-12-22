@@ -1,8 +1,14 @@
 # PressLess
 
+**WordPress experience without servers, databases, or bloat.**
+
 A fast, bilingual blog you edit in the browser, with no WordPress, no database and no server to look after.
 
 PressLess is built with [Astro](https://astro.build) and [Sveltia CMS](https://github.com/sveltia/sveltia-cms). Your posts are plain Markdown files stored in your own GitHub repository. Every time you save in the editor, your host rebuilds the site as static pages.
+
+## Why PressLess
+
+*Press* is the publishing experience people love in WordPress: posts, drafts, categories, settings, and an editor anyone can use. *-less* is everything you no longer carry: no server, no database, no plugin updates, and no hosting bill. Your content is plain Markdown in your own Git repository, and your site is static pages served for free from the edge.
 
 ## Features
 
