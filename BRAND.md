@@ -43,12 +43,14 @@ The mark is a P and an L that share one stem. The bowl of the P stops short of t
 | Ink | `#1D2327` | Headings and body text |
 | Muted | `#666666` | Secondary text |
 | Border | `#E5E7EB` | Dividers |
+| Surface | `#FFFFFF`, `#F8FAFC`, `#F3F4F6` | Page background, Quick Answer box, badges |
+| Badge text | `#374151` | Text on light badges |
 
 The blue nods to WordPress and the orange to Svelte (Sveltia CMS is built with it). Both are our own values, not the official WordPress or Svelte brand colors.
 
 ## Typography
 
-- **Site and UI:** the system font stack (`system-ui, -apple-system, sans-serif`). It loads instantly, which fits "without bloat".
+- **Site and UI:** the system font stack (`system-ui, -apple-system, sans-serif`). It loads instantly, which fits "Maintain nothing".
 - **Wordmark and graphics:** [Outfit](https://fonts.google.com/specimen/Outfit) Bold, free under the SIL Open Font License.
 
 ## Voice
