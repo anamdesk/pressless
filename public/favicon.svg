@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#fff"/>
-  <svg x="10" y="10" width="44" height="44" viewBox="-18.5 -706 706 706" preserveAspectRatio="xMidYMid meet">
-    <path d="M363-257L188-257L188-379L340-379Q369-379 393-391Q417-403 431-426Q445-449 445-482Q445-514 431-537Q417-560 393-572Q369-584 340-584L188-584L188-706L363-706Q430-706 484-679Q538-652 569.5-601.5Q601-551 601-482Q601-413 569.5-362.5Q538-312 484-284.5Q430-257 363-257ZM225 0L68 0L68-706L225-706Z" fill="#21759B"/>
-    <path d="M225 0L601 0L601-138L225-138Z" fill="#FF3E00"/>
-  </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="22" fill="#fff"/>
+  <g transform="translate(10 10) scale(.8)">
+    <path d="M20 10H54A26 26 0 0 1 54 62H44V46H54A10 10 0 0 0 54 26H36V90H20Z" fill="#2271B1"/>
+    <path d="M36 74H80V90H36Z" fill="#FF3E00"/>
+  </g>
 </svg>
