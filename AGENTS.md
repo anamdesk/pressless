@@ -36,8 +36,8 @@ npm run build    # build + search index
 - **Add reader-facing text:** provide English and Indonesian. The EN and ID route files are near-copies (`src/pages/X` and `src/pages/id/X`): change both.
 - **Build a URL or filter by language:** use `parseEntryId`, `localePrefix` and `getLivePosts`. Do not re-implement them.
 - **Change core logic in `src/utils/`:** add or update a case in the matching `*.test.ts`. `getLivePosts` needs `astro:content`, so it is checked by the build, not by unit tests.
-- **Write text that carries the Pressless name** (pages, README, sample content, UI copy): follow [BRAND.md](BRAND.md). Spell it `Pressless`, use the official tagline "Publish everything. Maintain nothing.", and use the brand colors from BRAND.md instead of inventing new ones.
-- **Make a release:** follow the checklist in [RELEASING.md](RELEASING.md) step by step.
+- **Write text that carries the Pressless name** (pages, README, sample content, UI copy): follow [BRAND.md](.github/BRAND.md). Spell it `Pressless`, use the official tagline "Publish everything. Maintain nothing.", and use the brand colors from BRAND.md instead of inventing new ones.
+- **Make a release:** follow the checklist in [RELEASING.md](.github/RELEASING.md) step by step.
 
 ## Git workflow
 

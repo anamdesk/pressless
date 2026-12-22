@@ -20,7 +20,7 @@ A fast, bilingual blog you edit in the browser. Your posts live as Markdown in y
 **[Use this template](https://github.com/anamdesk/pressless/generate)** ·
 [Quick start](#quick-start-no-coding-needed) ·
 [Features](#features) ·
-[Roadmap](ROADMAP.md) ·
+[Roadmap](.github/ROADMAP.md) ·
 [Contributing](CONTRIBUTING.md)
 
 <br>
@@ -56,7 +56,7 @@ A fast, bilingual blog you edit in the browser. Your posts live as Markdown in y
 | 💬 **Comments** | [Giscus](https://giscus.app), powered by GitHub Discussions. |
 | 📮 **Contact form** | [Web3Forms](https://web3forms.com), with no backend. |
 | 📈 **Analytics and ads** | GA4, Google Tag Manager, AdSense and `ads.txt`, all set from the editor. |
-| 🗓️ **Drafts and scheduling** | A post goes live only when it is published and its date has passed ([automatic rebuilds](ROADMAP.md) are planned). |
+| 🗓️ **Drafts and scheduling** | A post goes live only when it is published and its date has passed ([automatic rebuilds](.github/ROADMAP.md) are planned). |
 | 🤖 **AI in the editor** | Translate posts, draft text and write alt text with your own AI key ([details](#ai-features-in-the-editor)). |
 
 ## Quick start (no coding needed)
@@ -123,10 +123,10 @@ Sveltia CMS can translate posts between languages, suggest edits in a chat panel
 
 ## Roadmap and contributing
 
-- Planned work is in [ROADMAP.md](ROADMAP.md), and what changed in each version is in [CHANGELOG.md](CHANGELOG.md).
-- To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md). Branching and releases are described in [RELEASING.md](RELEASING.md).
+- Planned work is in [ROADMAP.md](.github/ROADMAP.md), and what changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+- To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md). Branching and releases are described in [RELEASING.md](.github/RELEASING.md).
 - Working with an AI coding agent? Its instructions are in [AGENTS.md](AGENTS.md).
-- Making something with the Pressless name or logo? See [BRAND.md](BRAND.md).
+- Making something with the Pressless name or logo? See [BRAND.md](.github/BRAND.md).
 - Found a security problem? Please report it privately, as described in [SECURITY.md](SECURITY.md).
 
 ## License

@@ -6,7 +6,7 @@ Thanks for helping! Bug reports, ideas and pull requests are all welcome.
 
 - **Bug:** open an issue with the steps to reproduce it.
 - **Security problem:** do not open a public issue. Follow [SECURITY.md](SECURITY.md).
-- **New feature:** open an issue first, or pick an item from the [roadmap](ROADMAP.md), so we can agree on the approach before you write code.
+- **New feature:** open an issue first, or pick an item from the [roadmap](.github/ROADMAP.md), so we can agree on the approach before you write code.
 
 ## Set up
 
@@ -30,7 +30,7 @@ Using an AI coding agent? Point it to [AGENTS.md](AGENTS.md). It holds the proje
 
 ## Branches
 
-Create a short-lived branch from `main` and open a pull request back into it. Name it by type: `feat/...`, `fix/...`, `docs/...` or `chore/...` (for example `feat/reading-time`). Pull requests are squash merged. More in [RELEASING.md](RELEASING.md).
+Create a short-lived branch from `main` and open a pull request back into it. Name it by type: `feat/...`, `fix/...`, `docs/...` or `chore/...` (for example `feat/reading-time`). Pull requests are squash merged. More in [RELEASING.md](.github/RELEASING.md).
 
 ## Before you open a pull request
 
