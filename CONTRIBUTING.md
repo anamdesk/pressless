@@ -27,6 +27,10 @@ Open `http://localhost:4321`. The editor is at `/admin` (choose **Work with Loca
 
 Using an AI coding agent? Point it to [AGENTS.md](AGENTS.md). It holds the project map and the rules above.
 
+## Branches
+
+Create a short-lived branch from `main` and open a pull request back into it. Name it by type: `feat/...`, `fix/...`, `docs/...` or `chore/...` (for example `feat/reading-time`). Pull requests are squash merged. More in [RELEASING.md](RELEASING.md).
+
 ## Before you open a pull request
 
 ```sh

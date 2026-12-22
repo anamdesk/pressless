@@ -1,0 +1,32 @@
+# Changelog
+
+All notable changes to Pressless are listed here. Versions follow [Semantic Versioning](https://semver.org), and this file follows [Keep a Changelog](https://keepachangelog.com).
+
+**Using Pressless from the template?** Your site is a copy, so it does not update on its own. Each release with changes you need lists them under **How to upgrade**.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-22
+
+First public release.
+
+### Added
+- Bilingual blog (English and Indonesian) built with Astro, with `hreflang` tags and a language switcher.
+- Sveltia CMS editor at `/admin` for posts, pages, categories and Site Settings.
+- Drafts and future-dated posts that stay hidden until their date has passed (the site must be rebuilt after that date).
+- SEO, AEO and GEO: Article and FAQ schema, a Quick Answer field, Open Graph tags, sitemap, RSS, `robots.txt`, `llms.txt`.
+- Full-text search with Pagefind.
+- Giscus comments, a Web3Forms contact form, and GA4, Google Tag Manager, AdSense and `ads.txt` settings.
+- Custom menu items per language.
+- Pagination for both languages.
+- Pressless logo, favicon and dark logo.
+- README, BRAND, ROADMAP, CONTRIBUTING, RELEASING and AGENTS guides; issue and pull request templates; CI that runs tests, type check and build.
+- Unit tests for the language helpers (`npm test`).
+
+### Security
+- Sveltia CMS is pinned to 5.17.0 with a Subresource Integrity hash.
+- JSON-LD output escapes `<`, so text such as `</script>` in a title cannot inject a script.
+- Site-wide `nosniff` and `Referrer-Policy` headers; `/admin` is `noindex` and cannot be framed (Cloudflare Pages and Netlify).
+
+[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/anamdesk/pressless/releases/tag/v0.1.0

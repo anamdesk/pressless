@@ -123,8 +123,8 @@ Sveltia CMS can translate posts between languages, suggest edits in a chat panel
 
 ## Roadmap and contributing
 
-- Planned work is in [ROADMAP.md](ROADMAP.md).
-- To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
+- Planned work is in [ROADMAP.md](ROADMAP.md), and what changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+- To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md). Branching and releases are described in [RELEASING.md](RELEASING.md).
 - Working with an AI coding agent? Its instructions are in [AGENTS.md](AGENTS.md).
 - Making something with the Pressless name or logo? See [BRAND.md](BRAND.md).
 
