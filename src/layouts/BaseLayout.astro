@@ -117,7 +117,8 @@ const defaultWebSiteSchema = {
     <meta name="twitter:description" content={description} />
     {ogImageURL && <meta name="twitter:image" content={ogImageURL} />}
 
-    <script type="application/ld+json" set:html={JSON.stringify(schema || defaultWebSiteSchema)} />
+    <!-- escape < so text like </script> in a title cannot end the JSON-LD block -->
+    <script type="application/ld+json" set:html={JSON.stringify(schema || defaultWebSiteSchema).replace(/</g, '\\u003c')} />
 
     <!-- Custom Head Scripts (Meta Pixel, Bing, Third-Party Ads) -->
     {settings.customHeadScripts && <Fragment set:html={settings.customHeadScripts} />}
