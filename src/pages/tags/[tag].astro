@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLivePosts } from '../../utils/posts';
+import { localePrefix, parseEntryId } from '../../utils/i18n';
+
+export async function getStaticPaths() {
+  const allPosts = await getLivePosts();
+  const uniqueTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))];
+
+  return uniqueTags.map((tag) => {
+    const filteredPosts = allPosts.filter((post) => post.data.tags?.includes(tag));
+    return {
+      params: { tag },
+      props: { tag, posts: filteredPosts },
+    };
+  });
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`Tag: #${tag}`} description={`Articles tagged with #${tag}`} disableAlternates={true}>
+  <h1 style="margin-top: 0;">Tag: #{tag}</h1>
+
+  {posts.map((post) => {
+    const { lang, slug } = parseEntryId(post.id);
+    const summary = post.data.description || post.data.directAnswer;
+    return (
+      <article style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);">
+        <h2 style="margin: 0 0 0.25rem 0;">
+          <a href={`${localePrefix(lang)}/posts/${slug}`}>{post.data.title}</a>
+        </h2>
+        <small style="color: var(--muted);">
+          {post.data.date.toLocaleDateString('en-US', { dateStyle: 'medium' })}
+        </small>
+        {summary && <p>{summary}</p>}
+      </article>
+    );
+  })}
+
+  <p style="margin-top: 2rem;">
+    <a href="/">← Back to Home</a>
+  </p>
+</BaseLayout>

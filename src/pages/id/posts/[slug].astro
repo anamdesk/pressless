@@ -1,0 +1,17 @@
+---
+import PostDetail from '../../../components/PostDetail.astro';
+import { getLivePosts } from '../../../utils/posts';
+import { parseEntryId } from '../../../utils/i18n';
+
+export async function getStaticPaths() {
+  const posts = await getLivePosts('id');
+  return posts.map((post) => ({
+    params: { slug: parseEntryId(post.id).slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<PostDetail post={post} lang="id" />

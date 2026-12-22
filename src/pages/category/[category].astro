@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLivePosts } from '../../utils/posts';
+import { parseEntryId } from '../../utils/i18n';
+
+export async function getStaticPaths() {
+  const categories = await getCollection('categories', ({ id }) => parseEntryId(id).lang === 'en');
+  const posts = await getLivePosts('en');
+
+  return categories.map((cat) => {
+    const slug = parseEntryId(cat.id).slug;
+    return {
+      params: { category: slug },
+      props: { category: cat, posts: posts.filter((p) => p.data.category === slug) },
+    };
+  });
+}
+
+const { category, posts } = Astro.props;
+---
+
+<BaseLayout lang="en" disableAlternates={true} title={`Category: ${category.data.title}`}>
+  <h1 style="margin-top: 0;">Category: {category.data.title}</h1>
+  {posts.map((post) => {
+    const { slug } = parseEntryId(post.id);
+    return (
+      <article style="margin-bottom: 1.5rem;">
+        <h2><a href={`/posts/${slug}`}>{post.data.title}</a></h2>
+      </article>
+    );
+  })}
+</BaseLayout>

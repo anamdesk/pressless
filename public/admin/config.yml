@@ -1,0 +1,136 @@
+backend:
+  name: github
+  repo: anamdesk/pressless
+  branch: main
+
+media_folder: public/images
+public_folder: /images
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+i18n:
+  structure: multiple_folders
+  locales: [en, id]
+  default_locale: en
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: src/content/posts
+    media_folder: src/assets/images
+    public_folder: ../../../assets/images
+    create: true
+    i18n: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{status}} ({{date}})"
+    field_groups:
+      - name: content_tab
+        label: Content
+        fields:
+          - { label: "Title", name: "title", widget: "string", i18n: true }
+          - { label: "Featured Image", name: "thumbnail", widget: "image", required: false, i18n: duplicate }
+          - { label: "Content", name: "body", widget: "markdown", i18n: true }
+      - name: seo_aeo_tab
+        label: SEO & AEO
+        fields:
+          - { label: "Meta Description (SEO)", name: "description", widget: "text", required: false, i18n: true }
+          - label: "Direct Answer / Key Summary (AEO & GEO)"
+            name: "directAnswer"
+            widget: "text"
+            required: false
+            i18n: true
+          - label: "FAQ Items (AEO Schema)"
+            name: "faqs"
+            widget: "list"
+            required: false
+            i18n: true
+            fields:
+              - { label: "Question", name: "question", widget: "string" }
+              - { label: "Answer", name: "answer", widget: "text" }
+      - name: publish_tab
+        label: Publishing & Taxonomy
+        fields:
+          - { label: "Status", name: "status", widget: "select", options: ["published", "draft"], default: "published", i18n: duplicate }
+          - { label: "Publish Date", name: "date", widget: "datetime", i18n: duplicate }
+          - { label: "Updated Date", name: "updatedDate", widget: "datetime", required: false, i18n: duplicate }
+          - { label: "Author", name: "author", widget: "string", default: "Admin", i18n: duplicate }
+          - label: "Category"
+            name: "category"
+            widget: "relation"
+            collection: "categories"
+            search_fields: ["title"]
+            value_field: "{{slug}}"
+            display_fields: ["title"]
+            required: false
+            i18n: duplicate
+          - { label: "Tags", name: "tags", widget: "list", required: false, i18n: true }
+
+  - name: categories
+    label: Categories
+    label_singular: Category
+    folder: src/content/categories
+    create: true
+    i18n: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Category Name", name: "title", widget: "string", i18n: true }
+      - { label: "Description", name: "description", widget: "text", required: false, i18n: true }
+
+  - name: pages
+    label: Pages
+    label_singular: Page
+    folder: src/content/pages
+    create: true
+    i18n: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Page Title", name: "title", widget: "string", i18n: true }
+      - { label: "Show in Navigation", name: "showInNav", widget: "boolean", default: true, i18n: duplicate }
+      - { label: "Enable Contact Form on This Page", name: "enableContactForm", widget: "boolean", default: false, i18n: duplicate }
+      - { label: "Content", name: "body", widget: "markdown", i18n: true }
+
+  - name: settings
+    label: Site Settings
+    files:
+      - name: general
+        label: General, SEO, Analytics & Ads
+        file: src/data/settings.json
+        fields:
+          - { label: "Site Title", name: "siteTitle", widget: "string", default: "Sveltia Astro" }
+          - { label: "Tagline", name: "tagline", widget: "string", default: "Built with Astro & Sveltia CMS" }
+          - { label: "Site Logo", name: "logo", widget: "image", required: false }
+          - { label: "Default Social Share Image (OG Image)", name: "defaultOgImage", widget: "image", required: false }
+          - { label: "Posts Per Page", name: "postsPerPage", widget: "number", value_type: "int", min: 1, max: 50, default: 5 }
+          - { label: "Footer Copyright Text", name: "footerText", widget: "string", default: "© 2026 All Rights Reserved" }
+          - label: "Navigation Menu (Optional Override)"
+            name: "navItems"
+            widget: "list"
+            required: false
+            hint: "Leave empty to auto-list pages with Show in Navigation enabled."
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "URL", name: "url", widget: "string", hint: "Internal path (e.g. /about) or external URL (https://...)" }
+              - { label: "Open in New Tab", name: "external", widget: "boolean", default: false }
+          - label: "Social Media Links"
+            name: "socialLinks"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Platform Name", name: "platform", widget: "string" }
+              - { label: "Profile URL", name: "url", widget: "string" }
+          - { label: "Google Search Console Verification Code", name: "googleVerification", widget: "string", required: false, hint: "Content value only from Google meta tag." }
+          - { label: "Google Analytics 4 Measurement ID", name: "gaMeasurementId", widget: "string", required: false, hint: "Format: G-XXXXXXXXXX" }
+          - { label: "Google Tag Manager ID", name: "gtmId", widget: "string", required: false, hint: "Format: GTM-XXXXXXX (manage GA4, Meta Pixel, TikTok Pixel, Google Ads via GTM)" }
+          - { label: "Google AdSense Client ID", name: "adsenseClientId", widget: "string", required: false, hint: "Format: ca-pub-XXXXXXXXXXXXXXXX" }
+          - { label: "ads.txt Content", name: "adsTxtContent", widget: "text", required: false, hint: "Example: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0" }
+          - { label: "Custom Head Scripts (Meta Pixel, Bing, Verification, etc.)", name: "customHeadScripts", widget: "text", required: false }
+          - { label: "Custom Body Footer Scripts", name: "customBodyScripts", widget: "text", required: false }
+          - { label: "Web3Forms Access Key (Contact Page)", name: "web3formsKey", widget: "string", required: false }
+          - { label: "Enable Comments (Giscus)", name: "enableComments", widget: "boolean", default: false }
+          - { label: "Giscus Repo", name: "giscusRepo", widget: "string", required: false, default: "anamdesk/pressless" }
+          - { label: "Giscus Repo ID", name: "giscusRepoId", widget: "string", required: false }
+          - { label: "Giscus Category", name: "giscusCategory", widget: "string", required: false, default: "Announcements" }
+          - { label: "Giscus Category ID", name: "giscusCategoryId", widget: "string", required: false }

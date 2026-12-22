@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getLivePosts } from '../../utils/posts';
+import settings from '../../data/settings.json';
+
+const PAGE_SIZE = settings.postsPerPage || 5;
+const allPosts = await getLivePosts('id');
+const posts = allPosts.slice(0, PAGE_SIZE);
+const hasNextPage = allPosts.length > PAGE_SIZE;
+---
+
+<BaseLayout lang="id" title="Artikel Terbaru">
+  <h1 style="margin-top: 0;">Artikel Terbaru</h1>
+
+  {posts.length === 0 ? (
+    <p>Belum ada artikel yang diterbitkan. Buat di <a href="/admin/index.html">/admin/index.html</a>.</p>
+  ) : (
+    <>
+      {posts.map((post) => <PostCard post={post} lang="id" />)}
+
+      {hasNextPage && (
+        <nav class="pagination" aria-label="Pagination">
+          <span></span>
+          <a href="/id/page/2" class="badge">Lebih Lama →</a>
+        </nav>
+      )}
+    </>
+  )}
+</BaseLayout>

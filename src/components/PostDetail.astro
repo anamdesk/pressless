@@ -1,0 +1,168 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLivePosts } from '../utils/posts';
+import { localePrefix, parseEntryId, type Locale } from '../utils/i18n';
+import settings from '../data/settings.json';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  lang: Locale;
+}
+
+const { post, lang } = Astro.props;
+const { slug } = parseEntryId(post.id);
+const prefix = localePrefix(lang);
+const isId = lang === 'id';
+const { Content } = await render(post);
+const postUrl = new URL(`${prefix}/posts/${slug}`, Astro.site).href;
+const imageUrl = post.data.thumbnail ? new URL(post.data.thumbnail.src, Astro.site).href : undefined;
+
+const allLangPosts = await getLivePosts(lang);
+const relatedPosts = allLangPosts
+  .filter((p) => {
+    if (p.id === post.id) return false;
+    const sameCategory = post.data.category && p.data.category === post.data.category;
+    const sharedTag = post.data.tags?.some((t) => p.data.tags?.includes(t));
+    return sameCategory || sharedTag;
+  })
+  .slice(0, 3);
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.data.title,
+    description: post.data.description || post.data.directAnswer || '',
+    datePublished: post.data.date.toISOString(),
+    dateModified: (post.data.updatedDate || post.data.date).toISOString(),
+    author: { '@type': 'Person', name: post.data.author },
+    inLanguage: lang,
+    mainEntityOfPage: postUrl,
+    ...(imageUrl ? { image: imageUrl } : {}),
+  },
+];
+
+if (post.data.faqs && post.data.faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: post.data.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  });
+}
+
+const showGiscus =
+  settings.enableComments &&
+  settings.giscusRepo &&
+  settings.giscusRepoId &&
+  settings.giscusCategory &&
+  settings.giscusCategoryId;
+---
+
+<BaseLayout
+  lang={lang}
+  disableAlternates={true}
+  title={post.data.title}
+  description={post.data.description || post.data.directAnswer}
+  image={post.data.thumbnail?.src}
+  schema={schemas}
+>
+  <article data-pagefind-body>
+    <h1 style="margin: 0 0 0.5rem 0;">{post.data.title}</h1>
+    <div style="font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem;">
+      {isId ? 'Oleh' : 'By'} <strong>{post.data.author}</strong> ·
+      <time datetime={post.data.date.toISOString()}>
+        {post.data.date.toLocaleDateString(isId ? 'id-ID' : 'en-US', { dateStyle: 'long' })}
+      </time>
+      {post.data.category && (
+        <>
+          {' · '}
+          <a href={`${prefix}/category/${post.data.category}`} class="badge">{post.data.category}</a>
+        </>
+      )}
+    </div>
+    {post.data.directAnswer && (
+      <aside class="direct-answer">
+        <strong>{isId ? 'Ringkasan Cepat:' : 'Quick Answer:'}</strong> {post.data.directAnswer}
+      </aside>
+    )}
+    {post.data.thumbnail && (
+      <Image
+        src={post.data.thumbnail}
+        alt={post.data.title}
+        format="webp"
+        loading="eager"
+        decoding="async"
+        style="margin-bottom: 1.5rem;"
+      />
+    )}
+    <Content />
+    {post.data.faqs && post.data.faqs.length > 0 && (
+      <section style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+        <h2 style="margin-top: 0;">{isId ? 'Pertanyaan Umum (FAQ)' : 'Frequently Asked Questions'}</h2>
+        {post.data.faqs.map((faq) => (
+          <details style="margin-bottom: 0.75rem;">
+            <summary style="cursor: pointer; font-weight: 600;">{faq.question}</summary>
+            <p style="margin: 0.5rem 0 0 0; color: var(--muted);">{faq.answer}</p>
+          </details>
+        ))}
+      </section>
+    )}
+    {post.data.tags && post.data.tags.length > 0 && (
+      <div data-pagefind-ignore style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+        <strong>{isId ? 'Tag: ' : 'Tags: '}</strong>
+        {post.data.tags.map((tag) => (
+          <a href={`/tags/${tag}`} class="badge" style="margin-right: 0.35rem;">#{tag}</a>
+        ))}
+      </div>
+    )}
+  </article>
+
+  {relatedPosts.length > 0 && (
+    <section style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+      <h2 style="margin-top: 0;">{isId ? 'Artikel Terkait' : 'Related Posts'}</h2>
+      <ul style="padding-left: 1.25rem; margin: 0;">
+        {relatedPosts.map((rel) => {
+          const { slug: relSlug } = parseEntryId(rel.id);
+          return (
+            <li style="margin-bottom: 0.4rem;">
+              <a href={`${prefix}/posts/${relSlug}`}>{rel.data.title}</a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
+
+  {showGiscus && (
+    <section style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+      <h2 style="margin-top: 0;">{isId ? 'Komentar' : 'Comments'}</h2>
+      <script
+        is:inline
+        src="https://giscus.app/client.js"
+        data-repo={settings.giscusRepo}
+        data-repo-id={settings.giscusRepoId}
+        data-category={settings.giscusCategory}
+        data-category-id={settings.giscusCategoryId}
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="light"
+        data-lang={lang}
+        crossorigin="anonymous"
+        async
+      ></script>
+    </section>
+  )}
+
+  <p style="margin-top: 2rem;">
+    <a href={prefix || '/'}>{isId ? '← Kembali ke Beranda' : '← Back to all posts'}</a>
+  </p>
+</BaseLayout>

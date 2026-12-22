@@ -1,0 +1,276 @@
+---
+import { getCollection } from 'astro:content';
+import settings from '../data/settings.json';
+import { DEFAULT_LOCALE, LOCALES, localePrefix, parseEntryId, type Locale } from '../utils/i18n';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  lang?: Locale;
+  disableAlternates?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = settings.tagline,
+  image = settings.defaultOgImage || settings.logo || '',
+  lang = DEFAULT_LOCALE,
+  disableAlternates = false,
+  schema,
+} = Astro.props;
+
+const prefix = localePrefix(lang);
+const pageTitle = title ? `${title} | ${settings.siteTitle}` : settings.siteTitle;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = image ? new URL(image, Astro.site).href : '';
+
+// Hitung path tanpa prefiks bahasa untuk switcher & hreflang
+const cleanPath = Astro.url.pathname.replace(/^\/id(?=\/|$)/, '') || '/';
+
+const navItems: { label: string; url: string; external?: boolean }[] = settings.navItems || [];
+const socialLinks: { platform: string; url: string }[] = settings.socialLinks || [];
+const allPages = await getCollection('pages', ({ id, data }) => data.showInNav && parseEntryId(id).lang === lang);
+const allCategories = await getCollection('categories', ({ id }) => parseEntryId(id).lang === lang);
+
+const defaultWebSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: settings.siteTitle,
+  description: settings.tagline,
+  inLanguage: lang,
+  url: Astro.site?.href,
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL.href} />
+    <link rel="alternate" type="application/rss+xml" title={settings.siteTitle} href="/rss.xml" />
+
+    <!-- Hreflang SEO untuk Multibahasa -->
+    {!disableAlternates && (
+      <>
+        {LOCALES.map((loc) => {
+          const altPath = loc === DEFAULT_LOCALE ? cleanPath : `/${loc}${cleanPath === '/' ? '' : cleanPath}`;
+          return <link rel="alternate" hreflang={loc} href={new URL(altPath, Astro.site).href} />;
+        })}
+        <link rel="alternate" hreflang="x-default" href={new URL(cleanPath, Astro.site).href} />
+      </>
+    )}
+
+    <!-- Google Search Console Verification -->
+    {settings.googleVerification && (
+      <meta name="google-site-verification" content={settings.googleVerification} />
+    )}
+
+    <!-- Google Tag Manager (Head) -->
+    {settings.gtmId && (
+      <script is:inline define:vars={{ gtmId: settings.gtmId }}>
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer',gtmId);
+      </script>
+    )}
+
+    <!-- Google Analytics 4 (gtag.js) -->
+    {settings.gaMeasurementId && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${settings.gaMeasurementId}`}></script>
+        <script is:inline define:vars={{ gaId: settings.gaMeasurementId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', gaId);
+        </script>
+      </>
+    )}
+
+    <!-- Google AdSense -->
+    {settings.adsenseClientId && (
+      <script
+        is:inline
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${settings.adsenseClientId}`}
+        crossorigin="anonymous"
+      ></script>
+    )}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {ogImageURL && <meta property="og:image" content={ogImageURL} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImageURL && <meta name="twitter:image" content={ogImageURL} />}
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema || defaultWebSiteSchema)} />
+
+    <!-- Custom Head Scripts (Meta Pixel, Bing, Third-Party Ads) -->
+    {settings.customHeadScripts && <Fragment set:html={settings.customHeadScripts} />}
+
+    <style>
+      :root {
+        --bg: #ffffff;
+        --text: #1a1a1a;
+        --muted: #666666;
+        --border: #e5e7eb;
+        --accent: #2563eb;
+        --callout: #f8fafc;
+      }
+      body {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 1.5rem;
+        font-family: system-ui, -apple-system, sans-serif;
+        line-height: 1.7;
+        color: var(--text);
+        background: var(--bg);
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 2rem;
+      }
+      .brand { display: flex; align-items: center; gap: 0.75rem; color: inherit; text-decoration: none; }
+      .brand img { height: 40px; width: auto; border-radius: 6px; }
+      nav { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center; }
+      .badge {
+        display: inline-block;
+        background: #f3f4f6;
+        color: #374151;
+        padding: 0.15rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+      }
+      .direct-answer {
+        background: var(--callout);
+        border-left: 4px solid var(--accent);
+        padding: 1rem 1.25rem;
+        border-radius: 6px;
+        margin-bottom: 1.5rem;
+      }
+      .pagination {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 2rem;
+        padding-top: 1rem;
+      }
+      img { max-width: 100%; height: auto; border-radius: 8px; }
+      footer {
+        margin-top: 4rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    {settings.gtmId && (
+      <noscript>
+        <iframe
+          src={`https://www.googletagmanager.com/ns.html?id=${settings.gtmId}`}
+          height="0"
+          width="0"
+          style="display:none;visibility:hidden"
+        ></iframe>
+      </noscript>
+    )}
+
+    <header>
+      <div>
+        <a href={prefix || '/'} class="brand">
+          {settings.logo && <img src={settings.logo} alt={settings.siteTitle} />}
+          <div>
+            <strong style="font-size: 1.35rem; display: block; line-height: 1.2;">{settings.siteTitle}</strong>
+            <span style="font-size: 0.9rem; color: var(--muted);">{settings.tagline}</span>
+          </div>
+        </a>
+      </div>
+
+      <nav>
+        <a href={prefix || '/'}>{lang === 'id' ? 'Beranda' : 'Home'}</a>
+        {navItems.length > 0
+          ? navItems.map((item) => (
+              <a
+                href={item.url}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          : allPages.map((page) => {
+              const { slug } = parseEntryId(page.id);
+              return <a href={`${prefix}/${slug}`}>{page.data.title}</a>;
+            })}
+        <a href="/search">{lang === 'id' ? 'Cari' : 'Search'}</a>
+        <span style="border-left: 1px solid var(--border); padding-left: 0.6rem; font-size: 0.85rem;">
+          <a href={disableAlternates ? '/' : cleanPath} style={lang === 'en' ? 'font-weight: 700;' : ''}>EN</a> |{' '}
+          <a href={disableAlternates ? '/id' : `/id${cleanPath === '/' ? '' : cleanPath}`} style={lang === 'id' ? 'font-weight: 700;' : ''}>ID</a>
+        </span>
+        <a href="/admin/index.html" class="badge">Admin →</a>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      {allCategories.length > 0 && (
+        <div style="margin-bottom: 0.75rem;">
+          <strong>{lang === 'id' ? 'Kategori: ' : 'Categories: '}</strong>
+          {allCategories.map((cat, idx) => {
+            const { slug } = parseEntryId(cat.id);
+            return (
+              <>
+                <a href={`${prefix}/category/${slug}`}>{cat.data.title}</a>
+                {idx < allCategories.length - 1 && ' · '}
+              </>
+            );
+          })}
+        </div>
+      )}
+      {socialLinks.length > 0 && (
+        <div style="margin-bottom: 0.75rem;">
+          <strong>Follow: </strong>
+          {socialLinks.map((item, idx) => (
+            <>
+              <a href={item.url} target="_blank" rel="noopener noreferrer">{item.platform}</a>
+              {idx < socialLinks.length - 1 && ' · '}
+            </>
+          ))}
+        </div>
+      )}
+      <div>
+        {settings.footerText} · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap-index.xml">Sitemap</a>
+      </div>
+    </footer>
+
+    <!-- Custom Body Footer Scripts -->
+    {settings.customBodyScripts && <Fragment set:html={settings.customBodyScripts} />}
+  </body>
+</html>
