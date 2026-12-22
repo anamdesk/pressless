@@ -6,6 +6,8 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-22
+
 ### Added
 - Step-by-step setup guide for Cloudflare Pages and GitHub, in English and Indonesian (`docs/setup-cloudflare.md`, `docs/setup-cloudflare.id.md`), linked from the README.
 
@@ -49,6 +51,7 @@ First public release.
 - JSON-LD output escapes `<`, so text such as `</script>` in a title cannot inject a script.
 - Site-wide `nosniff` and `Referrer-Policy` headers; `/admin` is `noindex` and cannot be framed (Cloudflare Pages and Netlify).
 
-[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/anamdesk/pressless/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/anamdesk/pressless/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/anamdesk/pressless/releases/tag/v0.1.0
