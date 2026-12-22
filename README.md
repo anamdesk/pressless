@@ -39,11 +39,11 @@ A fast, bilingual blog you edit in the browser. Your posts live as Markdown in y
 |---|---|---|
 | Hosting | Server with PHP and MySQL | Static files on any free static host: Cloudflare Pages, Netlify, Vercel or GitHub Pages |
 | Database | Required | None: content is Markdown in Git |
-| Updates and security patches | Core, themes and plugins | Nothing running to patch |
+| Updates and security patches | Core, themes and plugins | No server software to patch |
 | Backups | A plugin or your host | Every change is a Git commit |
 | SEO schema, FAQ, `llms.txt` | Extra plugins | Built in |
-| Two languages | Paid plugin | Built in (English and Indonesian) |
-| Editor | WP Admin | Sveltia CMS at `/admin` |
+| Two languages | A plugin (WPML is paid) | Built in (English and Indonesian) |
+| Editor | WordPress admin | Sveltia CMS at `/admin` |
 
 ## Features
 
@@ -130,6 +130,8 @@ Sveltia CMS can translate posts between languages, suggest edits in a chat panel
 ## License
 
 [MIT](LICENSE) © 2026 Mas Anam
+
+Pressless is not affiliated with or endorsed by the WordPress Foundation or Automattic. WordPress is a trademark of the WordPress Foundation.
 
 <div align="center">
 <br>
