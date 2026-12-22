@@ -123,7 +123,8 @@ const defaultWebSiteSchema = {
     <!-- Custom Head Scripts (Meta Pixel, Bing, Third-Party Ads) -->
     {settings.customHeadScripts && <Fragment set:html={settings.customHeadScripts} />}
 
-    <style>
+    <!-- global: these rules style links, Quick Answer boxes and pagination rendered by child components -->
+    <style is:global>
       :root {
         --bg: #ffffff;
         --text: #1D2327;
