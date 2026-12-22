@@ -7,11 +7,18 @@ category: general
 tags:
   - astro
   - sveltia-cms
-description: Pelajari bagaimana situs ini dibangun menggunakan Astro dan dikelola dengan Sveltia CMS.
-directAnswer: Pressless menggabungkan kecepatan static site generation Astro dengan Sveltia CMS berbasis Git serta optimasi SEO, GEO, dan AEO bawaan.
+description: Pos pertamamu di Pressless. Kenali apa saja yang bisa dilakukan dari editor.
+directAnswer: Dengan Pressless kamu bisa menerbitkan apa saja tanpa merawat server atau database. Tulis di editor /admin, simpan sebagai Markdown di Git, dan situs tampil sebagai halaman statis yang cepat.
 faqs:
   - question: Bagaimana cara mengedit konten di situs ini?
     answer: Buka /admin/index.html di browser Chromium lalu pilih repositori lokal atau login melalui GitHub.
 ---
 
-Ini adalah artikel contoh pertama dalam Bahasa Indonesia yang dikelola oleh **Sveltia CMS** dan dirender oleh **Astro**.
+Selamat datang di **Pressless**: terbitkan apa saja, tanpa perlu merawat apa pun. Ini artikel contoh, jadi silakan ubah atau hapus dari editor di `/admin`.
+
+Yang bisa kamu coba:
+
+- **Draf:** ubah status artikel menjadi *draft* supaya tidak tampil di situs.
+- **Kategori dan tag:** kelompokkan artikel agar pembaca mudah menjelajah.
+- **Ringkasan Cepat dan FAQ:** isi di tab *SEO & AEO*. Keduanya tampil di halaman dan dibaca mesin pencari serta asisten AI.
+- **Dua bahasa:** tulis artikel yang sama dalam bahasa Inggris dan Indonesia dari satu layar.

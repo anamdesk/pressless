@@ -1,4 +1,4 @@
 ---
 title: Technology
-description: Artikel tentang teknologi dan pengembangan perangkat lunak.
+description: Articles about technology and software development.
 ---

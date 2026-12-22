@@ -4,16 +4,16 @@ status: published
 date: 2026-12-20
 category: technology
 description: Your first Pressless post. A quick tour of what you can do from the editor.
-directAnswer: Pressless gives you a WordPress-style editor at /admin, while your posts are stored as Markdown in your own Git repository and published as fast static pages.
+directAnswer: "Pressless lets you publish everything and maintain nothing: you write in a browser editor at /admin, your posts are stored as Markdown in your own Git repository, and your site ships as fast static pages."
 tags: [astro, sveltia]
 faqs:
   - question: Do I need a database or a server?
-    answer: No. Posts are Markdown files in Git, and the site is built as static pages that can be hosted for free on Cloudflare Pages.
+    answer: No. Posts are Markdown files in Git, and the site is built as static pages that any free static host can serve, such as Cloudflare Pages or Netlify.
   - question: How do I write a new post?
     answer: Open /admin, sign in, and click New Post. Saving publishes the change after the site rebuilds.
 ---
 
-Welcome to **Pressless**. This post was created as a sample, so feel free to edit or delete it from the editor at `/admin`.
+Welcome to **Pressless**: publish everything, maintain nothing. This post was created as a sample, so feel free to edit or delete it from the editor at `/admin`.
 
 Here is what you can try:
 
