@@ -6,6 +6,9 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+### Changed
+- README: known issue with saving through Sign In with GitHub, and how to write with a classic access token in the meantime.
+
 ## [0.1.1] - 2026-12-22
 
 ### Added
