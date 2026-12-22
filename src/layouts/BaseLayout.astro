@@ -29,7 +29,8 @@ const ogImageURL = image ? new URL(image, Astro.site).href : '';
 // Hitung path tanpa prefiks bahasa untuk switcher & hreflang
 const cleanPath = Astro.url.pathname.replace(/^\/id(?=\/|$)/, '') || '/';
 
-const navItems: { label: string; url: string; external?: boolean }[] = settings.navItems || [];
+const navItems = ((settings.navItems || []) as { label: string; url: string; external?: boolean; lang?: string }[])
+  .filter((item) => !item.lang || item.lang === lang);
 const socialLinks: { platform: string; url: string }[] = settings.socialLinks || [];
 const allPages = await getCollection('pages', ({ id, data }) => data.showInNav && parseEntryId(id).lang === lang);
 const allCategories = await getCollection('categories', ({ id }) => parseEntryId(id).lang === lang);
