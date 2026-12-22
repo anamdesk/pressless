@@ -70,7 +70,7 @@ First time? Follow the step-by-step guide for Cloudflare Pages and GitHub: [Engl
    - Build command: `npm run build`
    - Build output directory: `dist`
 4. **Set your site address.** Open `astro.config.mjs` and change `site:` to your address (for example `https://my-blog.pages.dev`). Commit the change, and Cloudflare will rebuild.
-5. **Start writing.** Open `https://YOUR-SITE/admin`, sign in with GitHub, and create your first post. Your site updates about a minute after you save.
+5. **Start writing.** Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token** with a classic token ([how to make one](docs/setup-cloudflare.md#5-sign-in-to-the-editor-and-write)), and create your first post. Your site updates about a minute after you save.
 
 > **Other hosts:** Netlify, Vercel and GitHub Pages work too. Use the same build command (`npm run build`) and output folder (`dist`). GitHub Pages needs a custom domain (or a `USERNAME.github.io` repo), because Pressless links assume the site lives at the root of its domain. The admin `noindex` headers in `public/_headers` apply on Cloudflare Pages and Netlify only.
 
