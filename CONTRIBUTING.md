@@ -5,6 +5,7 @@ Thanks for helping! Bug reports, ideas and pull requests are all welcome.
 ## Before you start
 
 - **Bug:** open an issue with the steps to reproduce it.
+- **Security problem:** do not open a public issue. Follow [SECURITY.md](SECURITY.md).
 - **New feature:** open an issue first, or pick an item from the [roadmap](ROADMAP.md), so we can agree on the approach before you write code.
 
 ## Set up

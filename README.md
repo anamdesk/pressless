@@ -127,6 +127,7 @@ Sveltia CMS can translate posts between languages, suggest edits in a chat panel
 - To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md). Branching and releases are described in [RELEASING.md](RELEASING.md).
 - Working with an AI coding agent? Its instructions are in [AGENTS.md](AGENTS.md).
 - Making something with the Pressless name or logo? See [BRAND.md](BRAND.md).
+- Found a security problem? Please report it privately, as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

@@ -36,6 +36,21 @@ npm run build    # build + search index
 - **Add reader-facing text:** provide English and Indonesian. The EN and ID route files are near-copies (`src/pages/X` and `src/pages/id/X`): change both.
 - **Build a URL or filter by language:** use `parseEntryId`, `localePrefix` and `getLivePosts`. Do not re-implement them.
 - **Change core logic in `src/utils/`:** add or update a case in the matching `*.test.ts`. `getLivePosts` needs `astro:content`, so it is checked by the build, not by unit tests.
+- **Write text that carries the Pressless name** (pages, README, sample content, UI copy): follow [BRAND.md](BRAND.md). Spell it `Pressless`, use the official tagline "Publish everything. Maintain nothing.", and use the brand colors from BRAND.md instead of inventing new ones.
+- **Make a release:** follow the checklist in [RELEASING.md](RELEASING.md) step by step.
+
+## Git workflow
+
+- Work on a short-lived branch from `main`: `feat/...`, `fix/...`, `docs/...` or `chore/...`. Do not commit straight to `main`; changes land through a pull request.
+- Every change a site owner or reader would notice gets one line under **Unreleased** in [CHANGELOG.md](CHANGELOG.md), in the right group (Added, Changed, Fixed, Security). If sites must change something to upgrade, add a **How to upgrade** step.
+- Never move, delete or re-create a pushed tag.
+
+## Security rules
+
+- Never render CMS content as raw HTML. Use normal `{expression}` output, which Astro escapes. `set:html` is only for the two Custom Scripts settings, which are raw HTML on purpose.
+- JSON inside a `<script>` tag must escape `<`: `JSON.stringify(data).replace(/</g, '\\u003c')`, as the JSON-LD in `src/layouts/BaseLayout.astro` does.
+- Do not add a Content-Security-Policy header: it breaks Google Analytics, Tag Manager, AdSense and custom scripts that users turn on.
+- Report or fix vulnerabilities following [SECURITY.md](SECURITY.md). Never describe an unfixed vulnerability in a public issue, commit message or PR.
 
 ## Do not
 
@@ -43,6 +58,7 @@ npm run build    # build + search index
 - Change the Sveltia CMS version in `public/admin/index.html` without updating its `integrity` hash.
 - Add a dependency for something a few lines can do.
 - Put logic in `src/layouts/` or `src/components/` that belongs in `src/utils/`.
+- Use the WordPress name (or any other product name) in a tagline or headline. Mention it only in factual comparisons.
 
 ## Astro documentation
 
