@@ -72,7 +72,7 @@ A fast, bilingual blog you edit in the browser. Your posts live as Markdown in y
 
 > **Other hosts:** Netlify, Vercel and GitHub Pages work too. Use the same build command (`npm run build`) and output folder (`dist`). GitHub Pages needs a custom domain (or a `USERNAME.github.io` repo), because Pressless links assume the site lives at the root of its domain. The admin `noindex` headers in `public/_headers` apply on Cloudflare Pages and Netlify only.
 
-> Signing in with GitHub on a live site needs an OAuth helper. See the [Sveltia CMS authentication docs](https://github.com/sveltia/sveltia-cms-auth). Until then, use **Sign In Using Access Token** on the admin screen.
+> Signing in with GitHub on a live site needs your own sign-in helper: deploy [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) (free, on Cloudflare Workers), then set `base_url` in `public/admin/config.yml` to its URL. The `base_url` in this template points to the demo site's helper and will not work for your site. Until then, use **Sign In Using Access Token** on the admin screen.
 
 ## Local development
 

@@ -2,6 +2,8 @@ backend:
   name: github
   repo: anamdesk/pressless
   branch: main
+  # GitHub sign-in helper (sveltia-cms-auth on Cloudflare Workers). Change to your own worker URL.
+  base_url: https://sveltia-cms-auth.anamdesk.workers.dev
 
 media_folder: public/images
 public_folder: /images
