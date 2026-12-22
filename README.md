@@ -1,33 +1,63 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/logo-dark.svg">
-    <img src="public/logo.svg" width="88" alt="Pressless logo">
-  </picture>
-</p>
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo-dark.svg">
+  <img src="public/logo.svg" width="96" alt="Pressless logo">
+</picture>
 
 # Pressless
 
-**WordPress experience without servers, databases, or bloat.**
+### WordPress experience without servers, databases, or bloat.
 
-A fast, bilingual blog you edit in the browser, with no WordPress, no database and no server to look after.
+A fast, bilingual blog you edit in the browser. Your posts live as Markdown in your own Git repo,<br>and your site ships as static pages, hosted for free.
 
-Pressless is built with [Astro](https://astro.build) and [Sveltia CMS](https://github.com/sveltia/sveltia-cms). Your posts are plain Markdown files stored in your own GitHub repository. Every time you save in the editor, your host rebuilds the site as static pages.
+[![CI](https://github.com/anamdesk/pressless/actions/workflows/ci.yml/badge.svg)](https://github.com/anamdesk/pressless/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2271B1.svg)](LICENSE)
+[![Built with Astro](https://img.shields.io/badge/built%20with-Astro-FF5D01?logo=astro&logoColor=white)](https://astro.build)
+[![Sveltia CMS](https://img.shields.io/badge/editor-Sveltia%20CMS-FF3E00?logo=svelte&logoColor=white)](https://github.com/sveltia/sveltia-cms)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-2271B1.svg)](CONTRIBUTING.md)
+
+**[Use this template](https://github.com/anamdesk/pressless/generate)** ·
+[Quick start](#quick-start-no-coding-needed) ·
+[Features](#features) ·
+[Roadmap](ROADMAP.md) ·
+[Contributing](CONTRIBUTING.md)
+
+<br>
+
+<img src=".github/assets/screenshot.png" width="860" alt="A Pressless post page with a Quick Answer box and an FAQ section">
+
+</div>
+
+<br>
 
 ## Why Pressless
 
-*Press* is the publishing experience people love in WordPress: posts, drafts, categories, settings, and an editor anyone can use. *-less* is everything you no longer carry: no server, no database, no plugin updates, and no hosting bill. Your content is plain Markdown in your own Git repository, and your site is static pages served for free from the edge.
+*Press* is the publishing experience people love in WordPress: posts, drafts, categories, settings, and an editor anyone can use. *-less* is everything you no longer carry: no server, no database, no plugin updates, and no hosting bill.
+
+| | WordPress | Pressless |
+|---|---|---|
+| Hosting | Server with PHP and MySQL | Static files, free on Cloudflare Pages |
+| Database | Required | None: content is Markdown in Git |
+| Updates and security patches | Core, themes and plugins | Nothing running to patch |
+| Backups | A plugin or your host | Every change is a Git commit |
+| SEO schema, FAQ, `llms.txt` | Extra plugins | Built in |
+| Two languages | Paid plugin | Built in (English and Indonesian) |
+| Editor | WP Admin | Sveltia CMS at `/admin` |
 
 ## Features
 
-- **Bilingual out of the box:** English and Indonesian, with `hreflang` tags and a language switcher.
-- **Browser editor:** Sveltia CMS at `/admin`. Write posts, pages and categories, and change site settings, without touching code.
-- **SEO, AEO and GEO:** Article and FAQ schema, a "Quick Answer" field, Open Graph tags, a sitemap, an RSS feed, `robots.txt` and `llms.txt`.
-- **Search:** Full-text search with [Pagefind](https://pagefind.app), built at deploy time. No external service needed.
-- **Comments:** [Giscus](https://giscus.app), powered by GitHub Discussions.
-- **Contact form:** [Web3Forms](https://web3forms.com), with no backend.
-- **Analytics and ads:** Google Analytics 4, Google Tag Manager, AdSense and `ads.txt`. All are set from the editor.
-- **Scheduled and draft posts:** A post goes live only when it is published and its date has passed (see the [roadmap](ROADMAP.md) for automatic rebuilds).
-- **AI in the editor:** Translate posts, draft text and write image alt text with your own AI key ([details below](#ai-features-in-the-editor)).
+| | |
+|---|---|
+| ✍️ **Browser editor** | Write posts, pages and categories, and change site settings at `/admin`. No code needed. |
+| 🌏 **Bilingual** | English and Indonesian, with `hreflang` tags and a language switcher. |
+| 🔎 **SEO, AEO and GEO** | Article and FAQ schema, a Quick Answer field, Open Graph, sitemap, RSS, `robots.txt` and `llms.txt`. |
+| ⚡ **Search** | Full-text search with [Pagefind](https://pagefind.app), built at deploy time. No external service. |
+| 💬 **Comments** | [Giscus](https://giscus.app), powered by GitHub Discussions. |
+| 📮 **Contact form** | [Web3Forms](https://web3forms.com), with no backend. |
+| 📈 **Analytics and ads** | GA4, Google Tag Manager, AdSense and `ads.txt`, all set from the editor. |
+| 🗓️ **Drafts and scheduling** | A post goes live only when it is published and its date has passed ([automatic rebuilds](ROADMAP.md) are planned). |
+| 🤖 **AI in the editor** | Translate posts, draft text and write alt text with your own AI key ([details](#ai-features-in-the-editor)). |
 
 ## Quick start (no coding needed)
 
@@ -98,3 +128,8 @@ Sveltia CMS can translate posts between languages, suggest edits in a chat panel
 ## License
 
 [MIT](LICENSE) © 2026 Mas Anam
+
+<div align="center">
+<br>
+If Pressless saves you from one more plugin update, consider giving it a ⭐
+</div>
