@@ -1,0 +1,103 @@
+# Memasang Pressless di Cloudflare Pages
+
+Panduan ini membawamu dari nol sampai punya situs online yang bisa langsung ditulisi. Kamu butuh akun GitHub dan akun Cloudflare, keduanya gratis. Tidak perlu menulis kode, dan prosesnya sekitar 20 menit.
+
+[Read in English](setup-cloudflare.md)
+
+## 1. Buat salinanmu sendiri
+
+1. Buka [anamdesk/pressless](https://github.com/anamdesk/pressless), lalu klik **Use this template → Create a new repository**.
+2. Beri nama, misalnya `blog-saya`, dan pilih **Public**.
+3. Klik **Create repository**.
+
+## 2. Arahkan editor ke salinanmu
+
+1. Di repo barumu, buka `public/admin/config.yml`, lalu klik ikon pensil.
+2. Ganti `repo: anamdesk/pressless` menjadi `repo: USERNAME-KAMU/NAMA-REPO`.
+3. Hapus baris `base_url:` beserta komentar di atasnya. Alamat itu milik situs demo. Kalau mau, kamu bisa menambahkan alamatmu sendiri di langkah 6.
+4. Klik **Commit changes**.
+
+## 3. Deploy di Cloudflare Pages
+
+Cloudflare punya dua produk di sini, **Workers** dan **Pages**. Pressless membutuhkan **Pages**.
+
+1. Di [dashboard Cloudflare](https://dash.cloudflare.com), buka **Workers & Pages → Create**.
+2. Layar pertama adalah pengaturan Worker. Jangan dipakai. Di bagian bawah halaman, klik tautan kecil **Looking to deploy Pages? Get started**.
+3. Pilih **Import an existing Git repository**, hubungkan GitHub, lalu pilih repo-mu.
+4. Isi:
+
+   | Kolom | Isi |
+   |---|---|
+   | Production branch | `main` |
+   | Framework preset | **Astro** |
+   | Build command | `npm run build` |
+   | Build output directory | `dist` |
+
+5. Klik **Save and Deploy**. Sekitar satu menit kemudian situsmu online di `https://NAMA-PROYEK.pages.dev`.
+
+> Kalau form yang kamu lihat punya kolom **Deploy command** berisi `npx wrangler deploy`, berarti kamu sedang di pengaturan Worker. Kembali dan pakai tautan Pages. Build lewat Worker akan gagal dengan pesan "Pagefind was not able to build an index".
+
+## 4. Atur alamat situs
+
+1. Di repo-mu, buka `astro.config.mjs`, lalu klik ikon pensil.
+2. Ganti `site: 'https://pressless.pages.dev'` dengan alamatmu, misalnya `site: 'https://blog-saya.pages.dev'`.
+3. Commit perubahannya. Cloudflare akan membangun ulang situs sendiri.
+
+Mesin pencari, sitemap dan RSS memakai alamat ini, jadi atur dulu sebelum situs kamu bagikan.
+
+## 5. Masuk ke editor dan mulai menulis
+
+Cara masuk paling sederhana adalah dengan access token GitHub.
+
+1. Buka [github.com/settings/tokens/new](https://github.com/settings/tokens/new). Ini halaman token **classic**.
+2. Note: `pressless editor`. Expiration: 90 hari atau kurang. Scopes: centang **repo** saja.
+3. Klik **Generate token** dan salin tokennya. Simpan di password manager, karena GitHub hanya menampilkannya sekali.
+4. Buka `https://SITUS-KAMU/admin`, pilih **Sign In Using Access Token**, lalu tempel tokennya.
+5. Ubah sebuah post dan klik **Save**. Perubahan masuk sebagai commit di repo-mu, dan situs diperbarui sekitar satu menit kemudian.
+
+Token classic dengan scope `repo` bisa mengakses semua repo-mu. Jangan dibagikan, dan buat token baru saat masa berlakunya habis.
+
+> Token fine-grained dan **Sign In with GitHub** bisa dipakai untuk masuk, tapi saat ini gagal menyimpan dengan pesan "Resource not accessible by integration". Pakai token classic sampai masalah ini diperbaiki.
+
+## 6. Opsional: Sign In with GitHub
+
+Langkah ini menambahkan tombol **Sign In with GitHub**, jadi kamu tidak perlu menempel token. Karena masalah di atas, menyimpan mungkin tetap butuh token classic. Ikuti urutannya, karena setiap langkah butuh hasil dari langkah sebelumnya.
+
+1. **Deploy layanan login.** Buka [tautan deploy sveltia-cms-auth](https://deploy.workers.cloudflare.com/?url=https://github.com/sveltia/sveltia-cms-auth), biarkan nama proyek `sveltia-cms-auth`, lalu klik **Deploy**. Salin alamatnya, misalnya `https://sveltia-cms-auth.SUBDOMAIN-KAMU.workers.dev`.
+2. **Buat GitHub App.** Buka [form yang sudah terisi ini](https://github.com/settings/apps/new?name=Sveltia+CMS+Auth&url=https://github.com/sveltia/sveltia-cms-auth&webhook_active=false&contents=write&pull_requests=write).
+   - GitHub App name: nama apa saja yang belum dipakai orang lain.
+   - Redirect URI: alamat layanan login ditambah `/callback`, misalnya `https://sveltia-cms-auth.SUBDOMAIN-KAMU.workers.dev/callback`. Tanpa `/callback`, login akan gagal.
+   - Repository permissions: **Contents** dan **Pull requests** diatur *Read and write*. Sisanya biarkan *No access*.
+   - Klik **Create GitHub App**. Salin **Client ID** (diawali `Iv`). Klik **Generate a new client secret** dan langsung salin.
+   - Di menu kiri, buka **Install App → Install → Only select repositories**, pilih repo blog-mu, lalu klik **Install**.
+3. **Isi pengaturan layanan login.** Di Cloudflare, buka **Workers & Pages → sveltia-cms-auth → Settings → Variables and Secrets**, lalu tambahkan:
+
+   | Nama | Nilai | Tipe |
+   |---|---|---|
+   | `GITHUB_CLIENT_ID` | Client ID | Text |
+   | `GITHUB_CLIENT_SECRET` | client secret | **Secret** |
+   | `ALLOWED_DOMAINS` | alamat situsmu tanpa `https://`, misalnya `blog-saya.pages.dev` | Text |
+
+   Lalu klik **Deploy**.
+4. **Beri tahu editor alamat layanan login.** Di `public/admin/config.yml`, tambahkan baris ini di bawah `backend:`, lalu commit:
+
+   ```yaml
+   base_url: https://sveltia-cms-auth.SUBDOMAIN-KAMU.workers.dev
+   ```
+
+Setelah Cloudflare selesai membangun ulang, muat ulang `/admin` dengan Cmd+Shift+R (Ctrl+Shift+R di Windows), lalu klik **Sign In with GitHub**.
+
+## Jangan simpan rahasia di repo
+
+Jangan pernah menaruh client secret atau token di file dalam repo, termasuk `.env.local`. Repo-mu bisa saja publik, dan Git menyimpan setiap versi file. Simpan rahasia di password manager dan di variabel **Secret** Cloudflare. Kalau sebuah rahasia sempat masuk ke file atau ke percakapan, buat yang baru dan hapus yang lama.
+
+## Masalah umum
+
+| Yang kamu lihat | Yang harus dilakukan |
+|---|---|
+| Build gagal dengan "Pagefind was not able to build an index" | Kamu membuat Worker. Hapus, lalu ikuti langkah 3 lewat tautan Pages. |
+| Sign In with GitHub membuka `api.netlify.com` | `base_url` belum ada di `config.yml`, atau perubahannya belum tayang. Cek langkah 6.4, tunggu build selesai, lalu muat ulang dengan Cmd+Shift+R. |
+| Jendela login menampilkan "GitHub App client ID or secret is not configured" | Variabel layanan login belum diisi, atau sudah diisi tapi belum klik **Deploy**. Ulangi langkah 6.3. |
+| GitHub bilang redirect URI tidak valid | Redirect URI di GitHub App harus diakhiri `/callback`. |
+| Menyimpan gagal dengan "Resource not accessible by integration" | Sign out di editor, lalu masuk dengan token classic (langkah 5). |
+| Menyimpan berhasil tapi situs tidak berubah | Tunggu satu sampai dua menit sampai Cloudflare selesai membangun ulang, lalu muat ulang. Cek build di **Workers & Pages → proyekmu → Deployments**. |

@@ -61,6 +61,8 @@ A fast, bilingual blog you edit in the browser. Your posts live as Markdown in y
 
 ## Quick start (no coding needed)
 
+First time? Follow the step-by-step guide for Cloudflare Pages and GitHub: [English](docs/setup-cloudflare.md) · [Bahasa Indonesia](docs/setup-cloudflare.id.md). It covers the traps below in detail.
+
 1. **Make your copy.** Click **Use this template** on GitHub (or fork this repo) and create a new repository.
 2. **Point the editor to your repo.** In your new repo, open `public/admin/config.yml`, click the pencil icon, and change `repo: anamdesk/pressless` to `repo: YOUR-USERNAME/YOUR-REPO`. Then commit the change.
 3. **Deploy to Cloudflare Pages.** In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git**, pick your repo, and use:

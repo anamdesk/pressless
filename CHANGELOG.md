@@ -6,6 +6,9 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+### Added
+- Step-by-step setup guide for Cloudflare Pages and GitHub, in English and Indonesian (`docs/setup-cloudflare.md`, `docs/setup-cloudflare.id.md`), linked from the README.
+
 ### Changed
 - README: known issue with saving through Sign In with GitHub, and how to write with a classic access token in the meantime.
 
