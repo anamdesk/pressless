@@ -1,7 +1,22 @@
 {
   "name": "pressless",
-  "type": "module",
+  "description": "A fast, bilingual static blog with a browser editor. Built with Astro and Sveltia CMS.",
   "version": "0.0.1",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anamdesk/pressless.git"
+  },
+  "keywords": [
+    "astro",
+    "sveltia-cms",
+    "blog",
+    "static-site",
+    "cms",
+    "i18n",
+    "seo"
+  ],
+  "type": "module",
   "engines": {
     "node": ">=22.23.4"
   },

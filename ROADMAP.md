@@ -1,0 +1,35 @@
+# Roadmap
+
+PressLess is a lean core that is easy to extend: what most blogs need is built in and can be turned on or off in **Site Settings**, and the rest comes as optional plugins (standard [Astro integrations](https://docs.astro.build/en/guides/integrations-guide/)).
+
+Want to help? Pick an item and open an issue first, so we can agree on the approach.
+
+## Now
+
+- [ ] **Split the theme from the core:** keep the layouts and components in one theme folder that gets ready-made data, so a new theme is just a copied folder.
+- [ ] **WordPress importer:** a script that turns a WordPress export (WXR XML) into PressLess Markdown posts, pages, categories and images.
+
+## Next: built-in features, each with an on/off switch
+
+- [ ] Table of contents generated from the headings
+- [ ] Reading time
+- [ ] Redirects managed in the editor (written to `public/_redirects`)
+- [ ] Breadcrumbs with `BreadcrumbList` schema
+- [ ] Automatic social share (Open Graph) image for each post
+- [ ] Share buttons (plain links, no JavaScript)
+- [ ] Authors collection (photo, bio, links) with `Person` schema
+- [ ] Post series with previous/next navigation
+- [ ] Cookie consent that controls GA, GTM and AdSense
+- [ ] Dark mode
+- [ ] Shared page templates for both languages, so a fix is made once
+
+## Later
+
+- [ ] Plugin system based on Astro integrations, starting with a newsletter plugin (Buttondown or MailerLite)
+- [ ] Scheduled rebuilds, so future-dated posts go live on their own (Cloudflare Pages deploy hook + GitHub Actions cron)
+- [ ] More themes
+- [ ] More languages than English and Indonesian
+
+## Not planned
+
+Online stores, memberships and reader logins need a server and a database. Use a hosted service instead (for example Lemon Squeezy or Gumroad) and link to it.

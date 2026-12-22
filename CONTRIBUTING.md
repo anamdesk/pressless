@@ -1,0 +1,35 @@
+# Contributing to PressLess
+
+Thanks for helping! Bug reports, ideas and pull requests are all welcome.
+
+## Before you start
+
+- **Bug:** open an issue with the steps to reproduce it.
+- **New feature:** open an issue first, or pick an item from the [roadmap](ROADMAP.md), so we can agree on the approach before you write code.
+
+## Set up
+
+You need Node.js 22 or newer.
+
+```sh
+npm install
+npm run dev
+```
+
+Open `http://localhost:4321`. The editor is at `/admin` (choose **Work with Local Repository**).
+
+## Guidelines
+
+- **Keep it small.** Pick the smallest change that solves the problem. Don't add a dependency for something a few lines can do.
+- **Make features optional.** A feature that not every site needs gets an on/off switch in Site Settings (`src/data/settings.json` and `public/admin/config.yml`), like `enableComments`.
+- **Support both languages.** Text the reader sees must work in English and Indonesian.
+- **Keep the theme and the core apart.** Logic goes in `src/utils/` and `src/pages/`; markup and styles go in `src/layouts/` and `src/components/`.
+
+## Before you open a pull request
+
+```sh
+npm run check   # must show 0 errors
+npm run build   # must finish without errors
+```
+
+Write a short commit message that says what changed, for example `Add reading time to posts`. Then fill in the pull request template.
