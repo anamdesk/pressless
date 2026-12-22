@@ -6,6 +6,8 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-22
+
 ### Added
 - **Sign In with GitHub** on the live admin works through a `sveltia-cms-auth` worker, set with `base_url` in `public/admin/config.yml`.
 
@@ -41,5 +43,6 @@ First public release.
 - JSON-LD output escapes `<`, so text such as `</script>` in a title cannot inject a script.
 - Site-wide `nosniff` and `Referrer-Policy` headers; `/admin` is `noindex` and cannot be framed (Cloudflare Pages and Netlify).
 
-[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/anamdesk/pressless/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/anamdesk/pressless/releases/tag/v0.1.0
