@@ -1,0 +1,103 @@
+# Set up Pressless on Cloudflare Pages
+
+This guide takes you from nothing to a live site you can write on. You need a free GitHub account and a free Cloudflare account. No coding is needed, and it takes about 20 minutes.
+
+[Baca dalam bahasa Indonesia](setup-cloudflare.id.md)
+
+## 1. Make your own copy
+
+1. Open [anamdesk/pressless](https://github.com/anamdesk/pressless) and click **Use this template → Create a new repository**.
+2. Pick a name, for example `my-blog`, and choose **Public**.
+3. Click **Create repository**.
+
+## 2. Point the editor to your copy
+
+1. In your new repository, open `public/admin/config.yml` and click the pencil icon.
+2. Change `repo: anamdesk/pressless` to `repo: YOUR-USERNAME/YOUR-REPO`.
+3. Delete the `base_url:` line and the comment above it. That address belongs to the demo site, and you will add your own in step 6 if you want it.
+4. Click **Commit changes**.
+
+## 3. Deploy on Cloudflare Pages
+
+Cloudflare offers two products here, **Workers** and **Pages**. Pressless needs **Pages**.
+
+1. In the [Cloudflare dashboard](https://dash.cloudflare.com), open **Workers & Pages → Create**.
+2. The first screen sets up a Worker. Don't use it. At the bottom of the page, click the small link **Looking to deploy Pages? Get started**.
+3. Choose **Import an existing Git repository**, connect GitHub, and pick your repository.
+4. Fill in:
+
+   | Field | Value |
+   |---|---|
+   | Production branch | `main` |
+   | Framework preset | **Astro** |
+   | Build command | `npm run build` |
+   | Build output directory | `dist` |
+
+5. Click **Save and Deploy**. After about a minute your site is live at `https://YOUR-PROJECT.pages.dev`.
+
+> If the form you see has a **Deploy command** field with `npx wrangler deploy`, you are in the Worker setup. Go back and use the Pages link. A Worker build fails with "Pagefind was not able to build an index".
+
+## 4. Set your site address
+
+1. In your repository, open `astro.config.mjs` and click the pencil icon.
+2. Change `site: 'https://pressless.pages.dev'` to your address, for example `site: 'https://my-blog.pages.dev'`.
+3. Commit the change. Cloudflare rebuilds the site by itself.
+
+Search engines, the sitemap and RSS use this address, so set it before you share the site.
+
+## 5. Sign in to the editor and write
+
+The simplest way to sign in is with a GitHub access token.
+
+1. Open [github.com/settings/tokens/new](https://github.com/settings/tokens/new). This is the **classic** token page.
+2. Note: `pressless editor`. Expiration: 90 days or less. Scopes: tick **repo** only.
+3. Click **Generate token** and copy it. Save it in a password manager. GitHub shows it only once.
+4. Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token**, and paste the token.
+5. Edit a post and click **Save**. The change is committed to your repository, and the site updates about a minute later.
+
+A classic token with the `repo` scope can reach all your repositories. Don't share it, and make a new one when it expires.
+
+> Fine-grained tokens and **Sign In with GitHub** can sign in but currently fail to save with "Resource not accessible by integration". Use a classic token until this is fixed.
+
+## 6. Optional: Sign In with GitHub
+
+This adds a **Sign In with GitHub** button, so you don't paste a token. Because of the known issue above, saving may still need a classic token. Do the steps in this order, because each one needs something from the one before.
+
+1. **Deploy the sign-in helper.** Open [the sveltia-cms-auth deploy link](https://deploy.workers.cloudflare.com/?url=https://github.com/sveltia/sveltia-cms-auth), keep the project name `sveltia-cms-auth`, and click **Deploy**. Copy its address, for example `https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev`.
+2. **Create a GitHub App.** Open [this pre-filled form](https://github.com/settings/apps/new?name=Sveltia+CMS+Auth&url=https://github.com/sveltia/sveltia-cms-auth&webhook_active=false&contents=write&pull_requests=write).
+   - GitHub App name: any unique name.
+   - Redirect URI: your helper address followed by `/callback`, for example `https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev/callback`. Without `/callback`, sign-in fails.
+   - Repository permissions: **Contents** and **Pull requests** set to *Read and write*. Leave everything else at *No access*.
+   - Click **Create GitHub App**. Copy the **Client ID** (it starts with `Iv`). Click **Generate a new client secret** and copy it right away.
+   - In the left menu, open **Install App → Install → Only select repositories**, pick your blog repository, and click **Install**.
+3. **Give the helper its settings.** In Cloudflare, open **Workers & Pages → sveltia-cms-auth → Settings → Variables and Secrets** and add:
+
+   | Name | Value | Type |
+   |---|---|---|
+   | `GITHUB_CLIENT_ID` | the Client ID | Text |
+   | `GITHUB_CLIENT_SECRET` | the client secret | **Secret** |
+   | `ALLOWED_DOMAINS` | your site's host, for example `my-blog.pages.dev` | Text |
+
+   Then click **Deploy**.
+4. **Tell the editor about the helper.** In `public/admin/config.yml`, add this line under `backend:` and commit:
+
+   ```yaml
+   base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+   ```
+
+After Cloudflare rebuilds, reload `/admin` with Cmd+Shift+R (Ctrl+Shift+R on Windows) and click **Sign In with GitHub**.
+
+## Keep secrets out of your repository
+
+Never put the client secret or a token in a file in your repository, not even `.env.local`. Your repository may be public, and Git keeps every version. Store secrets in a password manager and in Cloudflare's **Secret** variables. If a secret ever lands in a file or a chat, make a new one and delete the old one.
+
+## Common problems
+
+| What you see | What to do |
+|---|---|
+| Build fails with "Pagefind was not able to build an index" | You created a Worker. Delete it and follow step 3 with the Pages link. |
+| Sign In with GitHub opens `api.netlify.com` | `base_url` is missing in `config.yml`, or the change is not live yet. Check step 6.4, wait for the rebuild, and reload with Cmd+Shift+R. |
+| The sign-in window says "GitHub App client ID or secret is not configured" | The helper has no variables yet, or they were saved without clicking **Deploy**. Repeat step 6.3. |
+| GitHub says the redirect URI is not valid | The GitHub App's Redirect URI must end with `/callback`. |
+| Saving fails with "Resource not accessible by integration" | Sign out in the editor and sign in with a classic token (step 5). |
+| Saving works but the site doesn't change | Wait one or two minutes for Cloudflare to rebuild, then reload. Check the build in **Workers & Pages → your project → Deployments**. |
