@@ -1,7 +1,7 @@
 {
   "siteTitle": "Pressless",
   "tagline": "Built with Astro & Sveltia CMS",
-  "logo": "",
+  "logo": "/logo.svg",
   "defaultOgImage": "",
   "language": "en",
   "postsPerPage": 5,

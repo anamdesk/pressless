@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/logo-dark.svg">
+    <img src="public/logo.svg" width="88" alt="Pressless logo">
+  </picture>
+</p>
+
 # Pressless
 
 **WordPress experience without servers, databases, or bloat.**

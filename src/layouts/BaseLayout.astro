@@ -15,7 +15,7 @@ interface Props {
 const {
   title,
   description = settings.tagline,
-  image = settings.defaultOgImage || settings.logo || '',
+  image = settings.defaultOgImage || '',
   lang = DEFAULT_LOCALE,
   disableAlternates = false,
   schema,
@@ -203,7 +203,7 @@ const defaultWebSiteSchema = {
     <header>
       <div>
         <a href={prefix || '/'} class="brand">
-          {settings.logo && <img src={settings.logo} alt={settings.siteTitle} />}
+          {settings.logo && <img src={settings.logo} alt="" />}
           <div>
             <strong style="font-size: 1.35rem; display: block; line-height: 1.2;">{settings.siteTitle}</strong>
             <span style="font-size: 0.9rem; color: var(--muted);">{settings.tagline}</span>
