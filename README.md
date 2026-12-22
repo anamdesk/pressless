@@ -74,6 +74,8 @@ A fast, bilingual blog you edit in the browser. Your posts live as Markdown in y
 
 > Signing in with GitHub on a live site needs your own sign-in helper: deploy [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) (free, on Cloudflare Workers), then set `base_url` in `public/admin/config.yml` to its URL. The `base_url` in this template points to the demo site's helper and will not work for your site. Until then, use **Sign In Using Access Token** on the admin screen.
 
+> **Known issue: saving with Sign In with GitHub.** Signing in works, but saving can fail with "Resource not accessible by integration". Fine-grained tokens fail the same way. Until this is solved, sign in with **Sign In Using Access Token** and a [classic token](https://github.com/settings/tokens/new) with the `repo` scope. Give it a short expiration and keep it in a password manager, because a classic token can reach all your repositories.
+
 ## Local development
 
 You need [Node.js](https://nodejs.org) 22 or newer.
