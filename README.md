@@ -70,7 +70,7 @@ A fast, bilingual blog you edit in the browser. Your posts live as Markdown in y
 4. **Set your site address.** Open `astro.config.mjs` and change `site:` to your address (for example `https://my-blog.pages.dev`). Commit the change, and Cloudflare will rebuild.
 5. **Start writing.** Open `https://YOUR-SITE/admin`, sign in with GitHub, and create your first post. Your site updates about a minute after you save.
 
-> **Other hosts:** Netlify, Vercel and GitHub Pages work too. Use the same build command (`npm run build`) and output folder (`dist`). On GitHub Pages without a custom domain, also set `base: '/YOUR-REPO'` in `astro.config.mjs`. The admin `noindex` headers in `public/_headers` apply on Cloudflare Pages and Netlify only.
+> **Other hosts:** Netlify, Vercel and GitHub Pages work too. Use the same build command (`npm run build`) and output folder (`dist`). GitHub Pages needs a custom domain (or a `USERNAME.github.io` repo), because Pressless links assume the site lives at the root of its domain. The admin `noindex` headers in `public/_headers` apply on Cloudflare Pages and Netlify only.
 
 > Signing in with GitHub on a live site needs an OAuth helper. See the [Sveltia CMS authentication docs](https://github.com/sveltia/sveltia-cms-auth). Until then, use **Sign In Using Access Token** on the admin screen.
 

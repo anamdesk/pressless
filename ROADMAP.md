@@ -27,6 +27,7 @@ Want to help? Pick an item and open an issue first, so we can agree on the appro
 
 - [ ] Plugin system based on Astro integrations, starting with a newsletter plugin (Buttondown or MailerLite)
 - [ ] Scheduled rebuilds, so future-dated posts go live on their own (Cloudflare Pages deploy hook + GitHub Actions cron)
+- [ ] **Base path support:** build every internal link from `import.meta.env.BASE_URL`, so Pressless also runs under a sub-path such as `USERNAME.github.io/REPO` on GitHub Pages without a custom domain
 - [ ] More themes
 - [ ] More languages than English and Indonesian
 
