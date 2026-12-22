@@ -1,3 +1,7 @@
+app_title: Pressless
+logo:
+  src: /favicon.svg
+
 backend:
   name: github
   repo: anamdesk/pressless
