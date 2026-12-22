@@ -6,6 +6,9 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+### Fixed
+- Theme styles now reach post cards, the Quick Answer box and pagination. Links in post cards no longer show as default blue underlined links.
+
 ## [0.1.0] - 2026-12-22
 
 First public release.
