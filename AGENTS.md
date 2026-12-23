@@ -8,7 +8,7 @@ This file is the single source of instructions for every agent (Codex, Cursor, C
 
 | Path | Role |
 |---|---|
-| `src/utils/i18n.ts` | Core: languages, `parseEntryId` (entry id → `{ lang, slug }`), `localePrefix` |
+| `src/utils/i18n.ts` | Core: languages, `parseEntryId` (entry id → `{ lang, slug }`), `localePrefix`, alternates (`collectAlternates`, `collectTagAlternates`, `hreflangLinks`) and `tagPath` |
 | `src/utils/posts.ts` | Core: `getLivePosts(lang?)`, published posts whose date has passed, newest first |
 | `src/content.config.ts` | Core: content schemas (posts, pages, categories) |
 | `src/pages/` | Routes. English at the root, Indonesian under `src/pages/id/` |

@@ -1,41 +1,25 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TagPage from '../../../components/TagPage.astro';
 import { getLivePosts } from '../../../utils/posts';
-import { localePrefix, parseEntryId } from '../../../utils/i18n';
+import { collectTagAlternates, parseEntryId } from '../../../utils/i18n';
 
 export async function getStaticPaths() {
-  const posts = await getLivePosts('id');
+  const allPosts = await getLivePosts();
+  const alternates = collectTagAlternates(allPosts.map((post) => ({ id: post.id, tags: post.data.tags })));
+  const posts = allPosts.filter((post) => parseEntryId(post.id).lang === 'id');
   const uniqueTags = [...new Set(posts.flatMap((post) => post.data.tags || []))];
 
   return uniqueTags.map((tag) => ({
     params: { tag },
-    props: { tag, posts: posts.filter((post) => post.data.tags?.includes(tag)) },
+    props: {
+      tag,
+      posts: posts.filter((post) => post.data.tags?.includes(tag)),
+      alternates: alternates.get(tag) ?? {},
+    },
   }));
 }
 
-const { tag, posts } = Astro.props;
+const { tag, posts, alternates } = Astro.props;
 ---
 
-<BaseLayout lang="id" title={`Tag: #${tag}`} description={`Artikel dengan tag #${tag}`}>
-  <h1 style="margin-top: 0;">Tag: #{tag}</h1>
-
-  {posts.map((post) => {
-    const { lang, slug } = parseEntryId(post.id);
-    const summary = post.data.description || post.data.directAnswer;
-    return (
-      <article style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);">
-        <h2 style="margin: 0 0 0.25rem 0;">
-          <a href={`${localePrefix(lang)}/posts/${slug}`}>{post.data.title}</a>
-        </h2>
-        <small style="color: var(--muted);">
-          {post.data.date.toLocaleDateString('id-ID', { dateStyle: 'medium' })}
-        </small>
-        {summary && <p>{summary}</p>}
-      </article>
-    );
-  })}
-
-  <p style="margin-top: 2rem;">
-    <a href="/id">← Kembali ke Beranda</a>
-  </p>
-</BaseLayout>
+<TagPage lang="id" tag={tag} posts={posts} alternates={alternates} />

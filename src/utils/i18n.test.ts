@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { collectAlternates, localePrefix, parseEntryId, tagPath } from './i18n.ts';
+import { collectAlternates, collectTagAlternates, hreflangLinks, localePrefix, parseEntryId, tagPath } from './i18n.ts';
 
 test('parseEntryId reads the language folder', () => {
   assert.deepEqual(parseEntryId('en/hello'), { lang: 'en', slug: 'hello' });
@@ -42,4 +42,24 @@ test('tagPath encodes tags and prefixes the language', () => {
   assert.equal(tagPath('en', 'astro'), '/tags/astro');
   assert.equal(tagPath('id', 'sveltia-cms'), '/id/tags/sveltia-cms');
   assert.equal(tagPath('en', 'web dev'), '/tags/web%20dev');
+});
+
+test('collectTagAlternates pairs tags used in both languages', () => {
+  const alternates = collectTagAlternates([
+    { id: 'en/one', tags: ['astro', 'only-en'] },
+    { id: 'id/dua', tags: ['astro', 'web dev'] },
+  ]);
+  assert.deepEqual(alternates.get('astro'), { en: '/tags/astro', id: '/id/tags/astro' });
+  assert.deepEqual(alternates.get('only-en'), { en: '/tags/only-en' });
+  assert.deepEqual(alternates.get('web dev'), { id: '/id/tags/web%20dev' });
+});
+
+test('hreflangLinks emits tags only for a real pair', () => {
+  assert.deepEqual(hreflangLinks({}), []);
+  assert.deepEqual(hreflangLinks({ en: '/posts/foo' }), []);
+  assert.deepEqual(hreflangLinks({ en: '/about', id: '/id/about' }), [
+    { hreflang: 'en', path: '/about' },
+    { hreflang: 'id', path: '/id/about' },
+    { hreflang: 'x-default', path: '/about' },
+  ]);
 });

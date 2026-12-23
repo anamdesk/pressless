@@ -50,7 +50,7 @@ A fast, bilingual blog you edit in the browser. Your posts live as Markdown in y
 | | |
 |---|---|
 | ✍️ **Browser editor** | Write posts, pages and categories, and change site settings at `/admin`. No code needed. |
-| 🌏 **Bilingual** | English and Indonesian, with a language switcher and `hreflang` tags for translated pages and posts. |
+| 🌏 **Bilingual** | English and Indonesian, with a language switcher. Translated pages, posts and shared tags get `hreflang` tags. |
 | 🔎 **SEO, AEO and GEO** | Article and FAQ schema, a Quick Answer field, Open Graph, sitemap, RSS, `robots.txt` and `llms.txt`. |
 | ⚡ **Search** | Full-text search with [Pagefind](https://pagefind.app), built at deploy time. No external service. |
 | 💬 **Comments** | [Giscus](https://giscus.app), powered by GitHub Discussions. |

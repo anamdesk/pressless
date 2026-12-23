@@ -14,7 +14,7 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ### Fixed
 - `hreflang` tags are now emitted only for real translation pairs (same slug in both language folders), for the home page, static pages and posts. Before, pages claimed translations that might not exist and posts had none.
-- Tag pages now exist for each language (`/tags/<tag>` and `/id/tags/<tag>`), list only posts in that language, use that language's date format, and encode tags in URLs.
+- Tag pages now exist for each language (`/tags/<tag>` and `/id/tags/<tag>`), list only posts in that language, use that language's date format, and encode tags in URLs. A tag used in both languages gets `hreflang` tags and a language-switcher link to the other tag page. Indonesian tag links moved from `/tags/<tag>` to `/id/tags/<tag>`; update any links you made by hand.
 
 ## [0.1.2] - 2026-12-22
 
