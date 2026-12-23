@@ -6,6 +6,9 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+### Changed
+- README and both setup guides now use a fine-grained token (only your blog repository, **Contents: Read and write**) instead of a classic `repo` token. Saving with a fine-grained token works; it failed before when the token had no repository selected or no Contents permission. The known issue now covers only Sign In with GitHub.
+
 ## [0.2.1] - 2026-12-23
 
 ### Security

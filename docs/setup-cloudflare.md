@@ -68,21 +68,25 @@ You can also edit `site` in `astro.config.mjs`. Search engines, the sitemap and 
 
 The simplest way to sign in is with a GitHub access token.
 
-1. Open [github.com/settings/tokens/new](https://github.com/settings/tokens/new). This is the **classic** token page.
-2. Note: `pressless editor`. Expiration: 90 days or less. Scopes: tick **repo** only.
-3. Click **Generate token** and copy it. Save it in a password manager. GitHub shows it only once.
-4. Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token**, and paste the token.
-5. Edit a post and click **Save**. The change is committed to your repository, and the site updates a minute or two later.
+1. Open [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new). This is the **fine-grained** token page.
+2. Token name: `pressless editor`. Expiration: 90 days or less.
+3. **Repository access:** choose **Only select repositories**, then pick your blog repository. Check that it now shows in the list under the menu.
+4. **Permissions:** click **Add permissions**, choose **Contents**, and set it to **Read and write**. Leave everything else as it is.
+5. Click **Generate token** and copy it. Save it in a password manager. GitHub shows it only once.
+6. Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token**, and paste the token.
+7. Edit a post and click **Save**. The change is committed to your repository, and the site updates a minute or two later.
 
-A classic token with the `repo` scope can reach all your repositories. Don't share it, and make a new one when it expires.
+Steps 3 and 4 are both needed. A token with no repository, or without **Contents: Read and write**, can still sign in and read your public repository, but saving fails with "Resource not accessible by personal access token".
 
-> Fine-grained tokens and **Sign In with GitHub** can sign in but currently fail to save with "Resource not accessible by integration". Use a classic token until this is fixed.
+A [classic token](https://github.com/settings/tokens/new) with the `repo` scope also works, but it can reach all your repositories, so prefer the fine-grained token.
+
+> **Known issue:** **Sign In with GitHub** ([section 6](#6-optional-sign-in-with-github)) can sign in but may fail to save with "Resource not accessible by integration". Until this is solved, save with a fine-grained token.
 
 ## 6. Optional: Sign In with GitHub
 
 ![Four steps: deploy the sign-in helper, create a GitHub App, fill in the helper settings, then add base_url to config.yml](../.github/assets/github-sign-in.svg)
 
-This adds a **Sign In with GitHub** button, so you don't paste a token. Because of the known issue above, saving may still need a classic token. Do the steps in this order, because each one needs something from the one before.
+This adds a **Sign In with GitHub** button, so you don't paste a token. Because of the known issue above, saving may still need a fine-grained token. Do the steps in this order, because each one needs something from the one before.
 
 1. **Deploy the sign-in helper.** Open [the sveltia-cms-auth deploy link](https://deploy.workers.cloudflare.com/?url=https://github.com/sveltia/sveltia-cms-auth), keep the project name `sveltia-cms-auth`, and click **Deploy**. Copy its address, for example `https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev`.
 2. **Create a GitHub App.** Open [this pre-filled form](https://github.com/settings/apps/new?name=Sveltia+CMS+Auth&url=https://github.com/sveltia/sveltia-cms-auth&webhook_active=false&contents=write&pull_requests=write).
@@ -122,5 +126,6 @@ Never put the client secret or a token in a file in your repository, not even `.
 | Sign In with GitHub opens `api.netlify.com` | `base_url` is missing in `config.yml`, or the change is not live yet. Check step 6.4, wait for the rebuild, and reload with Cmd+Shift+R. |
 | The sign-in window says "GitHub App client ID or secret is not configured" | The helper has no variables yet, or they were saved without clicking **Deploy**. Repeat step 6.3. |
 | GitHub says the redirect URI is not valid | The GitHub App's Redirect URI must end with `/callback`. |
-| Saving fails with "Resource not accessible by integration" | Sign out in the editor and sign in with a classic token (step 5). |
+| Saving fails with "Resource not accessible by personal access token" | The token has no repository or no write access. Edit it: pick your repository and add **Contents: Read and write** (step 5). |
+| Saving fails with "Resource not accessible by integration" | Sign out in the editor and sign in with a fine-grained token (step 5). |
 | Saving works but the site doesn't change | Wait a minute or two for Cloudflare to rebuild, then reload. Check the build in **Workers & Pages → your project → Deployments**. |

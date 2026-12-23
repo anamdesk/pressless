@@ -76,7 +76,7 @@ First time? Follow the step-by-step guide for Cloudflare and GitHub: [English](d
 
    Cloudflare Workers works too: import the repo as a Worker with build command `npm run build` and the default deploy command `npx wrangler deploy`. Pressless includes `wrangler.jsonc` for the static files in `dist/`.
 4. **Set your site address.** Netlify and Vercel set it automatically from the build environment. On Cloudflare Pages, Cloudflare Workers, a custom domain or another host, set `SITE_URL` in your host's build environment variables (or edit `site` in `astro.config.mjs`). Set it before you share the site. The address is written at build time: after you rename the site or add a custom domain, redeploy (or set `SITE_URL`), or links will still point to the old address.
-5. **Start writing.** Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token** with a classic token ([how to make one](docs/setup-cloudflare.md#5-sign-in-to-the-editor-and-write)), and create your first post. Your site updates a minute or two after you save.
+5. **Start writing.** Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token** with a fine-grained token that has **Contents: Read and write** on your repository ([how to make one](docs/setup-cloudflare.md#5-sign-in-to-the-editor-and-write)), and create your first post. Your site updates a minute or two after you save.
 
 > **Other hosts:** Netlify, Vercel and GitHub Pages work too. Use the same build command (`npm run build`) and output folder (`dist`). GitHub Pages needs a custom domain (or a `USERNAME.github.io` repo), because Pressless links assume the site lives at the root of its domain. The security headers (including admin `noindex`) come from `public/_headers` on Cloudflare Pages, Cloudflare Workers and Netlify, and from `vercel.json` on Vercel. GitHub Pages does not send them.
 
@@ -97,7 +97,7 @@ Signing in with GitHub avoids pasting a token. It needs a small free helper work
 
    After the rebuild, reload `/admin` with Cmd+Shift+R (Ctrl+Shift+R on Windows) and click **Sign In with GitHub**.
 
-> **Known issue: saving with Sign In with GitHub.** Signing in works, but saving through a GitHub App or fine-grained token can fail with "Resource not accessible by integration". Until this is solved, sign in with **Sign In Using Access Token** and a [classic token](https://github.com/settings/tokens/new) with the `repo` scope. Give it a short expiration and keep it in a password manager, because a classic token can reach all your repositories.
+> **Known issue: saving with Sign In with GitHub.** Signing in works, but saving through the GitHub App can fail with "Resource not accessible by integration". Until this is solved, choose **Sign In Using Access Token** and use a [fine-grained token](docs/setup-cloudflare.md#5-sign-in-to-the-editor-and-write) limited to your blog repository with **Contents: Read and write**.
 
 ## Local development
 
