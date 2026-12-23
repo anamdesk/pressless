@@ -7,7 +7,7 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 ## [Unreleased]
 
 ### Added
-- A **Deploy with Vercel** button in the README, next to Deploy to Netlify, and a pointer to the Cloudflare steps.
+- **Deploy with Vercel** and **Deploy to Cloudflare** buttons in the README, next to Deploy to Netlify. Cloudflare users must set `SITE_URL` after deploying.
 
 ## [0.2.2] - 2026-12-23
 

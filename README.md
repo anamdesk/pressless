@@ -27,8 +27,9 @@ A fast, bilingual blog you edit in the browser. Your posts live as Markdown in y
 
 [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/anamdesk/pressless)
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/anamdesk/pressless)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/anamdesk/pressless)
 
-On Cloudflare? Follow the [Quick start](#quick-start-no-coding-needed) (Pages or Workers).
+After **Deploy to Cloudflare**, set `SITE_URL` to your Worker address and redeploy ([step 4](#quick-start-no-coding-needed)); Cloudflare does not set it for you.
 
 <br>
 
@@ -70,7 +71,7 @@ On Cloudflare? Follow the [Quick start](#quick-start-no-coding-needed) (Pages or
 
 First time? Follow the step-by-step guide for Cloudflare and GitHub: [English](docs/setup-cloudflare.md) · [Bahasa Indonesia](docs/setup-cloudflare.id.md). It covers the traps below in detail.
 
-1. **Make your copy.** Click **Use this template** on GitHub (or fork this repo). You can also run `npm create astro@latest -- --template anamdesk/pressless` locally, or use the **Deploy to Netlify** or **Deploy with Vercel** button above.
+1. **Make your copy.** Click **Use this template** on GitHub (or fork this repo). You can also run `npm create astro@latest -- --template anamdesk/pressless` locally, or use the **Deploy to Netlify**, **Deploy with Vercel** or **Deploy to Cloudflare** button above.
 2. **Point the editor to your repo.** In your new repo, open `public/admin/config.yml`, click the pencil icon, and change `repo: anamdesk/pressless` to `repo: YOUR-USERNAME/YOUR-REPO`. Delete the `base_url:` line and the comment above it; that address belongs to the demo site, and you will add your own in the [Sign In with GitHub](#sign-in-with-github-optional) steps if you want it. Then commit the change.
 3. **Deploy to Cloudflare.** In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git**, pick your repo, and use:
    - Framework preset: **Astro**
