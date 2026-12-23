@@ -75,7 +75,7 @@ First time? Follow the step-by-step guide for Cloudflare and GitHub: [English](d
    - Build output directory: `dist`
 
    Cloudflare Workers works too: import the repo as a Worker with build command `npm run build` and the default deploy command `npx wrangler deploy`. Pressless includes `wrangler.jsonc` for the static files in `dist/`.
-4. **Check your site address.** Cloudflare Pages, Netlify and Vercel set it automatically from the build environment. For a custom domain, Cloudflare Workers or another host, set `SITE_URL` in your host's build environment variables (or edit `site` in `astro.config.mjs`). Set it before you share the site.
+4. **Set your site address.** Netlify and Vercel set it automatically from the build environment. On Cloudflare Pages, Cloudflare Workers, a custom domain or another host, set `SITE_URL` in your host's build environment variables (or edit `site` in `astro.config.mjs`). Set it before you share the site.
 5. **Start writing.** Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token** with a classic token ([how to make one](docs/setup-cloudflare.md#5-sign-in-to-the-editor-and-write)), and create your first post. Your site updates a minute or two after you save.
 
 > **Other hosts:** Netlify, Vercel and GitHub Pages work too. Use the same build command (`npm run build`) and output folder (`dist`). GitHub Pages needs a custom domain (or a `USERNAME.github.io` repo), because Pressless links assume the site lives at the root of its domain. The admin `noindex` headers in `public/_headers` apply on Cloudflare Pages, Cloudflare Workers and Netlify only.
@@ -140,7 +140,7 @@ To change the look, edit `src/layouts/` and `src/components/`. To change how con
 
 | What | Where |
 |---|---|
-| Site address | `SITE_URL` environment variable, or `site` in `astro.config.mjs` (Cloudflare Pages, Netlify and Vercel are read automatically) |
+| Site address | `SITE_URL` environment variable, or `site` in `astro.config.mjs` (Netlify and Vercel are read automatically) |
 | GitHub repo and branch the editor saves to | `backend` in `public/admin/config.yml` |
 | Title, menu, analytics, ads, comments, contact form | **Site Settings** in the editor (saved to `src/data/settings.json`) |
 | Languages | `i18n` in `astro.config.mjs`, `LOCALES` in `src/utils/i18n.ts`, `i18n` in `public/admin/config.yml` and the routes under `src/pages/id/` |

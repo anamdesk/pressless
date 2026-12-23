@@ -55,13 +55,14 @@ Cloudflare punya dua produk untuk situs statis: **Pages** dan **Workers**. Kedua
 
 Pressless adalah situs statis. Jangan jalankan `npx astro add cloudflare` dan jangan merge pull request yang menambahkan adapter Cloudflare; `wrangler.jsonc` bawaan sudah mengunggah `dist/`.
 
-## 4. Cek alamat situs
+## 4. Atur alamat situs
 
-Cloudflare Pages, Netlify dan Vercel mengirim alamat situs ke build secara otomatis. Untuk alamat `.pages.dev` atau `.netlify.app`, tidak ada yang perlu diubah.
+Netlify dan Vercel mengirim alamat situs ke build secara otomatis. Di Cloudflare, tambahkan build variable bernama `SITE_URL` berisi alamat lengkapmu, misalnya `https://blog-saya.pages.dev` atau `https://blog.example.com`:
 
-Untuk domain sendiri, Cloudflare Workers atau hosting lain, tambahkan build variable bernama `SITE_URL` berisi alamat lengkapmu, misalnya `https://blog-saya.pages.dev`, lalu deploy ulang. Di Cloudflare, buka **Settings → Variables and Secrets** untuk Pages atau **Settings → Build → Build variables and secrets** untuk Workers. Kamu juga bisa mengubah `site` di `astro.config.mjs`.
+- **Pages:** buka **Settings → Variables and Secrets**, tambahkan `SITE_URL` untuk **Production**, lalu deploy ulang.
+- **Workers:** buka **Settings → Build → Build variables and secrets**, tambahkan `SITE_URL`, lalu deploy ulang.
 
-Mesin pencari, sitemap dan RSS memakai alamat ini, jadi atur dulu sebelum situs kamu bagikan.
+Kamu juga bisa mengubah `site` di `astro.config.mjs`. Mesin pencari, sitemap dan RSS memakai alamat ini, jadi atur dulu sebelum situs kamu bagikan.
 
 ## 5. Masuk ke editor dan mulai menulis
 

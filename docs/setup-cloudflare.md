@@ -55,13 +55,14 @@ Cloudflare offers two products for a static site: **Pages** and **Workers**. Bot
 
 Pressless is a static site. Don't run `npx astro add cloudflare` and don't merge a pull request that adds a Cloudflare adapter; the included `wrangler.jsonc` already uploads `dist/`.
 
-## 4. Check your site address
+## 4. Set your site address
 
-Cloudflare Pages, Netlify and Vercel pass the site address to the build automatically. For a `.pages.dev` or `.netlify.app` address there is nothing to edit.
+Netlify and Vercel pass the site address to the build automatically. On Cloudflare, add a build variable named `SITE_URL` with your full address, for example `https://my-blog.pages.dev` or `https://blog.example.com`:
 
-For a custom domain, Cloudflare Workers or another host, add a build variable named `SITE_URL` with your full address, for example `https://my-blog.pages.dev`, then redeploy. In Cloudflare, use **Settings → Variables and Secrets** for Pages or **Settings → Build → Build variables and secrets** for Workers. You can also edit `site` in `astro.config.mjs`.
+- **Pages:** open **Settings → Variables and Secrets**, add `SITE_URL` for **Production**, then redeploy.
+- **Workers:** open **Settings → Build → Build variables and secrets**, add `SITE_URL`, then redeploy.
 
-Search engines, the sitemap and RSS use this address, so set it before you share the site.
+You can also edit `site` in `astro.config.mjs`. Search engines, the sitemap and RSS use this address, so set it before you share the site.
 
 ## 5. Sign in to the editor and write
 
