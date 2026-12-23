@@ -1,22 +1,28 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { parseEntryId } from '../../utils/i18n';
+import { collectAlternates, localePrefix, parseEntryId } from '../../utils/i18n';
 import settings from '../../data/settings.json';
 
 export async function getStaticPaths() {
-  const pages = await getCollection('pages', ({ id }) => parseEntryId(id).lang === 'id');
-  return pages.map((page) => ({
-    params: { slug: parseEntryId(page.id).slug },
-    props: { page },
-  }));
+  const pages = await getCollection('pages');
+  const alternates = collectAlternates(pages.map((page) => page.id), (lang, slug) => `${localePrefix(lang)}/${slug}`);
+  return pages
+    .filter((page) => parseEntryId(page.id).lang === 'id')
+    .map((page) => {
+      const { slug } = parseEntryId(page.id);
+      return {
+        params: { slug },
+        props: { page, alternates: alternates.get(slug) ?? {} },
+      };
+    });
 }
 
-const { page } = Astro.props;
+const { page, alternates } = Astro.props;
 const { Content } = await render(page);
 ---
 
-<BaseLayout lang="id" title={page.data.title}>
+<BaseLayout lang="id" alternates={alternates} title={page.data.title}>
   <article>
     <h1 style="margin-top: 0;">{page.data.title}</h1>
     <Content />

@@ -4,22 +4,19 @@ import { getLivePosts } from '../../utils/posts';
 import { localePrefix, parseEntryId } from '../../utils/i18n';
 
 export async function getStaticPaths() {
-  const allPosts = await getLivePosts();
-  const uniqueTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))];
+  const posts = await getLivePosts('en');
+  const uniqueTags = [...new Set(posts.flatMap((post) => post.data.tags || []))];
 
-  return uniqueTags.map((tag) => {
-    const filteredPosts = allPosts.filter((post) => post.data.tags?.includes(tag));
-    return {
-      params: { tag },
-      props: { tag, posts: filteredPosts },
-    };
-  });
+  return uniqueTags.map((tag) => ({
+    params: { tag },
+    props: { tag, posts: posts.filter((post) => post.data.tags?.includes(tag)) },
+  }));
 }
 
 const { tag, posts } = Astro.props;
 ---
 
-<BaseLayout title={`Tag: #${tag}`} description={`Articles tagged with #${tag}`} disableAlternates={true}>
+<BaseLayout title={`Tag: #${tag}`} description={`Articles tagged with #${tag}`}>
   <h1 style="margin-top: 0;">Tag: #{tag}</h1>
 
   {posts.map((post) => {

@@ -1,14 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import settings from '../data/settings.json';
-import { DEFAULT_LOCALE, LOCALES, localePrefix, parseEntryId, type Locale } from '../utils/i18n';
+import { DEFAULT_LOCALE, LOCALES, localePrefix, parseEntryId, type Alternates, type Locale } from '../utils/i18n';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
   lang?: Locale;
-  disableAlternates?: boolean;
+  alternates?: Alternates;
   schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -17,7 +17,7 @@ const {
   description = settings.tagline,
   image = settings.defaultOgImage || '',
   lang = DEFAULT_LOCALE,
-  disableAlternates = false,
+  alternates = {},
   schema,
 } = Astro.props;
 
@@ -26,8 +26,9 @@ const pageTitle = title ? `${title} | ${settings.siteTitle}` : settings.siteTitl
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = image ? new URL(image, Astro.site).href : '';
 
-// Hitung path tanpa prefiks bahasa untuk switcher & hreflang
-const cleanPath = Astro.url.pathname.replace(/^\/id(?=\/|$)/, '') || '/';
+const alternateLocales = LOCALES.filter((loc) => alternates[loc]);
+const showAlternates = alternateLocales.length > 1;
+const xDefaultPath = alternates[DEFAULT_LOCALE];
 
 const navItems = ((settings.navItems || []) as { label: string; url: string; external?: boolean; lang?: string }[])
   .filter((item) => !item.lang || item.lang === lang);
@@ -56,14 +57,15 @@ const defaultWebSiteSchema = {
     <link rel="canonical" href={canonicalURL.href} />
     <link rel="alternate" type="application/rss+xml" title={settings.siteTitle} href="/rss.xml" />
 
-    <!-- Hreflang SEO untuk Multibahasa -->
-    {!disableAlternates && (
+    <!-- Hreflang SEO untuk multibahasa: hanya pasangan terjemahan yang benar-benar ada -->
+    {showAlternates && (
       <>
-        {LOCALES.map((loc) => {
-          const altPath = loc === DEFAULT_LOCALE ? cleanPath : `/${loc}${cleanPath === '/' ? '' : cleanPath}`;
-          return <link rel="alternate" hreflang={loc} href={new URL(altPath, Astro.site).href} />;
-        })}
-        <link rel="alternate" hreflang="x-default" href={new URL(cleanPath, Astro.site).href} />
+        {alternateLocales.map((loc) => (
+          <link rel="alternate" hreflang={loc} href={new URL(alternates[loc]!, Astro.site).href} />
+        ))}
+        {xDefaultPath && (
+          <link rel="alternate" hreflang="x-default" href={new URL(xDefaultPath, Astro.site).href} />
+        )}
       </>
     )}
 
@@ -233,8 +235,12 @@ const defaultWebSiteSchema = {
             })}
         <a href="/search">{lang === 'id' ? 'Cari' : 'Search'}</a>
         <span style="border-left: 1px solid var(--border); padding-left: 0.6rem; font-size: 0.85rem;">
-          <a href={disableAlternates ? '/' : cleanPath} style={lang === 'en' ? 'font-weight: 700;' : ''}>EN</a> |{' '}
-          <a href={disableAlternates ? '/id' : `/id${cleanPath === '/' ? '' : cleanPath}`} style={lang === 'id' ? 'font-weight: 700;' : ''}>ID</a>
+          {LOCALES.map((loc, idx) => (
+            <>
+              <a href={alternates[loc] ?? (localePrefix(loc) || '/')} style={loc === lang ? 'font-weight: 700;' : ''}>{loc.toUpperCase()}</a>
+              {idx < LOCALES.length - 1 && ' | '}
+            </>
+          ))}
         </span>
         <a href="/admin/index.html" class="badge">Admin →</a>
       </nav>

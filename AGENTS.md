@@ -34,6 +34,7 @@ npm run build    # build + search index
 - **Add a site setting:** add it to `src/data/settings.json` (empty or default value), to the `settings` collection in `public/admin/config.yml`, and use it via `import settings from '.../data/settings.json'`.
 - **Add an optional feature:** gate it behind a boolean setting, like `enableComments`.
 - **Add reader-facing text:** provide English and Indonesian. The EN and ID route files are near-copies (`src/pages/X` and `src/pages/id/X`): change both.
+- **Translate a page or post:** give the English and Indonesian files the same slug (`en/foo.md` ↔ `id/foo.md`). Only these pairs get `hreflang` tags and a direct language-switcher link.
 - **Build a URL or filter by language:** use `parseEntryId`, `localePrefix` and `getLivePosts`. Do not re-implement them.
 - **Change core logic in `src/utils/`:** add or update a case in the matching `*.test.ts`. `getLivePosts` needs `astro:content`, so it is checked by the build, not by unit tests.
 - **Write text that carries the Pressless name** (pages, README, sample content, UI copy): follow [BRAND.md](.github/BRAND.md). Spell it `Pressless`, use the official tagline "Publish everything. Maintain nothing.", and use the brand colors from BRAND.md instead of inventing new ones.
