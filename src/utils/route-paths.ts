@@ -35,10 +35,6 @@ export async function getCategoryPaths(lang: Locale) {
   });
 }
 
-export async function getSortedPosts(lang: Locale) {
-  return getLivePosts(lang);
-}
-
 export async function getPostPaths(lang: Locale, paramName: string) {
   const allPosts = await getLivePosts();
   const alternates = collectAlternates(allPosts.map((post) => post.id), (lang, slug) => `${localePrefix(lang)}/posts/${slug}`);

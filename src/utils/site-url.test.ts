@@ -6,10 +6,10 @@ test('siteUrl reads the site address from SITE_URL or the Netlify and Vercel env
   assert.equal(siteUrl({ SITE_URL: 'https://blog.example.com/' }), 'https://blog.example.com');
   assert.equal(
     siteUrl({
-      DEPLOY_PRIME_URL: 'https://deploy--my-blog.netlify.app',
+      DEPLOY_PRIME_URL: 'https://main--my-blog.netlify.app',
       URL: 'https://my-blog.netlify.app',
     }),
-    'https://deploy--my-blog.netlify.app'
+    'https://my-blog.netlify.app'
   );
   assert.equal(siteUrl({ URL: 'https://my-blog.netlify.app' }), 'https://my-blog.netlify.app');
   assert.equal(

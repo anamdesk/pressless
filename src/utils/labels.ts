@@ -1,10 +1,8 @@
-export const LOCALES = ['en', 'id'] as const;
-export type Locale = (typeof LOCALES)[number];
+import type { Locale } from './i18n';
+export type { Locale };
 
 /**
- * Teks antarmuka per bahasa. Satu sumber untuk label yang sebelumnya
- * ditulis ulang di setiap rute EN dan ID. Tambahkan baris baru di sini
- * (bukan di rute) saat ada teks yang perlu diperbaiki untuk kedua bahasa.
+ * Interface text per language, shared by the EN and ID routes.
  */
 export const labels = {
   en: {
@@ -24,29 +22,11 @@ export const labels = {
       pageOf: (page: number, last: number) => `Page ${page} of ${last}`,
       older: 'Older Posts →',
     },
-    tag: {
-      title: (tag: string) => `Tag: #${tag}`,
-      description: (tag: string) => `Articles tagged with #${tag}`,
-      backHome: '← Back to Home',
-    },
-    post: {
-      by: 'By',
-      related: 'Related Posts',
-      comments: 'Comments',
-      quickAnswer: 'Quick Answer:',
-      faq: 'Frequently Asked Questions',
-      tags: 'Tags: ',
-      backHome: '← Back to all posts',
-    },
     static: {
       yourName: 'Your Name',
       emailAddress: 'Email Address',
       message: 'Message',
       sendMessage: 'Send Message',
-    },
-    search: {
-      title: 'Search Articles',
-      note: 'Note: Search index is generated automatically during <code>npm run build</code>.',
     },
   },
   id: {
@@ -66,29 +46,11 @@ export const labels = {
       pageOf: (page: number, last: number) => `Halaman ${page} dari ${last}`,
       older: 'Lebih Lama →',
     },
-    tag: {
-      title: (tag: string) => `Tag: #${tag}`,
-      description: (tag: string) => `Artikel dengan tag #${tag}`,
-      backHome: '← Kembali ke Beranda',
-    },
-    post: {
-      by: 'Oleh',
-      related: 'Artikel Terkait',
-      comments: 'Komentar',
-      quickAnswer: 'Ringkasan Cepat:',
-      faq: 'Pertanyaan Umum (FAQ)',
-      tags: 'Tag: ',
-      backHome: '← Kembali ke Beranda',
-    },
     static: {
       yourName: 'Nama Anda',
       emailAddress: 'Alamat Email',
       message: 'Pesan Anda',
       sendMessage: 'Kirim Pesan',
-    },
-    search: {
-      title: 'Artikel Terbaru',
-      note: 'Catatan: Indeks pencarian dibuat otomatis selama <code>npm run build</code>.',
     },
   },
 } as const;

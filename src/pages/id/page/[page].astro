@@ -1,12 +1,12 @@
 ---
 import type { GetStaticPathsOptions } from 'astro';
 import ArchivePage from '../../../components/pages/ArchivePage.astro';
-import { getSortedPosts } from '../../../utils/route-paths';
+import { getLivePosts } from '../../../utils/posts';
 import settings from '../../../data/settings.json';
 import type { Locale } from '../../../utils/i18n';
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
-  const sortedPosts = await getSortedPosts('id' as Locale);
+  const sortedPosts = await getLivePosts('id' as Locale);
   return paginate(sortedPosts, { pageSize: settings.postsPerPage || 5 });
 }
 
