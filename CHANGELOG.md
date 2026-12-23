@@ -6,6 +6,9 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+### Added
+- A **Deploy with Vercel** button in the README, next to Deploy to Netlify, and a pointer to the Cloudflare steps.
+
 ## [0.2.2] - 2026-12-23
 
 ### Changed
