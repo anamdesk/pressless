@@ -9,8 +9,10 @@ This file is the single source of instructions for every agent (Codex, Cursor, C
 | Path | Role |
 |---|---|
 | `src/utils/i18n.ts` | Core: languages, `parseEntryId` (entry id → `{ lang, slug }`), `localePrefix`, alternates (`collectAlternates`, `collectTagAlternates`, `hreflangLinks`) and `tagPath` |
-| `src/utils/posts.ts` | Core: `getLivePosts(lang?)`, published posts whose date has passed, newest first |
-| `src/content.config.ts` | Core: content schemas (posts, pages, categories) |
+| `src/utils/posts.ts` | Core: `getLivePosts(lang?)`, reads live posts from Astro content |
+| `src/utils/post-rules.ts` | Core: `isLive` and `livePosts` publish rules and newest-first order |
+| `src/content.config.ts` | Core: content collection setup (posts, pages, categories) |
+| `src/content-schemas.ts` | Core: content schemas; `content-schemas.test.ts` checks them against the CMS and `settings.json` |
 | `src/pages/` | Routes. English at the root, Indonesian under `src/pages/id/` |
 | `src/layouts/`, `src/components/` | Theme: markup and styles only |
 | `src/content/<collection>/<lang>/` | Content files, one folder per language |
@@ -30,13 +32,13 @@ npm run build    # build + search index
 
 ## Recipes
 
-- **Add a field to posts, pages or categories:** update `src/content.config.ts` and `public/admin/config.yml` (same `name`, and set `i18n: true` or `i18n: duplicate`), then use it in the theme.
-- **Add a site setting:** add it to `src/data/settings.json` (empty or default value), to the `settings` collection in `public/admin/config.yml`, and use it via `import settings from '.../data/settings.json'`.
+- **Add a field to posts, pages or categories:** update `src/content-schemas.ts` and `public/admin/config.yml` (same `name`, and set `i18n: true` or `i18n: duplicate`), then use it in the theme. The schema sync test fails if the two sides differ.
+- **Add a site setting:** add it to `src/data/settings.json` (empty or default value), to the `settings` collection in `public/admin/config.yml`, and use it via `import settings from '.../data/settings.json'`. The schema sync test fails if the two sides differ.
 - **Add an optional feature:** gate it behind a boolean setting, like `enableComments`.
 - **Add reader-facing text:** provide English and Indonesian. The EN and ID route files are near-copies (`src/pages/X` and `src/pages/id/X`): change both.
 - **Translate a page or post:** give the English and Indonesian files the same slug (`en/foo.md` ↔ `id/foo.md`). Only these pairs get `hreflang` tags and a direct language-switcher link.
 - **Build a URL or filter by language:** use `parseEntryId`, `localePrefix` and `getLivePosts`. Do not re-implement them.
-- **Change core logic in `src/utils/`:** add or update a case in the matching `*.test.ts`. `getLivePosts` needs `astro:content`, so it is checked by the build, not by unit tests.
+- **Change core logic in `src/utils/`:** add or update a case in the matching `*.test.ts`. Publish rules live in `post-rules.ts` so they run under `node:test`; `getLivePosts` is a thin wrapper over `astro:content` checked by the build.
 - **Write text that carries the Pressless name** (pages, README, sample content, UI copy): follow [BRAND.md](.github/BRAND.md). Spell it `Pressless`, use the official tagline "Publish everything. Maintain nothing.", and use the brand colors from BRAND.md instead of inventing new ones.
 - **Make a release:** follow the checklist in [RELEASING.md](.github/RELEASING.md) step by step.
 

@@ -6,7 +6,11 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+### Added
+- Unit tests for the post publish rules (drafts, future dates, order, language) and a sync test that fails when content schemas, CMS fields and `settings.json` drift apart.
+
 ### Changed
+- Removed the unused `language` key from `src/data/settings.json`. The site never read it and the CMS had no field for it.
 - README, setup guides and contributor docs now match what the code does today: quick start removes the demo `base_url`; the drafts feature is called "Drafts and future-dated posts"; the sample posts are explained as separate examples, not translations; the Languages row lists the `src/pages/id/` routes; and translated content is paired by using the same slug in both language folders.
 - Both setup guides say `ALLOWED_DOMAINS` takes a host without `https://`.
 - AGENTS.md names the JSON-LD as the other use of `set:html`. BRAND.md says the dark-background blue is for graphics because the site has no dark mode yet. SECURITY.md says the `_headers` rules apply on Cloudflare Pages and Netlify only. RELEASING.md separates content fields from settings fields.
