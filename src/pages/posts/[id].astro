@@ -1,23 +1,12 @@
 ---
 import PostDetail from '../../components/PostDetail.astro';
-import { getLivePosts } from '../../utils/posts';
-import { collectAlternates, localePrefix, parseEntryId } from '../../utils/i18n';
+import { getPostPaths } from '../../utils/route-paths';
+import type { Locale } from '../../utils/i18n';
 
 export async function getStaticPaths() {
-  const allPosts = await getLivePosts();
-  const alternates = collectAlternates(allPosts.map((post) => post.id), (lang, slug) => `${localePrefix(lang)}/posts/${slug}`);
-  return allPosts
-    .filter((post) => parseEntryId(post.id).lang === 'en')
-    .map((post) => {
-      const { slug } = parseEntryId(post.id);
-      return {
-        params: { id: slug },
-        props: { post, alternates: alternates.get(slug) ?? {} },
-      };
-    });
+  return getPostPaths('en' as Locale, 'id');
 }
 
 const { post, alternates } = Astro.props;
 ---
-
 <PostDetail post={post} lang="en" alternates={alternates} />

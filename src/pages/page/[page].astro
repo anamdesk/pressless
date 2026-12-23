@@ -1,30 +1,15 @@
 ---
 import type { GetStaticPathsOptions } from 'astro';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostCard from '../../components/PostCard.astro';
-import { getLivePosts } from '../../utils/posts';
+import ArchivePage from '../../components/pages/ArchivePage.astro';
+import { getSortedPosts } from '../../utils/route-paths';
 import settings from '../../data/settings.json';
+import type { Locale } from '../../utils/i18n';
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
-  const sortedPosts = await getLivePosts('en');
+  const sortedPosts = await getSortedPosts('en' as Locale);
   return paginate(sortedPosts, { pageSize: settings.postsPerPage || 5 });
 }
 
 const { page } = Astro.props;
 ---
-
-<BaseLayout title={`Posts - Page ${page.currentPage}`}>
-  <h1 style="margin-top: 0;">Latest Posts (Page {page.currentPage})</h1>
-
-  {page.data.map((post) => <PostCard post={post} lang="en" />)}
-
-  <nav class="pagination" aria-label="Pagination">
-    <div>
-      {page.url.prev && <a href={page.currentPage === 2 ? '/' : page.url.prev} class="badge">← Newer Posts</a>}
-    </div>
-    <span style="font-size: 0.9rem; color: var(--muted);">Page {page.currentPage} of {page.lastPage}</span>
-    <div>
-      {page.url.next && <a href={page.url.next} class="badge">Older Posts →</a>}
-    </div>
-  </nav>
-</BaseLayout>
+<ArchivePage lang="en" page={page} />

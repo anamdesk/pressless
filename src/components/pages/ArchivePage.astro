@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../PostCard.astro';
+import { useLabels, type Locale } from '../../utils/labels';
+
+interface Props {
+  lang: Locale;
+  page: {
+    data: CollectionEntry<'posts'>[];
+    currentPage: number;
+    lastPage: number;
+    url: { prev?: string; next?: string };
+  };
+}
+
+const { lang, page } = Astro.props;
+const l = useLabels(lang);
+const prefix = lang === 'id' ? '/id' : '';
+---
+<BaseLayout lang={lang} title={l.archive.title(page.currentPage)}>
+  <h1 style="margin-top: 0;">{l.archive.heading(page.currentPage)}</h1>
+
+  {page.data.map((post) => <PostCard post={post} lang={lang} />)}
+
+  <nav class="pagination" aria-label="Pagination">
+    <div>
+      {page.url.prev && (
+        <a href={page.currentPage === 2 ? (prefix || '/') : page.url.prev} class="badge">
+          {l.archive.newer}
+        </a>
+      )}
+    </div>
+    <span style="font-size: 0.9rem; color: var(--muted);">
+      {l.archive.pageOf(page.currentPage, page.lastPage)}
+    </span>
+    <div>
+      {page.url.next && <a href={page.url.next} class="badge">{l.archive.older}</a>}
+    </div>
+  </nav>
+</BaseLayout>
