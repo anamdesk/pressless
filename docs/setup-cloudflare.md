@@ -1,4 +1,4 @@
-# Set up Pressless on Cloudflare Pages
+# Set up Pressless on Cloudflare
 
 This guide takes you from nothing to a live site you can write on. You need a free GitHub account and a free Cloudflare account. No coding is needed, and it takes about 20 minutes.
 
@@ -17,12 +17,17 @@ This guide takes you from nothing to a live site you can write on. You need a fr
 3. Delete the `base_url:` line and the comment above it. That address belongs to the demo site, and you will add your own in step 6 if you want it.
 4. Click **Commit changes**.
 
-## 3. Deploy on Cloudflare Pages
+## 3. Deploy on Cloudflare
 
-Cloudflare offers two products here, **Workers** and **Pages**. Pressless needs **Pages**.
+Cloudflare offers two products for a static site: **Pages** and **Workers**. Both are free for a blog like this. Pick one:
+
+- **Pages** is the simpler setup. You fill in a form and Cloudflare builds the site.
+- **Workers** is Cloudflare's newer platform. Pressless includes `wrangler.jsonc`, so it deploys the static files in `dist/` without an adapter or any server code.
+
+### Option A: Cloudflare Pages
 
 1. In the [Cloudflare dashboard](https://dash.cloudflare.com), open **Workers & Pages → Create**.
-2. The first screen sets up a Worker. Don't use it. At the bottom of the page, click the small link **Looking to deploy Pages? Get started**.
+2. The first screen sets up a Worker. At the bottom of the page, click the small link **Looking to deploy Pages? Get started**.
 3. Choose **Import an existing Git repository**, connect GitHub, and pick your repository.
 4. Fill in:
 
@@ -35,13 +40,26 @@ Cloudflare offers two products here, **Workers** and **Pages**. Pressless needs 
 
 5. Click **Save and Deploy**. After a minute or two your site is live at `https://YOUR-PROJECT.pages.dev`.
 
-> If the form you see has a **Deploy command** field with `npx wrangler deploy`, you are in the Worker setup. Go back and use the Pages link. A Worker build fails with "Pagefind was not able to build an index".
+### Option B: Cloudflare Workers
 
-## 4. Set your site address
+1. In the [Cloudflare dashboard](https://dash.cloudflare.com), open **Workers & Pages → Create** and import your Git repository.
+2. Fill in:
 
-1. In your repository, open `astro.config.mjs` and click the pencil icon.
-2. Change `site: 'https://pressless.pages.dev'` to your address, for example `site: 'https://my-blog.pages.dev'`.
-3. Commit the change. Cloudflare rebuilds the site by itself.
+   | Field | Value |
+   |---|---|
+   | Production branch | `main` |
+   | Build command | `npm run build` |
+   | Deploy command | `npx wrangler deploy` (the default) |
+
+3. Click **Save and Deploy**. Your site is live at `https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev`.
+
+Pressless is a static site. Don't run `npx astro add cloudflare` and don't merge a pull request that adds a Cloudflare adapter; the included `wrangler.jsonc` already uploads `dist/`.
+
+## 4. Check your site address
+
+Cloudflare Pages, Netlify and Vercel pass the site address to the build automatically. For a `.pages.dev` or `.netlify.app` address there is nothing to edit.
+
+For a custom domain, Cloudflare Workers or another host, add a build variable named `SITE_URL` with your full address, for example `https://my-blog.pages.dev`, then redeploy. In Cloudflare, use **Settings → Variables and Secrets** for Pages or **Settings → Build → Build variables and secrets** for Workers. You can also edit `site` in `astro.config.mjs`.
 
 Search engines, the sitemap and RSS use this address, so set it before you share the site.
 
@@ -60,6 +78,8 @@ A classic token with the `repo` scope can reach all your repositories. Don't sha
 > Fine-grained tokens and **Sign In with GitHub** can sign in but currently fail to save with "Resource not accessible by integration". Use a classic token until this is fixed.
 
 ## 6. Optional: Sign In with GitHub
+
+![Four steps: deploy the sign-in helper, create a GitHub App, fill in the helper settings, then add base_url to config.yml](../.github/assets/github-sign-in.svg)
 
 This adds a **Sign In with GitHub** button, so you don't paste a token. Because of the known issue above, saving may still need a classic token. Do the steps in this order, because each one needs something from the one before.
 
@@ -95,7 +115,8 @@ Never put the client secret or a token in a file in your repository, not even `.
 
 | What you see | What to do |
 |---|---|
-| Build fails with "Pagefind was not able to build an index" | You created a Worker. Delete it and follow step 3 with the Pages link. |
+| Build fails with "Pagefind was not able to build an index" | Check that your build command is `npm run build` and the output directory is `dist`. Don't run `npx astro add cloudflare`; Pressless is static and uses the included `wrangler.jsonc`. |
+| Links, the sitemap or RSS still point to `pressless.pages.dev` | Set `SITE_URL` (step 4) or edit `site` in `astro.config.mjs`, then redeploy. |
 | Sign In with GitHub opens `api.netlify.com` | `base_url` is missing in `config.yml`, or the change is not live yet. Check step 6.4, wait for the rebuild, and reload with Cmd+Shift+R. |
 | The sign-in window says "GitHub App client ID or secret is not configured" | The helper has no variables yet, or they were saved without clicking **Deploy**. Repeat step 6.3. |
 | GitHub says the redirect URI is not valid | The GitHub App's Redirect URI must end with `/callback`. |

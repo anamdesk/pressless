@@ -25,6 +25,10 @@ A fast, bilingual blog you edit in the browser. Your posts live as Markdown in y
 
 <br>
 
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/anamdesk/pressless)
+
+<br>
+
 <img src=".github/assets/screenshot.png" width="860" alt="A Pressless post page with a Quick Answer box and an FAQ section">
 
 </div>
@@ -61,22 +65,39 @@ A fast, bilingual blog you edit in the browser. Your posts live as Markdown in y
 
 ## Quick start (no coding needed)
 
-First time? Follow the step-by-step guide for Cloudflare Pages and GitHub: [English](docs/setup-cloudflare.md) · [Bahasa Indonesia](docs/setup-cloudflare.id.md). It covers the traps below in detail.
+First time? Follow the step-by-step guide for Cloudflare and GitHub: [English](docs/setup-cloudflare.md) · [Bahasa Indonesia](docs/setup-cloudflare.id.md). It covers the traps below in detail.
 
-1. **Make your copy.** Click **Use this template** on GitHub (or fork this repo) and create a new repository.
-2. **Point the editor to your repo.** In your new repo, open `public/admin/config.yml`, click the pencil icon, and change `repo: anamdesk/pressless` to `repo: YOUR-USERNAME/YOUR-REPO`. Delete the `base_url:` line and the comment above it; that address belongs to the demo site, and you will add your own in the setup guide if you want Sign In with GitHub. Then commit the change.
-3. **Deploy to Cloudflare Pages.** In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git**, pick your repo, and use:
+1. **Make your copy.** Click **Use this template** on GitHub (or fork this repo). You can also run `npm create astro@latest -- --template anamdesk/pressless` locally, or use the **Deploy to Netlify** button above.
+2. **Point the editor to your repo.** In your new repo, open `public/admin/config.yml`, click the pencil icon, and change `repo: anamdesk/pressless` to `repo: YOUR-USERNAME/YOUR-REPO`. Delete the `base_url:` line and the comment above it; that address belongs to the demo site, and you will add your own in the [Sign In with GitHub](#sign-in-with-github-optional) steps if you want it. Then commit the change.
+3. **Deploy to Cloudflare.** In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git**, pick your repo, and use:
    - Framework preset: **Astro**
    - Build command: `npm run build`
    - Build output directory: `dist`
-4. **Set your site address.** Open `astro.config.mjs` and change `site:` to your address (for example `https://my-blog.pages.dev`). Commit the change, and Cloudflare will rebuild.
+
+   Cloudflare Workers works too: import the repo as a Worker with build command `npm run build` and the default deploy command `npx wrangler deploy`. Pressless includes `wrangler.jsonc` for the static files in `dist/`.
+4. **Check your site address.** Cloudflare Pages, Netlify and Vercel set it automatically from the build environment. For a custom domain, Cloudflare Workers or another host, set `SITE_URL` in your host's build environment variables (or edit `site` in `astro.config.mjs`). Set it before you share the site.
 5. **Start writing.** Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token** with a classic token ([how to make one](docs/setup-cloudflare.md#5-sign-in-to-the-editor-and-write)), and create your first post. Your site updates a minute or two after you save.
 
-> **Other hosts:** Netlify, Vercel and GitHub Pages work too. Use the same build command (`npm run build`) and output folder (`dist`). GitHub Pages needs a custom domain (or a `USERNAME.github.io` repo), because Pressless links assume the site lives at the root of its domain. The admin `noindex` headers in `public/_headers` apply on Cloudflare Pages and Netlify only.
+> **Other hosts:** Netlify, Vercel and GitHub Pages work too. Use the same build command (`npm run build`) and output folder (`dist`). GitHub Pages needs a custom domain (or a `USERNAME.github.io` repo), because Pressless links assume the site lives at the root of its domain. The admin `noindex` headers in `public/_headers` apply on Cloudflare Pages, Cloudflare Workers and Netlify only.
 
-> Signing in with GitHub on a live site needs your own sign-in helper: deploy [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) (free, on Cloudflare Workers), then set `base_url` in `public/admin/config.yml` to its URL. The `base_url` in this template points to the demo site's helper and will not work for your site. Until then, use **Sign In Using Access Token** on the admin screen.
+## Sign In with GitHub (optional)
 
-> **Known issue: saving with Sign In with GitHub.** Signing in works, but saving can fail with "Resource not accessible by integration". Fine-grained tokens fail the same way. Until this is solved, sign in with **Sign In Using Access Token** and a [classic token](https://github.com/settings/tokens/new) with the `repo` scope. Give it a short expiration and keep it in a password manager, because a classic token can reach all your repositories.
+[![Four steps: deploy the sign-in helper, create a GitHub App, fill in the helper settings, then add base_url to config.yml](.github/assets/github-sign-in.svg)](.github/assets/github-sign-in.svg)
+
+Signing in with GitHub avoids pasting a token. It needs a small free helper worker and a GitHub App. Do the four steps in order, because each step needs a value from the one before. The same steps with extra details are in [the Cloudflare setup guide, step 6](docs/setup-cloudflare.md#6-optional-sign-in-with-github).
+
+1. **Deploy the sign-in helper.** Open [the sveltia-cms-auth deploy link](https://deploy.workers.cloudflare.com/?url=https://github.com/sveltia/sveltia-cms-auth), keep the project name `sveltia-cms-auth`, and click **Deploy**. Copy its address, for example `https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev`.
+2. **Create a GitHub App.** Open [this pre-filled form](https://github.com/settings/apps/new?name=Sveltia+CMS+Auth&url=https://github.com/sveltia/sveltia-cms-auth&webhook_active=false&contents=write&pull_requests=write). Give it any unique name. Set **Redirect URI** to your helper address followed by `/callback` (without `/callback`, sign-in fails), and keep **Contents** and **Pull requests** at *Read and write*. Click **Create GitHub App**, copy the **Client ID**, click **Generate a new client secret**, copy the secret, then open **Install App → Install** and install it on your blog repository.
+3. **Fill in the helper settings.** In Cloudflare, open **Workers & Pages → sveltia-cms-auth → Settings → Variables and Secrets** and add `GITHUB_CLIENT_ID` (Text), `GITHUB_CLIENT_SECRET` (Secret), and `ALLOWED_DOMAINS` (Text: your site's host without `https://`, for example `my-blog.pages.dev`). Click **Deploy**.
+4. **Tell the editor about the helper.** Add this under `backend:` in `public/admin/config.yml` and commit:
+
+   ```yaml
+   base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+   ```
+
+   After the rebuild, reload `/admin` with Cmd+Shift+R (Ctrl+Shift+R on Windows) and click **Sign In with GitHub**.
+
+> **Known issue: saving with Sign In with GitHub.** Signing in works, but saving through a GitHub App or fine-grained token can fail with "Resource not accessible by integration". Until this is solved, sign in with **Sign In Using Access Token** and a [classic token](https://github.com/settings/tokens/new) with the `repo` scope. Give it a short expiration and keep it in a password manager, because a classic token can reach all your repositories.
 
 ## Local development
 
@@ -108,6 +129,7 @@ src/utils/           Core helpers: languages (i18n.ts), live posts (posts.ts, po
 src/pages/           Routes: pages, feeds, sitemap, robots.txt, llms.txt
 src/layouts/         Theme: page shell, header, footer, meta tags
 src/components/      Theme: post card, post detail
+wrangler.jsonc       Cloudflare Workers static assets config
 ```
 
 The sample posts in English and Indonesian are separate examples, not translations of each other. Replace them with your own posts. To pair a translation, give the English and Indonesian files the same name in their folders; only those pairs get `hreflang` tags and a direct language-switcher link.
@@ -118,7 +140,7 @@ To change the look, edit `src/layouts/` and `src/components/`. To change how con
 
 | What | Where |
 |---|---|
-| Site address | `site` in `astro.config.mjs` |
+| Site address | `SITE_URL` environment variable, or `site` in `astro.config.mjs` (Cloudflare Pages, Netlify and Vercel are read automatically) |
 | GitHub repo and branch the editor saves to | `backend` in `public/admin/config.yml` |
 | Title, menu, analytics, ads, comments, contact form | **Site Settings** in the editor (saved to `src/data/settings.json`) |
 | Languages | `i18n` in `astro.config.mjs`, `LOCALES` in `src/utils/i18n.ts`, `i18n` in `public/admin/config.yml` and the routes under `src/pages/id/` |

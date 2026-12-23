@@ -9,6 +9,7 @@ This file is the single source of instructions for every agent (Codex, Cursor, C
 | Path | Role |
 |---|---|
 | `src/utils/i18n.ts` | Core: languages, `parseEntryId` (entry id → `{ lang, slug }`), `localePrefix`, alternates (`collectAlternates`, `collectTagAlternates`, `hreflangLinks`) and `tagPath` |
+| `src/utils/site-url.ts` | Core: picks the site address from hosting environment variables or `SITE_URL` (used by `astro.config.mjs`) |
 | `src/utils/posts.ts` | Core: `getLivePosts(lang?)`, reads live posts from Astro content |
 | `src/utils/post-rules.ts` | Core: `isLive` and `livePosts` publish rules and newest-first order |
 | `src/content.config.ts` | Core: content collection setup (posts, pages, categories) |
@@ -18,6 +19,7 @@ This file is the single source of instructions for every agent (Codex, Cursor, C
 | `src/content/<collection>/<lang>/` | Content files, one folder per language |
 | `src/data/settings.json` | Site Settings, edited from the CMS |
 | `public/admin/config.yml` | CMS fields; must match the schemas |
+| `wrangler.jsonc` | Cloudflare Workers static assets config (uploads `dist/`) |
 
 ## Commands
 

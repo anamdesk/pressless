@@ -7,6 +7,7 @@ Want to help? Pick an item and open an issue first, so we can agree on the appro
 ## Now
 
 - [ ] **Split the theme from the core:** keep the layouts and components in one theme folder that gets ready-made data, so a new theme is just a copied folder.
+- [ ] **Shared page templates for both languages, so a fix is made once:** remove the duplicated English and Indonesian route files.
 - [ ] **WordPress importer:** a script that turns a WordPress export (WXR XML) into Pressless Markdown posts, pages, categories and images.
 
 ## Next: built-in features, each with an on/off switch
@@ -21,7 +22,6 @@ Want to help? Pick an item and open an issue first, so we can agree on the appro
 - [ ] Post series with previous/next navigation
 - [ ] Cookie consent that controls GA, GTM and AdSense
 - [ ] Dark mode
-- [ ] Shared page templates for both languages, so a fix is made once
 
 ## Later
 
