@@ -1,7 +1,7 @@
 {
   "name": "pressless",
   "description": "Publish everything. Maintain nothing. A fast, bilingual static blog with a browser editor, built with Astro and Sveltia CMS.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "MIT",
   "repository": {
     "type": "git",

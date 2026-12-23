@@ -6,6 +6,14 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-23
+
+### Security
+- `vercel.json` sends the same security headers as `public/_headers` (`nosniff`, `Referrer-Policy`, and `noindex` plus no framing for `/admin`), so they now apply on Vercel too. A test keeps the two files in sync.
+
+### Changed
+- README and both setup guides explain that the site address is written at build time: after renaming the site or adding a custom domain, redeploy (or update `SITE_URL`).
+
 ## [0.2.0] - 2026-12-23
 
 ### Added
@@ -77,7 +85,8 @@ First public release.
 - JSON-LD output escapes `<`, so text such as `</script>` in a title cannot inject a script.
 - Site-wide `nosniff` and `Referrer-Policy` headers; `/admin` is `noindex` and cannot be framed (Cloudflare Pages and Netlify).
 
-[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/anamdesk/pressless/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/anamdesk/pressless/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/anamdesk/pressless/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/anamdesk/pressless/compare/v0.1.0...v0.1.1

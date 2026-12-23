@@ -75,10 +75,10 @@ First time? Follow the step-by-step guide for Cloudflare and GitHub: [English](d
    - Build output directory: `dist`
 
    Cloudflare Workers works too: import the repo as a Worker with build command `npm run build` and the default deploy command `npx wrangler deploy`. Pressless includes `wrangler.jsonc` for the static files in `dist/`.
-4. **Set your site address.** Netlify and Vercel set it automatically from the build environment. On Cloudflare Pages, Cloudflare Workers, a custom domain or another host, set `SITE_URL` in your host's build environment variables (or edit `site` in `astro.config.mjs`). Set it before you share the site.
+4. **Set your site address.** Netlify and Vercel set it automatically from the build environment. On Cloudflare Pages, Cloudflare Workers, a custom domain or another host, set `SITE_URL` in your host's build environment variables (or edit `site` in `astro.config.mjs`). Set it before you share the site. The address is written at build time: after you rename the site or add a custom domain, redeploy (or set `SITE_URL`), or links will still point to the old address.
 5. **Start writing.** Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token** with a classic token ([how to make one](docs/setup-cloudflare.md#5-sign-in-to-the-editor-and-write)), and create your first post. Your site updates a minute or two after you save.
 
-> **Other hosts:** Netlify, Vercel and GitHub Pages work too. Use the same build command (`npm run build`) and output folder (`dist`). GitHub Pages needs a custom domain (or a `USERNAME.github.io` repo), because Pressless links assume the site lives at the root of its domain. The admin `noindex` headers in `public/_headers` apply on Cloudflare Pages, Cloudflare Workers and Netlify only.
+> **Other hosts:** Netlify, Vercel and GitHub Pages work too. Use the same build command (`npm run build`) and output folder (`dist`). GitHub Pages needs a custom domain (or a `USERNAME.github.io` repo), because Pressless links assume the site lives at the root of its domain. The security headers (including admin `noindex`) come from `public/_headers` on Cloudflare Pages, Cloudflare Workers and Netlify, and from `vercel.json` on Vercel. GitHub Pages does not send them.
 
 ## Sign In with GitHub (optional)
 

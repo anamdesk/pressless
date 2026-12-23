@@ -118,6 +118,7 @@ Never put the client secret or a token in a file in your repository, not even `.
 |---|---|
 | Build fails with "Pagefind was not able to build an index" | Check that your build command is `npm run build` and the output directory is `dist`. Don't run `npx astro add cloudflare`; Pressless is static and uses the included `wrangler.jsonc`. |
 | Links, the sitemap or RSS still point to `pressless.pages.dev` | Set `SITE_URL` (step 4) or edit `site` in `astro.config.mjs`, then redeploy. |
+| Links point to an old name after you renamed the site or added a domain | The address is written at build time. Update `SITE_URL` if you set it, then redeploy. |
 | Sign In with GitHub opens `api.netlify.com` | `base_url` is missing in `config.yml`, or the change is not live yet. Check step 6.4, wait for the rebuild, and reload with Cmd+Shift+R. |
 | The sign-in window says "GitHub App client ID or secret is not configured" | The helper has no variables yet, or they were saved without clicking **Deploy**. Repeat step 6.3. |
 | GitHub says the redirect URI is not valid | The GitHub App's Redirect URI must end with `/callback`. |
