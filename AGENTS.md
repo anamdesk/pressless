@@ -9,7 +9,7 @@ This file is the single source of instructions for every agent (Codex, Cursor, C
 | Path | Role |
 |---|---|
 | `src/utils/i18n.ts` | Core: languages, `parseEntryId` (entry id → `{ lang, slug }`), `localePrefix`, alternates (`collectAlternates`, `collectTagAlternates`, `hreflangLinks`) and `tagPath` |
-| `src/utils/site-url.ts` | Core: picks the site address from hosting environment variables or `SITE_URL` (used by `astro.config.mjs`) |
+| `src/utils/site-url.ts` | Core: picks the site address from `SITE_URL` or Netlify/Vercel environment variables (used by `astro.config.mjs`) |
 | `src/utils/posts.ts` | Core: `getLivePosts(lang?)`, reads live posts from Astro content |
 | `src/utils/post-rules.ts` | Core: `isLive` and `livePosts` publish rules and newest-first order |
 | `src/content.config.ts` | Core: content collection setup (posts, pages, categories) |

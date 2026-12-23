@@ -2,9 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DEFAULT_SITE_URL, siteUrl } from './site-url.ts';
 
-test('siteUrl reads the site address from the hosting environment', () => {
+test('siteUrl reads the site address from SITE_URL or the Netlify and Vercel environment', () => {
   assert.equal(siteUrl({ SITE_URL: 'https://blog.example.com/' }), 'https://blog.example.com');
-  assert.equal(siteUrl({ CF_PAGES_URL: 'https://my-blog.pages.dev' }), 'https://my-blog.pages.dev');
   assert.equal(
     siteUrl({
       DEPLOY_PRIME_URL: 'https://deploy--my-blog.netlify.app',
@@ -19,11 +18,15 @@ test('siteUrl reads the site address from the hosting environment', () => {
   );
 });
 
-test('siteUrl prefers an explicit SITE_URL and falls back to the demo address', () => {
+test('siteUrl ignores the Cloudflare deployment URL and falls back to the demo address', () => {
+  assert.equal(
+    siteUrl({ CF_PAGES_URL: 'https://403c5f49.pressless.pages.dev' }),
+    DEFAULT_SITE_URL
+  );
   assert.equal(
     siteUrl({
       SITE_URL: 'https://blog.example.com',
-      CF_PAGES_URL: 'https://my-blog.pages.dev',
+      CF_PAGES_URL: 'https://403c5f49.pressless.pages.dev',
     }),
     'https://blog.example.com'
   );
