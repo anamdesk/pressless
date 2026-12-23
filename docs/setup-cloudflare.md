@@ -80,13 +80,11 @@ Steps 3 and 4 are both needed. A token with no repository, or without **Contents
 
 A [classic token](https://github.com/settings/tokens/new) with the `repo` scope also works, but it can reach all your repositories, so prefer the fine-grained token.
 
-> **Known issue:** **Sign In with GitHub** ([section 6](#6-optional-sign-in-with-github)) can sign in but may fail to save with "Resource not accessible by integration". Until this is solved, save with a fine-grained token.
-
 ## 6. Optional: Sign In with GitHub
 
 ![Four steps: deploy the sign-in helper, create a GitHub App, fill in the helper settings, then add base_url to config.yml](../.github/assets/github-sign-in.svg)
 
-This adds a **Sign In with GitHub** button, so you don't paste a token. Because of the known issue above, saving may still need a fine-grained token. Do the steps in this order, because each one needs something from the one before.
+This adds a **Sign In with GitHub** button, so you don't paste a token. Do the steps in this order, because each one needs something from the one before.
 
 1. **Deploy the sign-in helper.** Open [the sveltia-cms-auth deploy link](https://deploy.workers.cloudflare.com/?url=https://github.com/sveltia/sveltia-cms-auth), keep the project name `sveltia-cms-auth`, and click **Deploy**. Copy its address, for example `https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev`.
 2. **Create a GitHub App.** Open [this pre-filled form](https://github.com/settings/apps/new?name=Sveltia+CMS+Auth&url=https://github.com/sveltia/sveltia-cms-auth&webhook_active=false&contents=write&pull_requests=write).
@@ -94,7 +92,7 @@ This adds a **Sign In with GitHub** button, so you don't paste a token. Because 
    - Redirect URI: your helper address followed by `/callback`, for example `https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev/callback`. Without `/callback`, sign-in fails.
    - Repository permissions: **Contents** and **Pull requests** set to *Read and write*. Leave everything else at *No access*.
    - Click **Create GitHub App**. Copy the **Client ID** (it starts with `Iv`). Click **Generate a new client secret** and copy it right away.
-   - In the left menu, open **Install App → Install → Only select repositories**, pick your blog repository, and click **Install**.
+   - In the left menu, open **Install App → Install → Only select repositories**, pick your blog repository, and click **Install**. Then check that the App shows at [github.com/settings/installations](https://github.com/settings/installations). Creating the App is not enough: without the install, signing in works but saving fails.
 3. **Give the helper its settings.** In Cloudflare, open **Workers & Pages → sveltia-cms-auth → Settings → Variables and Secrets** and add:
 
    | Name | Value | Type |
@@ -127,5 +125,5 @@ Never put the client secret or a token in a file in your repository, not even `.
 | The sign-in window says "GitHub App client ID or secret is not configured" | The helper has no variables yet, or they were saved without clicking **Deploy**. Repeat step 6.3. |
 | GitHub says the redirect URI is not valid | The GitHub App's Redirect URI must end with `/callback`. |
 | Saving fails with "Resource not accessible by personal access token" | The token has no repository or no write access. Edit it: pick your repository and add **Contents: Read and write** (step 5). |
-| Saving fails with "Resource not accessible by integration" | Sign out in the editor and sign in with a fine-grained token (step 5). |
+| Saving fails with "Resource not accessible by integration" | The GitHub App is not installed on your repository. Install it (step 6), then sign out and sign in again in the editor. |
 | Saving works but the site doesn't change | Wait a minute or two for Cloudflare to rebuild, then reload. Check the build in **Workers & Pages → your project → Deployments**. |

@@ -87,7 +87,7 @@ First time? Follow the step-by-step guide for Cloudflare and GitHub: [English](d
 Signing in with GitHub avoids pasting a token. It needs a small free helper worker and a GitHub App. Do the four steps in order, because each step needs a value from the one before. The same steps with extra details are in [the Cloudflare setup guide, step 6](docs/setup-cloudflare.md#6-optional-sign-in-with-github).
 
 1. **Deploy the sign-in helper.** Open [the sveltia-cms-auth deploy link](https://deploy.workers.cloudflare.com/?url=https://github.com/sveltia/sveltia-cms-auth), keep the project name `sveltia-cms-auth`, and click **Deploy**. Copy its address, for example `https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev`.
-2. **Create a GitHub App.** Open [this pre-filled form](https://github.com/settings/apps/new?name=Sveltia+CMS+Auth&url=https://github.com/sveltia/sveltia-cms-auth&webhook_active=false&contents=write&pull_requests=write). Give it any unique name. Set **Redirect URI** to your helper address followed by `/callback` (without `/callback`, sign-in fails), and keep **Contents** and **Pull requests** at *Read and write*. Click **Create GitHub App**, copy the **Client ID**, click **Generate a new client secret**, copy the secret, then open **Install App → Install** and install it on your blog repository.
+2. **Create a GitHub App.** Open [this pre-filled form](https://github.com/settings/apps/new?name=Sveltia+CMS+Auth&url=https://github.com/sveltia/sveltia-cms-auth&webhook_active=false&contents=write&pull_requests=write). Give it any unique name. Set **Redirect URI** to your helper address followed by `/callback` (without `/callback`, sign-in fails), and keep **Contents** and **Pull requests** at *Read and write*. Click **Create GitHub App**, copy the **Client ID**, click **Generate a new client secret**, copy the secret, then open **Install App → Install** and install it on your blog repository. Check that the App now shows at [github.com/settings/installations](https://github.com/settings/installations): if it is only created and not installed, signing in works but saving fails with "Resource not accessible by integration".
 3. **Fill in the helper settings.** In Cloudflare, open **Workers & Pages → sveltia-cms-auth → Settings → Variables and Secrets** and add `GITHUB_CLIENT_ID` (Text), `GITHUB_CLIENT_SECRET` (Secret), and `ALLOWED_DOMAINS` (Text: your site's host without `https://`, for example `my-blog.pages.dev`). Click **Deploy**.
 4. **Tell the editor about the helper.** Add this under `backend:` in `public/admin/config.yml` and commit:
 
@@ -97,7 +97,7 @@ Signing in with GitHub avoids pasting a token. It needs a small free helper work
 
    After the rebuild, reload `/admin` with Cmd+Shift+R (Ctrl+Shift+R on Windows) and click **Sign In with GitHub**.
 
-> **Known issue: saving with Sign In with GitHub.** Signing in works, but saving through the GitHub App can fail with "Resource not accessible by integration". Until this is solved, choose **Sign In Using Access Token** and use a [fine-grained token](docs/setup-cloudflare.md#5-sign-in-to-the-editor-and-write) limited to your blog repository with **Contents: Read and write**.
+> **Saving fails with "Resource not accessible by integration"?** The GitHub App is not installed on your blog repository. Open **Install App** in the App settings, install it on the repository, then sign out and sign in again in the editor.
 
 ## Local development
 

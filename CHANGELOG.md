@@ -7,7 +7,10 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 ## [Unreleased]
 
 ### Changed
-- README and both setup guides now use a fine-grained token (only your blog repository, **Contents: Read and write**) instead of a classic `repo` token. Saving with a fine-grained token works; it failed before when the token had no repository selected or no Contents permission. The known issue now covers only Sign In with GitHub.
+- README and both setup guides now use a fine-grained token (only your blog repository, **Contents: Read and write**) instead of a classic `repo` token. Saving with a fine-grained token works; it failed before when the token had no repository selected or no Contents permission.
+
+### Fixed
+- Removed the known issue about saving with Sign In with GitHub. Saving works once the GitHub App is installed on the repository; it failed when the App was created but not installed. The guides now say to check [github.com/settings/installations](https://github.com/settings/installations) after installing, and the troubleshooting row explains the fix.
 
 ## [0.2.1] - 2026-12-23
 

@@ -80,13 +80,11 @@ Langkah 3 dan 4 sama-sama wajib. Token tanpa repo, atau tanpa **Contents: Read a
 
 [Token classic](https://github.com/settings/tokens/new) dengan scope `repo` juga bisa, tapi bisa mengakses semua repo-mu, jadi lebih baik pakai token fine-grained.
 
-> **Masalah yang diketahui:** **Sign In with GitHub** ([bagian 6](#6-opsional-sign-in-with-github)) bisa dipakai untuk masuk, tapi mungkin gagal menyimpan dengan pesan "Resource not accessible by integration". Sampai masalah ini diperbaiki, simpan dengan token fine-grained.
-
 ## 6. Opsional: Sign In with GitHub
 
 ![Empat langkah: deploy layanan login, buat GitHub App, isi pengaturan layanan login, lalu tambahkan base_url ke config.yml](../.github/assets/github-sign-in.svg)
 
-Langkah ini menambahkan tombol **Sign In with GitHub**, jadi kamu tidak perlu menempel token. Karena masalah di atas, menyimpan mungkin tetap butuh token fine-grained. Ikuti urutannya, karena setiap langkah butuh hasil dari langkah sebelumnya.
+Langkah ini menambahkan tombol **Sign In with GitHub**, jadi kamu tidak perlu menempel token. Ikuti urutannya, karena setiap langkah butuh hasil dari langkah sebelumnya.
 
 1. **Deploy layanan login.** Buka [tautan deploy sveltia-cms-auth](https://deploy.workers.cloudflare.com/?url=https://github.com/sveltia/sveltia-cms-auth), biarkan nama proyek `sveltia-cms-auth`, lalu klik **Deploy**. Salin alamatnya, misalnya `https://sveltia-cms-auth.SUBDOMAIN-KAMU.workers.dev`.
 2. **Buat GitHub App.** Buka [form yang sudah terisi ini](https://github.com/settings/apps/new?name=Sveltia+CMS+Auth&url=https://github.com/sveltia/sveltia-cms-auth&webhook_active=false&contents=write&pull_requests=write).
@@ -94,7 +92,7 @@ Langkah ini menambahkan tombol **Sign In with GitHub**, jadi kamu tidak perlu me
    - Redirect URI: alamat layanan login ditambah `/callback`, misalnya `https://sveltia-cms-auth.SUBDOMAIN-KAMU.workers.dev/callback`. Tanpa `/callback`, login akan gagal.
    - Repository permissions: **Contents** dan **Pull requests** diatur *Read and write*. Sisanya biarkan *No access*.
    - Klik **Create GitHub App**. Salin **Client ID** (diawali `Iv`). Klik **Generate a new client secret** dan langsung salin.
-   - Di menu kiri, buka **Install App → Install → Only select repositories**, pilih repo blog-mu, lalu klik **Install**.
+   - Di menu kiri, buka **Install App → Install → Only select repositories**, pilih repo blog-mu, lalu klik **Install**. Lalu pastikan App muncul di [github.com/settings/installations](https://github.com/settings/installations). Membuat App saja belum cukup: tanpa install, login berhasil tapi menyimpan gagal.
 3. **Isi pengaturan layanan login.** Di Cloudflare, buka **Workers & Pages → sveltia-cms-auth → Settings → Variables and Secrets**, lalu tambahkan:
 
    | Nama | Nilai | Tipe |
@@ -127,5 +125,5 @@ Jangan pernah menaruh client secret atau token di file dalam repo, termasuk `.en
 | Jendela login menampilkan "GitHub App client ID or secret is not configured" | Variabel layanan login belum diisi, atau sudah diisi tapi belum klik **Deploy**. Ulangi langkah 6.3. |
 | GitHub bilang redirect URI tidak valid | Redirect URI di GitHub App harus diakhiri `/callback`. |
 | Menyimpan gagal dengan "Resource not accessible by personal access token" | Token belum punya repo atau izin tulis. Edit token: pilih repo-mu dan tambahkan **Contents: Read and write** (langkah 5). |
-| Menyimpan gagal dengan "Resource not accessible by integration" | Sign out di editor, lalu masuk dengan token fine-grained (langkah 5). |
+| Menyimpan gagal dengan "Resource not accessible by integration" | GitHub App belum di-install di repo-mu. Install (langkah 6), lalu sign out dan masuk lagi di editor. |
 | Menyimpan berhasil tapi situs tidak berubah | Tunggu satu atau dua menit sampai Cloudflare selesai membangun ulang, lalu muat ulang. Cek build di **Workers & Pages → proyekmu → Deployments**. |
