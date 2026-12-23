@@ -12,7 +12,7 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 - Unit tests for the post publish rules (drafts, future dates, order, language), the site address resolver, and a sync test that fails when content schemas, CMS fields and `settings.json` drift apart.
 
 ### Changed
-- English and Indonesian routes now share page templates and a label dictionary (`src/components/pages/`, `src/utils/labels.ts`, `src/utils/route-paths.ts`). URLs and page output are unchanged.
+- English and Indonesian routes now share page templates and a label dictionary (`src/components/pages/`, `src/utils/labels.ts`, `src/utils/route-paths.ts`). URLs are unchanged. The English home page title is now "Latest Posts | Pressless", matching the Indonesian home page.
 - Setup guides (English and Indonesian) now explain Cloudflare Pages versus Workers and how to set the site address; the README quick start matches.
 - Removed the unused `language` key from `src/data/settings.json`. The site never read it and the CMS had no field for it.
 - README, setup guides and contributor docs now match what the code does today: quick start removes the demo `base_url`; the drafts feature is called "Drafts and future-dated posts"; the sample posts are explained as separate examples, not translations; the Languages row lists the `src/pages/id/` routes; and translated content is paired by using the same slug in both language folders.
