@@ -104,7 +104,7 @@ public/admin/        Sveltia CMS: config.yml defines every editor field
 src/content/         Your content (Markdown), one folder per language
   posts/  pages/  categories/
 src/data/settings.json   Site settings edited from the CMS
-src/utils/           Core helpers: languages (i18n.ts), live posts (posts.ts)
+src/utils/           Core helpers: languages (i18n.ts), live posts (posts.ts, post-rules.ts)
 src/pages/           Routes: pages, feeds, sitemap, robots.txt, llms.txt
 src/layouts/         Theme: page shell, header, footer, meta tags
 src/components/      Theme: post card, post detail
