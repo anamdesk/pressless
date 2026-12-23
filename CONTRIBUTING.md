@@ -23,7 +23,7 @@ Open `http://localhost:4321`. The editor is at `/admin` (choose **Work with Loca
 
 - **Keep it small.** Pick the smallest change that solves the problem. Don't add a dependency for something a few lines can do.
 - **Make features optional.** A feature that not every site needs gets an on/off switch in Site Settings (`src/data/settings.json` and `public/admin/config.yml`), like `enableComments`.
-- **Support both languages.** Text the reader sees must work in English and Indonesian.
+- **Support both languages.** Text the reader sees must work in English and Indonesian. Pair a translation by using the same slug in both language folders.
 - **Keep the theme and the core apart.** Logic goes in `src/utils/` and `src/pages/`; markup and styles go in `src/layouts/` and `src/components/`.
 
 Using an AI coding agent? Point it to [AGENTS.md](AGENTS.md). It holds the project map and the rules above.

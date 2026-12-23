@@ -13,7 +13,7 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 const { page } = Astro.props;
 ---
 
-<BaseLayout lang="id" title={`Artikel - Halaman ${page.currentPage}`} disableAlternates={true}>
+<BaseLayout lang="id" title={`Artikel - Halaman ${page.currentPage}`}>
   <h1 style="margin-top: 0;">Artikel Terbaru (Halaman {page.currentPage})</h1>
 
   {page.data.map((post) => <PostCard post={post} lang="id" />)}

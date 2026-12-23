@@ -50,7 +50,7 @@ A fast, bilingual blog you edit in the browser. Your posts live as Markdown in y
 | | |
 |---|---|
 | ✍️ **Browser editor** | Write posts, pages and categories, and change site settings at `/admin`. No code needed. |
-| 🌏 **Bilingual** | English and Indonesian, with a language switcher and `hreflang` tags on the home and static pages. |
+| 🌏 **Bilingual** | English and Indonesian, with a language switcher. Translated pages, posts and shared tags get `hreflang` tags. |
 | 🔎 **SEO, AEO and GEO** | Article and FAQ schema, a Quick Answer field, Open Graph, sitemap, RSS, `robots.txt` and `llms.txt`. |
 | ⚡ **Search** | Full-text search with [Pagefind](https://pagefind.app), built at deploy time. No external service. |
 | 💬 **Comments** | [Giscus](https://giscus.app), powered by GitHub Discussions. |
@@ -110,7 +110,7 @@ src/layouts/         Theme: page shell, header, footer, meta tags
 src/components/      Theme: post card, post detail
 ```
 
-The sample posts in English and Indonesian are separate examples, not translations of each other. Replace them with your own posts.
+The sample posts in English and Indonesian are separate examples, not translations of each other. Replace them with your own posts. To pair a translation, give the English and Indonesian files the same name in their folders; only those pairs get `hreflang` tags and a direct language-switcher link.
 
 To change the look, edit `src/layouts/` and `src/components/`. To change how content is loaded or routed, edit `src/utils/` and `src/pages/`.
 

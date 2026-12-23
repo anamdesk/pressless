@@ -20,7 +20,7 @@ export async function getStaticPaths() {
 const { category, posts } = Astro.props;
 ---
 
-<BaseLayout lang="id" disableAlternates={true} title={`Kategori: ${category.data.title}`}>
+<BaseLayout lang="id" title={`Kategori: ${category.data.title}`}>
   <h1 style="margin-top: 0;">Kategori: {category.data.title}</h1>
   {posts.map((post) => {
     const { slug } = parseEntryId(post.id);

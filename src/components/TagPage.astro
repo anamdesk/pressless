@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localePrefix, parseEntryId, type Alternates, type Locale } from '../utils/i18n';
+
+interface Props {
+  lang: Locale;
+  tag: string;
+  posts: CollectionEntry<'posts'>[];
+  alternates: Alternates;
+}
+
+const { lang, tag, posts, alternates } = Astro.props;
+const prefix = localePrefix(lang);
+const dateLocale = lang === 'id' ? 'id-ID' : 'en-US';
+---
+
+<BaseLayout
+  lang={lang}
+  alternates={alternates}
+  title={`Tag: #${tag}`}
+  description={lang === 'id' ? `Artikel dengan tag #${tag}` : `Articles tagged with #${tag}`}
+>
+  <h1 style="margin-top: 0;">Tag: #{tag}</h1>
+
+  {posts.map((post) => {
+    const { slug } = parseEntryId(post.id);
+    const summary = post.data.description || post.data.directAnswer;
+    return (
+      <article style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);">
+        <h2 style="margin: 0 0 0.25rem 0;">
+          <a href={`${prefix}/posts/${slug}`}>{post.data.title}</a>
+        </h2>
+        <small style="color: var(--muted);">
+          {post.data.date.toLocaleDateString(dateLocale, { dateStyle: 'medium' })}
+        </small>
+        {summary && <p>{summary}</p>}
+      </article>
+    );
+  })}
+
+  <p style="margin-top: 2rem;">
+    <a href={prefix || '/'}>{lang === 'id' ? '← Kembali ke Beranda' : '← Back to Home'}</a>
+  </p>
+</BaseLayout>
