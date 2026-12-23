@@ -6,11 +6,16 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-23
+
 ### Changed
 - README and both setup guides now use a fine-grained token (only your blog repository, **Contents: Read and write**) instead of a classic `repo` token. Saving with a fine-grained token works; it failed before when the token had no repository selected or no Contents permission.
 
 ### Fixed
 - Removed the known issue about saving with Sign In with GitHub. Saving works once the GitHub App is installed on the repository; it failed when the App was created but not installed. The guides now say to check [github.com/settings/installations](https://github.com/settings/installations) after installing, and the troubleshooting row explains the fix.
+
+### How to upgrade
+- No code changes. If saving fails, check that your GitHub App is listed at [github.com/settings/installations](https://github.com/settings/installations) with access to your blog repository, or sign in with a fine-grained token that has **Contents: Read and write** on it.
 
 ## [0.2.1] - 2026-12-23
 
@@ -91,7 +96,8 @@ First public release.
 - JSON-LD output escapes `<`, so text such as `</script>` in a title cannot inject a script.
 - Site-wide `nosniff` and `Referrer-Policy` headers; `/admin` is `noindex` and cannot be framed (Cloudflare Pages and Netlify).
 
-[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/anamdesk/pressless/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/anamdesk/pressless/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/anamdesk/pressless/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/anamdesk/pressless/compare/v0.1.1...v0.1.2
