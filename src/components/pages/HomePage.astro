@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../PostCard.astro';
+import { useLabels, type Locale } from '../../utils/labels';
+
+interface Props {
+  lang: Locale;
+  posts: CollectionEntry<'posts'>[];
+  hasNextPage: boolean;
+}
+
+const { lang, posts, hasNextPage } = Astro.props;
+const l = useLabels(lang);
+const prefix = lang === 'id' ? '/id' : '';
+---
+<BaseLayout lang={lang} alternates={{ en: '/', id: '/id' }} title={l.home.title}>
+  <h1 style="margin-top: 0;">{l.home.heading}</h1>
+
+  {posts.length === 0 ? (
+    <p>
+      {l.home.empty} <a href="/admin/index.html">/admin/index.html</a>.
+    </p>
+  ) : (
+    <>
+      {posts.map((post) => <PostCard post={post} lang={lang} />)}
+
+      {hasNextPage && (
+        <nav class="pagination" aria-label="Pagination">
+          <span></span>
+          <a href={`${prefix}/page/2`} class="badge">{l.home.older}</a>
+        </nav>
+      )}
+    </>
+  )}
+</BaseLayout>

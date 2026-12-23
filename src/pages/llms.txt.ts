@@ -5,7 +5,7 @@ import { localePrefix, parseEntryId } from '../utils/i18n';
 import settings from '../data/settings.json';
 
 export const GET: APIRoute = async ({ site }) => {
-  const baseUrl = site ?? new URL('https://pressless.pages.dev');
+  const baseUrl = site!; // always set: astro.config.mjs uses siteUrl()
   const sortedPosts = await getLivePosts();
   const pages = await getCollection('pages');
 

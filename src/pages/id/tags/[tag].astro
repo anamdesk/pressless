@@ -1,25 +1,12 @@
 ---
 import TagPage from '../../../components/TagPage.astro';
-import { getLivePosts } from '../../../utils/posts';
-import { collectTagAlternates, parseEntryId } from '../../../utils/i18n';
+import { getTagPaths } from '../../../utils/route-paths';
+import type { Locale } from '../../../utils/i18n';
 
 export async function getStaticPaths() {
-  const allPosts = await getLivePosts();
-  const alternates = collectTagAlternates(allPosts.map((post) => ({ id: post.id, tags: post.data.tags })));
-  const posts = allPosts.filter((post) => parseEntryId(post.id).lang === 'id');
-  const uniqueTags = [...new Set(posts.flatMap((post) => post.data.tags || []))];
-
-  return uniqueTags.map((tag) => ({
-    params: { tag },
-    props: {
-      tag,
-      posts: posts.filter((post) => post.data.tags?.includes(tag)),
-      alternates: alternates.get(tag) ?? {},
-    },
-  }));
+  return getTagPaths('id' as Locale);
 }
 
 const { tag, posts, alternates } = Astro.props;
 ---
-
 <TagPage lang="id" tag={tag} posts={posts} alternates={alternates} />

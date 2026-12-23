@@ -12,6 +12,7 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 - Unit tests for the post publish rules (drafts, future dates, order, language), the site address resolver, and a sync test that fails when content schemas, CMS fields and `settings.json` drift apart.
 
 ### Changed
+- English and Indonesian routes now share page templates and a label dictionary (`src/components/pages/`, `src/utils/labels.ts`, `src/utils/route-paths.ts`). URLs are unchanged. The English home page title is now "Latest Posts | Pressless", matching the Indonesian home page.
 - Setup guides (English and Indonesian) now explain Cloudflare Pages versus Workers and how to set the site address; the README quick start matches.
 - Removed the unused `language` key from `src/data/settings.json`. The site never read it and the CMS had no field for it.
 - README, setup guides and contributor docs now match what the code does today: quick start removes the demo `base_url`; the drafts feature is called "Drafts and future-dated posts"; the sample posts are explained as separate examples, not translations; the Languages row lists the `src/pages/id/` routes; and translated content is paired by using the same slug in both language folders.
@@ -20,6 +21,7 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 - Corrected the earlier note that implied saving through Sign In with GitHub works end to end: signing in works, but saving can still fail with "Resource not accessible by integration". Use a classic access token until this is fixed.
 
 ### Fixed
+- On Netlify, the canonical address now comes from `URL` (the production address), not `DEPLOY_PRIME_URL` (a branch address). Vercel's per-deployment `VERCEL_URL` is no longer used.
 - Cloudflare Pages no longer uses its per-deployment `CF_PAGES_URL` as the canonical site address; set `SITE_URL` to your production address.
 - `hreflang` tags are now emitted only for real translation pairs (same slug in both language folders), for the home page, static pages and posts. Before, pages claimed translations that might not exist and posts had none.
 - Tag pages now exist for each language (`/tags/<tag>` and `/id/tags/<tag>`), list only posts in that language, use that language's date format, and encode tags in URLs. A tag used in both languages gets `hreflang` tags and a language-switcher link to the other tag page. Indonesian tag links moved from `/tags/<tag>` to `/id/tags/<tag>`; update any links you made by hand.

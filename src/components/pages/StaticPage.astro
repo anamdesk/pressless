@@ -1,0 +1,32 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import settings from '../../data/settings.json';
+import { useLabels, type Locale } from '../../utils/labels';
+import type { Alternates } from '../../utils/i18n';
+
+interface Props {
+  lang: Locale;
+  page: CollectionEntry<'pages'>;
+  alternates: Alternates;
+}
+
+const { lang, page, alternates } = Astro.props;
+const l = useLabels(lang);
+const { Content } = await render(page);
+---
+<BaseLayout lang={lang} alternates={alternates} title={page.data.title}>
+  <article>
+    <h1 style="margin-top: 0;">{page.data.title}</h1>
+    <Content />
+    {page.data.enableContactForm && settings.web3formsKey && (
+      <form action="https://api.web3forms.com/submit" method="POST" style="display: grid; gap: 1rem; margin-top: 1.5rem;">
+        <input type="hidden" name="access_key" value={settings.web3formsKey} />
+        <input type="text" name="name" placeholder={l.static.yourName} required style="padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px;" />
+        <input type="email" name="email" placeholder={l.static.emailAddress} required style="padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px;" />
+        <textarea name="message" rows="5" placeholder={l.static.message} required style="padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px;"></textarea>
+        <button type="submit" style="padding: 0.7rem 1.25rem; background: var(--accent); color: #fff; border: none; border-radius: 6px; width: fit-content;">{l.static.sendMessage}</button>
+      </form>
+    )}
+  </article>
+</BaseLayout>
