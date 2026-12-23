@@ -33,7 +33,7 @@ Cloudflare offers two products here, **Workers** and **Pages**. Pressless needs 
    | Build command | `npm run build` |
    | Build output directory | `dist` |
 
-5. Click **Save and Deploy**. After about a minute your site is live at `https://YOUR-PROJECT.pages.dev`.
+5. Click **Save and Deploy**. After a minute or two your site is live at `https://YOUR-PROJECT.pages.dev`.
 
 > If the form you see has a **Deploy command** field with `npx wrangler deploy`, you are in the Worker setup. Go back and use the Pages link. A Worker build fails with "Pagefind was not able to build an index".
 
@@ -53,7 +53,7 @@ The simplest way to sign in is with a GitHub access token.
 2. Note: `pressless editor`. Expiration: 90 days or less. Scopes: tick **repo** only.
 3. Click **Generate token** and copy it. Save it in a password manager. GitHub shows it only once.
 4. Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token**, and paste the token.
-5. Edit a post and click **Save**. The change is committed to your repository, and the site updates about a minute later.
+5. Edit a post and click **Save**. The change is committed to your repository, and the site updates a minute or two later.
 
 A classic token with the `repo` scope can reach all your repositories. Don't share it, and make a new one when it expires.
 
@@ -76,7 +76,7 @@ This adds a **Sign In with GitHub** button, so you don't paste a token. Because 
    |---|---|---|
    | `GITHUB_CLIENT_ID` | the Client ID | Text |
    | `GITHUB_CLIENT_SECRET` | the client secret | **Secret** |
-   | `ALLOWED_DOMAINS` | your site's host, for example `my-blog.pages.dev` | Text |
+   | `ALLOWED_DOMAINS` | your site's host without `https://`, for example `my-blog.pages.dev` | Text |
 
    Then click **Deploy**.
 4. **Tell the editor about the helper.** In `public/admin/config.yml`, add this line under `backend:` and commit:
@@ -100,4 +100,4 @@ Never put the client secret or a token in a file in your repository, not even `.
 | The sign-in window says "GitHub App client ID or secret is not configured" | The helper has no variables yet, or they were saved without clicking **Deploy**. Repeat step 6.3. |
 | GitHub says the redirect URI is not valid | The GitHub App's Redirect URI must end with `/callback`. |
 | Saving fails with "Resource not accessible by integration" | Sign out in the editor and sign in with a classic token (step 5). |
-| Saving works but the site doesn't change | Wait one or two minutes for Cloudflare to rebuild, then reload. Check the build in **Workers & Pages → your project → Deployments**. |
+| Saving works but the site doesn't change | Wait a minute or two for Cloudflare to rebuild, then reload. Check the build in **Workers & Pages → your project → Deployments**. |

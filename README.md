@@ -50,13 +50,13 @@ A fast, bilingual blog you edit in the browser. Your posts live as Markdown in y
 | | |
 |---|---|
 | ✍️ **Browser editor** | Write posts, pages and categories, and change site settings at `/admin`. No code needed. |
-| 🌏 **Bilingual** | English and Indonesian, with `hreflang` tags and a language switcher. |
+| 🌏 **Bilingual** | English and Indonesian, with a language switcher and `hreflang` tags on the home and static pages. |
 | 🔎 **SEO, AEO and GEO** | Article and FAQ schema, a Quick Answer field, Open Graph, sitemap, RSS, `robots.txt` and `llms.txt`. |
 | ⚡ **Search** | Full-text search with [Pagefind](https://pagefind.app), built at deploy time. No external service. |
 | 💬 **Comments** | [Giscus](https://giscus.app), powered by GitHub Discussions. |
 | 📮 **Contact form** | [Web3Forms](https://web3forms.com), with no backend. |
 | 📈 **Analytics and ads** | GA4, Google Tag Manager, AdSense and `ads.txt`, all set from the editor. |
-| 🗓️ **Drafts and scheduling** | A post goes live only when it is published and its date has passed ([automatic rebuilds](.github/ROADMAP.md) are planned). |
+| 🗓️ **Drafts and future-dated posts** | A post goes live only when it is published and its date has passed ([automatic rebuilds](.github/ROADMAP.md) are planned). |
 | 🤖 **AI in the editor** | Translate posts, draft text and write alt text with your own AI key ([details](#ai-features-in-the-editor)). |
 
 ## Quick start (no coding needed)
@@ -64,13 +64,13 @@ A fast, bilingual blog you edit in the browser. Your posts live as Markdown in y
 First time? Follow the step-by-step guide for Cloudflare Pages and GitHub: [English](docs/setup-cloudflare.md) · [Bahasa Indonesia](docs/setup-cloudflare.id.md). It covers the traps below in detail.
 
 1. **Make your copy.** Click **Use this template** on GitHub (or fork this repo) and create a new repository.
-2. **Point the editor to your repo.** In your new repo, open `public/admin/config.yml`, click the pencil icon, and change `repo: anamdesk/pressless` to `repo: YOUR-USERNAME/YOUR-REPO`. Then commit the change.
+2. **Point the editor to your repo.** In your new repo, open `public/admin/config.yml`, click the pencil icon, and change `repo: anamdesk/pressless` to `repo: YOUR-USERNAME/YOUR-REPO`. Delete the `base_url:` line and the comment above it; that address belongs to the demo site, and you will add your own in the setup guide if you want Sign In with GitHub. Then commit the change.
 3. **Deploy to Cloudflare Pages.** In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git**, pick your repo, and use:
    - Framework preset: **Astro**
    - Build command: `npm run build`
    - Build output directory: `dist`
 4. **Set your site address.** Open `astro.config.mjs` and change `site:` to your address (for example `https://my-blog.pages.dev`). Commit the change, and Cloudflare will rebuild.
-5. **Start writing.** Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token** with a classic token ([how to make one](docs/setup-cloudflare.md#5-sign-in-to-the-editor-and-write)), and create your first post. Your site updates about a minute after you save.
+5. **Start writing.** Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token** with a classic token ([how to make one](docs/setup-cloudflare.md#5-sign-in-to-the-editor-and-write)), and create your first post. Your site updates a minute or two after you save.
 
 > **Other hosts:** Netlify, Vercel and GitHub Pages work too. Use the same build command (`npm run build`) and output folder (`dist`). GitHub Pages needs a custom domain (or a `USERNAME.github.io` repo), because Pressless links assume the site lives at the root of its domain. The admin `noindex` headers in `public/_headers` apply on Cloudflare Pages and Netlify only.
 
@@ -110,6 +110,8 @@ src/layouts/         Theme: page shell, header, footer, meta tags
 src/components/      Theme: post card, post detail
 ```
 
+The sample posts in English and Indonesian are separate examples, not translations of each other. Replace them with your own posts.
+
 To change the look, edit `src/layouts/` and `src/components/`. To change how content is loaded or routed, edit `src/utils/` and `src/pages/`.
 
 ## Configuration
@@ -119,7 +121,7 @@ To change the look, edit `src/layouts/` and `src/components/`. To change how con
 | Site address | `site` in `astro.config.mjs` |
 | GitHub repo and branch the editor saves to | `backend` in `public/admin/config.yml` |
 | Title, menu, analytics, ads, comments, contact form | **Site Settings** in the editor (saved to `src/data/settings.json`) |
-| Languages | `i18n` in `astro.config.mjs`, `LOCALES` in `src/utils/i18n.ts` and `i18n` in `public/admin/config.yml` |
+| Languages | `i18n` in `astro.config.mjs`, `LOCALES` in `src/utils/i18n.ts`, `i18n` in `public/admin/config.yml` and the routes under `src/pages/id/` |
 
 ## AI features in the editor
 

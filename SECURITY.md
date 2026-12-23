@@ -23,7 +23,7 @@ Pressless builds static pages, so most risk sits in what ends up in those pages 
 
 **In scope**
 - Script injection in the generated site (for example through post titles, FAQ text, settings or JSON-LD).
-- The admin at `/admin`: the pinned Sveltia CMS script, its integrity hash and the security headers in `public/_headers`.
+- The admin at `/admin`: the pinned Sveltia CMS script, its integrity hash and the security headers in `public/_headers` (these apply on Cloudflare Pages and Netlify only).
 - Secrets or private data that the build could expose.
 
 **Out of scope**
