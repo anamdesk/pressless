@@ -47,7 +47,7 @@ npm run build    # build + search index
 
 ## Security rules
 
-- Never render CMS content as raw HTML. Use normal `{expression}` output, which Astro escapes. `set:html` is only for the two Custom Scripts settings, which are raw HTML on purpose.
+- Never render CMS content as raw HTML. Use normal `{expression}` output, which Astro escapes. `set:html` is only for the two Custom Scripts settings, which are raw HTML on purpose, and the JSON-LD in `src/layouts/BaseLayout.astro`, which escapes `<`.
 - JSON inside a `<script>` tag must escape `<`: `JSON.stringify(data).replace(/</g, '\\u003c')`, as the JSON-LD in `src/layouts/BaseLayout.astro` does.
 - Do not add a Content-Security-Policy header: it breaks Google Analytics, Tag Manager, AdSense and custom scripts that users turn on.
 - Report or fix vulnerabilities following [SECURITY.md](SECURITY.md). Never describe an unfixed vulnerability in a public issue, commit message or PR.

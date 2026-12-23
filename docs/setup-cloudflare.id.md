@@ -33,7 +33,7 @@ Cloudflare punya dua produk di sini, **Workers** dan **Pages**. Pressless membut
    | Build command | `npm run build` |
    | Build output directory | `dist` |
 
-5. Klik **Save and Deploy**. Sekitar satu menit kemudian situsmu online di `https://NAMA-PROYEK.pages.dev`.
+5. Klik **Save and Deploy**. Sekitar satu atau dua menit kemudian situsmu online di `https://NAMA-PROYEK.pages.dev`.
 
 > Kalau form yang kamu lihat punya kolom **Deploy command** berisi `npx wrangler deploy`, berarti kamu sedang di pengaturan Worker. Kembali dan pakai tautan Pages. Build lewat Worker akan gagal dengan pesan "Pagefind was not able to build an index".
 
@@ -53,7 +53,7 @@ Cara masuk paling sederhana adalah dengan access token GitHub.
 2. Note: `pressless editor`. Expiration: 90 hari atau kurang. Scopes: centang **repo** saja.
 3. Klik **Generate token** dan salin tokennya. Simpan di password manager, karena GitHub hanya menampilkannya sekali.
 4. Buka `https://SITUS-KAMU/admin`, pilih **Sign In Using Access Token**, lalu tempel tokennya.
-5. Ubah sebuah post dan klik **Save**. Perubahan masuk sebagai commit di repo-mu, dan situs diperbarui sekitar satu menit kemudian.
+5. Ubah sebuah post dan klik **Save**. Perubahan masuk sebagai commit di repo-mu, dan situs diperbarui sekitar satu atau dua menit kemudian.
 
 Token classic dengan scope `repo` bisa mengakses semua repo-mu. Jangan dibagikan, dan buat token baru saat masa berlakunya habis.
 
@@ -100,4 +100,4 @@ Jangan pernah menaruh client secret atau token di file dalam repo, termasuk `.en
 | Jendela login menampilkan "GitHub App client ID or secret is not configured" | Variabel layanan login belum diisi, atau sudah diisi tapi belum klik **Deploy**. Ulangi langkah 6.3. |
 | GitHub bilang redirect URI tidak valid | Redirect URI di GitHub App harus diakhiri `/callback`. |
 | Menyimpan gagal dengan "Resource not accessible by integration" | Sign out di editor, lalu masuk dengan token classic (langkah 5). |
-| Menyimpan berhasil tapi situs tidak berubah | Tunggu satu sampai dua menit sampai Cloudflare selesai membangun ulang, lalu muat ulang. Cek build di **Workers & Pages → proyekmu → Deployments**. |
+| Menyimpan berhasil tapi situs tidak berubah | Tunggu satu atau dua menit sampai Cloudflare selesai membangun ulang, lalu muat ulang. Cek build di **Workers & Pages → proyekmu → Deployments**. |

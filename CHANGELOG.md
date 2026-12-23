@@ -6,6 +6,12 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+### Changed
+- README, setup guides and contributor docs now match what the code does today: `hreflang` tags are listed for the home and static pages, not posts; quick start removes the demo `base_url`; the drafts feature is called "Drafts and future-dated posts"; the sample posts are explained as separate examples, not translations; and the Languages row lists the `src/pages/id/` routes.
+- Both setup guides say `ALLOWED_DOMAINS` takes a host without `https://`.
+- AGENTS.md names the JSON-LD as the other use of `set:html`. BRAND.md says the dark-background blue is for graphics because the site has no dark mode yet. SECURITY.md says the `_headers` rules apply on Cloudflare Pages and Netlify only. RELEASING.md separates content fields from settings fields.
+- Corrected the earlier note that implied saving through Sign In with GitHub works end to end: signing in works, but saving can still fail with "Resource not accessible by integration". Use a classic access token until this is fixed.
+
 ## [0.1.2] - 2026-12-22
 
 ### Added
