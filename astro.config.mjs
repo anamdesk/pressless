@@ -1,8 +1,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { siteUrl } from './src/utils/site-url.ts';
 
 export default defineConfig({
-  site: 'https://pressless.pages.dev',
+  site: siteUrl(),
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'id'],

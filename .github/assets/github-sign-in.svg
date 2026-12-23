@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 180" role="img" aria-labelledby="title desc">
+  <title id="title">Sign In with GitHub setup order</title>
+  <desc id="desc">Four steps: deploy the sign-in helper on Cloudflare Workers, create a GitHub App with a callback URL, fill in the helper's settings, then add the helper URL to config.yml.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2271B1"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <g>
+      <rect x="16" y="12" width="186" height="156" rx="12" fill="#F8FAFC" stroke="#E5E7EB"/>
+      <circle cx="40" cy="36" r="14" fill="#2271B1"/>
+      <text x="40" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+      <text x="62" y="33" font-size="10" font-weight="700" letter-spacing="0.6" fill="#666666">DEPLOY HELPER</text>
+      <text x="30" y="72" font-size="14" font-weight="700" fill="#1D2327">Deploy sign-in</text>
+      <text x="30" y="92" font-size="14" font-weight="700" fill="#1D2327">helper</text>
+      <text x="30" y="122" font-size="11" fill="#666666">Cloudflare Workers</text>
+      <text x="30" y="140" font-size="11" fill="#666666">Copy its URL</text>
+    </g>
+    <line x1="204" y1="90" x2="224" y2="90" stroke="#2271B1" stroke-width="2" marker-end="url(#arrow)"/>
+    <g>
+      <rect x="230" y="12" width="186" height="156" rx="12" fill="#F8FAFC" stroke="#E5E7EB"/>
+      <circle cx="254" cy="36" r="14" fill="#2271B1"/>
+      <text x="254" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+      <text x="276" y="33" font-size="10" font-weight="700" letter-spacing="0.6" fill="#666666">CREATE GITHUB APP</text>
+      <text x="244" y="72" font-size="14" font-weight="700" fill="#1D2327">Create a</text>
+      <text x="244" y="92" font-size="14" font-weight="700" fill="#1D2327">GitHub App</text>
+      <text x="244" y="122" font-size="11" fill="#666666">Redirect URI: /callback</text>
+      <text x="244" y="140" font-size="11" fill="#666666">Copy ID + secret</text>
+    </g>
+    <line x1="418" y1="90" x2="438" y2="90" stroke="#2271B1" stroke-width="2" marker-end="url(#arrow)"/>
+    <g>
+      <rect x="444" y="12" width="186" height="156" rx="12" fill="#F8FAFC" stroke="#E5E7EB"/>
+      <circle cx="468" cy="36" r="14" fill="#2271B1"/>
+      <text x="468" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+      <text x="490" y="33" font-size="10" font-weight="700" letter-spacing="0.6" fill="#666666">SET WORKER</text>
+      <text x="458" y="72" font-size="14" font-weight="700" fill="#1D2327">Fill helper</text>
+      <text x="458" y="92" font-size="14" font-weight="700" fill="#1D2327">settings</text>
+      <text x="458" y="122" font-size="11" fill="#666666">Client ID, secret,</text>
+      <text x="458" y="140" font-size="11" fill="#666666">ALLOWED_DOMAINS</text>
+    </g>
+    <line x1="632" y1="90" x2="652" y2="90" stroke="#2271B1" stroke-width="2" marker-end="url(#arrow)"/>
+    <g>
+      <rect x="658" y="12" width="186" height="156" rx="12" fill="#F8FAFC" stroke="#E5E7EB"/>
+      <circle cx="682" cy="36" r="14" fill="#FF3E00"/>
+      <text x="682" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+      <text x="704" y="33" font-size="10" font-weight="700" letter-spacing="0.6" fill="#666666">CONNECT EDITOR</text>
+      <text x="672" y="72" font-size="14" font-weight="700" fill="#1D2327">Add base_url</text>
+      <text x="672" y="92" font-size="14" font-weight="700" fill="#1D2327">to config</text>
+      <text x="672" y="122" font-size="11" fill="#666666">public/admin/</text>
+      <text x="672" y="140" font-size="11" fill="#666666">config.yml, commit</text>
+    </g>
+  </g>
+</svg>

@@ -1,4 +1,4 @@
-# Memasang Pressless di Cloudflare Pages
+# Memasang Pressless di Cloudflare
 
 Panduan ini membawamu dari nol sampai punya situs online yang bisa langsung ditulisi. Kamu butuh akun GitHub dan akun Cloudflare, keduanya gratis. Tidak perlu menulis kode, dan prosesnya sekitar 20 menit.
 
@@ -17,12 +17,17 @@ Panduan ini membawamu dari nol sampai punya situs online yang bisa langsung ditu
 3. Hapus baris `base_url:` beserta komentar di atasnya. Alamat itu milik situs demo. Kalau mau, kamu bisa menambahkan alamatmu sendiri di langkah 6.
 4. Klik **Commit changes**.
 
-## 3. Deploy di Cloudflare Pages
+## 3. Deploy di Cloudflare
 
-Cloudflare punya dua produk di sini, **Workers** dan **Pages**. Pressless membutuhkan **Pages**.
+Cloudflare punya dua produk untuk situs statis: **Pages** dan **Workers**. Keduanya gratis untuk blog seperti ini. Pilih salah satu:
+
+- **Pages** adalah cara paling sederhana. Kamu mengisi form dan Cloudflare membangun situsnya.
+- **Workers** adalah platform Cloudflare yang lebih baru. Pressless sudah menyertakan `wrangler.jsonc`, jadi file statis di `dist/` bisa di-deploy tanpa adapter atau kode server.
+
+### Pilihan A: Cloudflare Pages
 
 1. Di [dashboard Cloudflare](https://dash.cloudflare.com), buka **Workers & Pages → Create**.
-2. Layar pertama adalah pengaturan Worker. Jangan dipakai. Di bagian bawah halaman, klik tautan kecil **Looking to deploy Pages? Get started**.
+2. Layar pertama adalah pengaturan Worker. Di bagian bawah halaman, klik tautan kecil **Looking to deploy Pages? Get started**.
 3. Pilih **Import an existing Git repository**, hubungkan GitHub, lalu pilih repo-mu.
 4. Isi:
 
@@ -35,13 +40,26 @@ Cloudflare punya dua produk di sini, **Workers** dan **Pages**. Pressless membut
 
 5. Klik **Save and Deploy**. Sekitar satu atau dua menit kemudian situsmu online di `https://NAMA-PROYEK.pages.dev`.
 
-> Kalau form yang kamu lihat punya kolom **Deploy command** berisi `npx wrangler deploy`, berarti kamu sedang di pengaturan Worker. Kembali dan pakai tautan Pages. Build lewat Worker akan gagal dengan pesan "Pagefind was not able to build an index".
+### Pilihan B: Cloudflare Workers
 
-## 4. Atur alamat situs
+1. Di [dashboard Cloudflare](https://dash.cloudflare.com), buka **Workers & Pages → Create** dan impor repo Git-mu.
+2. Isi:
 
-1. Di repo-mu, buka `astro.config.mjs`, lalu klik ikon pensil.
-2. Ganti `site: 'https://pressless.pages.dev'` dengan alamatmu, misalnya `site: 'https://blog-saya.pages.dev'`.
-3. Commit perubahannya. Cloudflare akan membangun ulang situs sendiri.
+   | Kolom | Isi |
+   |---|---|
+   | Production branch | `main` |
+   | Build command | `npm run build` |
+   | Deploy command | `npx wrangler deploy` (bawaan) |
+
+3. Klik **Save and Deploy**. Situsmu online di `https://NAMA-WORKER.SUBDOMAIN-KAMU.workers.dev`.
+
+Pressless adalah situs statis. Jangan jalankan `npx astro add cloudflare` dan jangan merge pull request yang menambahkan adapter Cloudflare; `wrangler.jsonc` bawaan sudah mengunggah `dist/`.
+
+## 4. Cek alamat situs
+
+Cloudflare Pages, Netlify dan Vercel mengirim alamat situs ke build secara otomatis. Untuk alamat `.pages.dev` atau `.netlify.app`, tidak ada yang perlu diubah.
+
+Untuk domain sendiri, Cloudflare Workers atau hosting lain, tambahkan build variable bernama `SITE_URL` berisi alamat lengkapmu, misalnya `https://blog-saya.pages.dev`, lalu deploy ulang. Di Cloudflare, buka **Settings → Variables and Secrets** untuk Pages atau **Settings → Build → Build variables and secrets** untuk Workers. Kamu juga bisa mengubah `site` di `astro.config.mjs`.
 
 Mesin pencari, sitemap dan RSS memakai alamat ini, jadi atur dulu sebelum situs kamu bagikan.
 
@@ -60,6 +78,8 @@ Token classic dengan scope `repo` bisa mengakses semua repo-mu. Jangan dibagikan
 > Token fine-grained dan **Sign In with GitHub** bisa dipakai untuk masuk, tapi saat ini gagal menyimpan dengan pesan "Resource not accessible by integration". Pakai token classic sampai masalah ini diperbaiki.
 
 ## 6. Opsional: Sign In with GitHub
+
+![Empat langkah: deploy layanan login, buat GitHub App, isi pengaturan layanan login, lalu tambahkan base_url ke config.yml](../.github/assets/github-sign-in.svg)
 
 Langkah ini menambahkan tombol **Sign In with GitHub**, jadi kamu tidak perlu menempel token. Karena masalah di atas, menyimpan mungkin tetap butuh token classic. Ikuti urutannya, karena setiap langkah butuh hasil dari langkah sebelumnya.
 
@@ -95,7 +115,8 @@ Jangan pernah menaruh client secret atau token di file dalam repo, termasuk `.en
 
 | Yang kamu lihat | Yang harus dilakukan |
 |---|---|
-| Build gagal dengan "Pagefind was not able to build an index" | Kamu membuat Worker. Hapus, lalu ikuti langkah 3 lewat tautan Pages. |
+| Build gagal dengan "Pagefind was not able to build an index" | Pastikan build command-mu `npm run build` dan folder output-nya `dist`. Jangan jalankan `npx astro add cloudflare`; Pressless itu statis dan memakai `wrangler.jsonc` bawaan. |
+| Link, sitemap atau RSS masih mengarah ke `pressless.pages.dev` | Isi `SITE_URL` (langkah 4) atau ubah `site` di `astro.config.mjs`, lalu deploy ulang. |
 | Sign In with GitHub membuka `api.netlify.com` | `base_url` belum ada di `config.yml`, atau perubahannya belum tayang. Cek langkah 6.4, tunggu build selesai, lalu muat ulang dengan Cmd+Shift+R. |
 | Jendela login menampilkan "GitHub App client ID or secret is not configured" | Variabel layanan login belum diisi, atau sudah diisi tapi belum klik **Deploy**. Ulangi langkah 6.3. |
 | GitHub bilang redirect URI tidak valid | Redirect URI di GitHub App harus diakhiri `/callback`. |
