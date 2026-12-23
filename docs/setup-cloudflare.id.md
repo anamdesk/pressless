@@ -118,6 +118,7 @@ Jangan pernah menaruh client secret atau token di file dalam repo, termasuk `.en
 |---|---|
 | Build gagal dengan "Pagefind was not able to build an index" | Pastikan build command-mu `npm run build` dan folder output-nya `dist`. Jangan jalankan `npx astro add cloudflare`; Pressless itu statis dan memakai `wrangler.jsonc` bawaan. |
 | Link, sitemap atau RSS masih mengarah ke `pressless.pages.dev` | Isi `SITE_URL` (langkah 4) atau ubah `site` di `astro.config.mjs`, lalu deploy ulang. |
+| Link mengarah ke nama lama setelah situs diganti nama atau diberi domain | Alamat ditulis saat build. Perbarui `SITE_URL` bila kamu mengisinya, lalu deploy ulang. |
 | Sign In with GitHub membuka `api.netlify.com` | `base_url` belum ada di `config.yml`, atau perubahannya belum tayang. Cek langkah 6.4, tunggu build selesai, lalu muat ulang dengan Cmd+Shift+R. |
 | Jendela login menampilkan "GitHub App client ID or secret is not configured" | Variabel layanan login belum diisi, atau sudah diisi tapi belum klik **Deploy**. Ulangi langkah 6.3. |
 | GitHub bilang redirect URI tidak valid | Redirect URI di GitHub App harus diakhiri `/callback`. |
