@@ -6,6 +6,8 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
 ### Added
 - Onboarding for new sites: `wrangler.jsonc` for Cloudflare Workers static assets, `.nvmrc`, a Deploy to Netlify button, the `npm create astro@latest -- --template anamdesk/pressless` command, and an illustrated Sign In with GitHub guide in the README.
 - `astro.config.mjs` now takes the site address from `SITE_URL` or the Netlify and Vercel build environment. The demo address stays as the fallback.
@@ -25,6 +27,10 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 - Cloudflare Pages no longer uses its per-deployment `CF_PAGES_URL` as the canonical site address; set `SITE_URL` to your production address.
 - `hreflang` tags are now emitted only for real translation pairs (same slug in both language folders), for the home page, static pages and posts. Before, pages claimed translations that might not exist and posts had none.
 - Tag pages now exist for each language (`/tags/<tag>` and `/id/tags/<tag>`), list only posts in that language, use that language's date format, and encode tags in URLs. A tag used in both languages gets `hreflang` tags and a language-switcher link to the other tag page. Indonesian tag links moved from `/tags/<tag>` to `/id/tags/<tag>`; update any links you made by hand.
+
+### How to upgrade
+- Set `SITE_URL` to your production address in your hosting settings (required on Cloudflare; Netlify and Vercel are detected automatically).
+- Indonesian tag pages moved from `/tags/<tag>` to `/id/tags/<tag>`. Update links you made by hand, or add redirects.
 
 ## [0.1.2] - 2026-12-22
 
@@ -71,7 +77,8 @@ First public release.
 - JSON-LD output escapes `<`, so text such as `</script>` in a title cannot inject a script.
 - Site-wide `nosniff` and `Referrer-Policy` headers; `/admin` is `noindex` and cannot be framed (Cloudflare Pages and Netlify).
 
-[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/anamdesk/pressless/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/anamdesk/pressless/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/anamdesk/pressless/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/anamdesk/pressless/releases/tag/v0.1.0
