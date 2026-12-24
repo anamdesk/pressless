@@ -21,7 +21,7 @@ const settings = JSON.parse(
 
 export function resolveLocales(raw: Config, enabled?: string[]): { locales: Locale[]; defaultLocale: Locale } {
   const configured = raw.i18n?.locales ?? [];
-  const unknown = configured.filter((code) => !(code in SUPPORTED));
+  const unknown = configured.filter((code) => !Object.hasOwn(SUPPORTED, code));
   if (unknown.length > 0) {
     throw new Error(
       `config.yml i18n.locales has unknown language code(s): ${unknown.join(', ')}. ` +
@@ -32,7 +32,7 @@ export function resolveLocales(raw: Config, enabled?: string[]): { locales: Loca
     throw new Error('config.yml i18n.locales must list at least one language.');
   }
   const defaultLocale = raw.i18n?.default_locale ?? 'en';
-  if (!(defaultLocale in SUPPORTED)) {
+  if (!Object.hasOwn(SUPPORTED, defaultLocale)) {
     throw new Error(
       `config.yml i18n.default_locale "${defaultLocale}" is not supported. ` +
         `Supported: ${Object.keys(SUPPORTED).join(', ')}.`
@@ -44,7 +44,7 @@ export function resolveLocales(raw: Config, enabled?: string[]): { locales: Loca
     );
   }
   if (enabled) {
-    const unknownEnabled = enabled.filter((code) => !(code in SUPPORTED));
+    const unknownEnabled = enabled.filter((code) => !Object.hasOwn(SUPPORTED, code));
     if (unknownEnabled.length > 0) {
       throw new Error(
         `settings.json enabledLanguages has unknown language code(s): ${unknownEnabled.join(', ')}. ` +

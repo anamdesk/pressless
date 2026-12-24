@@ -102,6 +102,7 @@ test('settings.json enabled languages are languages the site supports', () => {
 
 test('resolveLocales rejects bad language config', () => {
   assert.throws(() => resolveLocales({ i18n: { locales: ['en', 'xx'] } }), /unknown language code.*xx/);
+  assert.throws(() => resolveLocales({ i18n: { locales: ['toString'] } }), /unknown language code/);
   assert.throws(() => resolveLocales({ i18n: { locales: [] } }), /at least one language/);
   assert.throws(() => resolveLocales({ i18n: { locales: ['en', 'id'], default_locale: 'zh' } }), /must also be listed/);
   assert.deepEqual(resolveLocales({ i18n: { locales: ['en', 'zh'], default_locale: 'en' } }), {
