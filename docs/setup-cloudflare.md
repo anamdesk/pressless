@@ -10,12 +10,11 @@ This guide takes you from nothing to a live site you can write on. You need a fr
 2. Pick a name, for example `my-blog`, and choose **Public**.
 3. Click **Create repository**.
 
-## 2. Point the editor to your copy
+## 2. The editor finds your copy by itself
 
-1. In your new repository, open `public/admin/config.yml` and click the pencil icon.
-2. Change `repo: anamdesk/pressless` to `repo: YOUR-USERNAME/YOUR-REPO`.
-3. Delete the `base_url:` line and the comment above it. That address belongs to the demo site, and you will add your own in step 6 if you want it.
-4. Click **Commit changes**.
+There is nothing to edit here. Each build points the editor to the GitHub repository it was built from.
+
+To check it after step 3, open `https://YOUR-SITE/admin/config.yml` and look at the `repo:` line. It should show `YOUR-USERNAME/YOUR-REPO`. If it still says `anamdesk/pressless`, open `public/admin/config.yml` in your repository, click the pencil icon, change the `repo:` line yourself, and click **Commit changes**.
 
 ## 3. Deploy on Cloudflare
 
@@ -102,7 +101,7 @@ This adds a **Sign In with GitHub** button, so you don't paste a token. Do the s
    | `ALLOWED_DOMAINS` | your site's host without `https://`, for example `my-blog.pages.dev` | Text |
 
    Then click **Deploy**.
-4. **Tell the editor about the helper.** In `public/admin/config.yml`, add this line under `backend:` and commit:
+4. **Tell the editor about the helper.** In `public/admin/config.yml`, replace the demo's `base_url:` line under `backend:` with your helper address (add the line if it is missing) and commit:
 
    ```yaml
    base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
@@ -125,6 +124,7 @@ Never put the client secret or a token in a file in your repository, not even `.
 | Build fails with "Pagefind was not able to build an index" | Check that your build command is `npm run build` and the output directory is `dist`. Don't run `npx astro add cloudflare`; Pressless is static and uses the included `wrangler.jsonc`. |
 | Links, the sitemap or RSS still point to `pressless.pages.dev` | Set `SITE_URL` (step 4) or edit `site` in `astro.config.mjs`, then redeploy. |
 | Links point to an old name after you renamed the site or added a domain | The address is written at build time. Update `SITE_URL` if you set it, then redeploy. |
+| The editor shows the demo's posts, or tries to save to `anamdesk/pressless` | Your repository was not detected. Set the `repo:` line yourself (step 2). |
 | Sign In with GitHub opens `api.netlify.com` | `base_url` is missing in `config.yml`, or the change is not live yet. Check step 6.4, wait for the rebuild, and reload with Cmd+Shift+R. |
 | The sign-in window says "GitHub App client ID or secret is not configured" | The helper has no variables yet, or they were saved without clicking **Deploy**. Repeat step 6.3. |
 | GitHub says the redirect URI is not valid | The GitHub App's Redirect URI must end with `/callback`. |
