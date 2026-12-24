@@ -13,7 +13,7 @@ Use this guide when you make anything that carries the Pressless name: themes, d
 
 **The name:** *Press* is everything you love about publishing: posts, drafts, categories, settings, and an editor anyone can use. *-less* is everything you no longer carry: no server, no database, no plugin updates, and no hosting bill.
 
-**One-line pitch:** A fast, bilingual blog you edit in the browser. Your posts live as Markdown in your own Git repo, and your site ships as static pages, hosted for free.
+**One-line pitch:** A fast, multilingual blog you edit in the browser. Your posts live as Markdown in your own Git repo, and your site ships as static pages, hosted for free.
 
 ## Logo
 

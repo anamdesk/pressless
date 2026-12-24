@@ -6,18 +6,29 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
 ### Added
-- **Enabled Languages** in Site Settings: tick a language on or off from the editor instead of editing `public/admin/config.yml`. Content in a disabled language stays in the repo but is not built; the default language always stays on.
-- Mandarin sample content: a post, an About page and a category under `src/content/*/zh/`.
-- Mandarin (`/zh/`) and a language switch: `i18n.locales` in `public/admin/config.yml` now lists the languages the editor offers and the site can build. Content in a disabled language stays in the repo but is not built.
-- Content in a language not listed in `i18n.locales` is skipped by the build, so a disabled language never leaks into the default language, sitemap, RSS or `llms.txt`.
+- Mandarin (`/zh/`): the site interface, the editor and sample content (a post, an About page and two categories).
+- **Enabled Languages** in Site Settings: turn each language on or off from the editor. Content in a disabled language stays in the repo but is not built, so it never shows up on the site, in the sitemap, in RSS or in `llms.txt`. The default language always stays on. `i18n.locales` in `public/admin/config.yml` lists the languages the editor offers.
 - **Deploy with Vercel** and **Deploy to Cloudflare** buttons in the README, next to Deploy to Netlify. Cloudflare users must set `SITE_URL` after deploying.
 
 ### Changed
-- Routes for every language now share one set of files under `src/pages/[...lang]/`, and all reader-facing text lives in `src/utils/labels.ts` (English, Indonesian, Mandarin). `yaml` is now a runtime dependency because the build reads `public/admin/config.yml`.
+- Routes for every language now share one set of files under `src/pages/[...lang]/`, and interface text lives in `src/utils/labels.ts`. Page addresses stay the same.
+- `yaml` is now a runtime dependency because the build reads `public/admin/config.yml`.
 
 ### Fixed
 - Search now finds posts in every language. `/search` only searched the default language; each active language now has its own search page (`/id/search`, `/zh/search`) and the menu links to it.
+- `npm test` no longer fails on a site that turns a language off.
+
+### How to upgrade
+1. Copy the new `src/` (keep your own `src/content/` and `src/data/settings.json`), `astro.config.mjs`, `package.json` and `package-lock.json`, then run `npm install`. If you changed any of these files, merge your changes instead of overwriting them.
+2. Delete the old route files. If they stay, the build still passes but keeps using them and only prints "conflicts with higher priority route" warnings:
+   - the whole `src/pages/id/` folder
+   - `src/pages/index.astro`, `src/pages/[id].astro` and `src/pages/search.astro`
+   - `src/pages/page/`, `src/pages/posts/`, `src/pages/category/` and `src/pages/tags/`
+3. In `public/admin/config.yml`, add the **Enabled Languages** field and the `中文` option of the menu item **Language** field from this version. Keep your own `backend` settings. To write in Mandarin, also set `i18n.locales` to `[en, id, zh]`.
+4. In `src/data/settings.json`, add `"enabledLanguages"` with the languages you want on the site, for example `["en", "id"]`.
 
 ## [0.2.2] - 2026-12-23
 
@@ -109,7 +120,8 @@ First public release.
 - JSON-LD output escapes `<`, so text such as `</script>` in a title cannot inject a script.
 - Site-wide `nosniff` and `Referrer-Policy` headers; `/admin` is `noindex` and cannot be framed (Cloudflare Pages and Netlify).
 
-[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/anamdesk/pressless/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/anamdesk/pressless/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/anamdesk/pressless/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/anamdesk/pressless/compare/v0.1.2...v0.2.0

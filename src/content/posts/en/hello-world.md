@@ -20,4 +20,4 @@ Here is what you can try:
 - **Drafts:** set a post's status to *draft* to keep it off the site.
 - **Categories and tags:** group posts and give readers more ways to browse.
 - **Quick Answer and FAQ:** fill these in on the *SEO & AEO* tab. They show up on the page and as structured data that search engines and AI assistants can read.
-- **Two languages:** write the same post in English and Indonesian from one screen.
+- **Several languages:** write the same post in English, Indonesian and Mandarin from one screen.
