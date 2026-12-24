@@ -20,5 +20,5 @@ Yang bisa kamu coba:
 
 - **Draf:** ubah status artikel menjadi *draft* supaya tidak tampil di situs.
 - **Kategori dan tag:** kelompokkan artikel agar pembaca mudah menjelajah.
-- **Ringkasan Cepat dan FAQ:** isi di tab *SEO & AEO*. Keduanya tampil di halaman dan dibaca mesin pencari serta asisten AI.
+- **Ringkasan Cepat dan FAQ:** isi di tab *Write*. Keduanya tampil di halaman dan dibaca mesin pencari serta asisten AI.
 - **Banyak bahasa:** tulis artikel yang sama dalam bahasa Inggris, Indonesia, dan Mandarin dari satu layar.

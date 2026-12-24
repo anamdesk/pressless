@@ -59,7 +59,7 @@ Pressless adalah situs statis. Jangan jalankan `npx astro add cloudflare` dan ja
 ## 4. Atur alamat situs
 
 - **Pages, dengan alamat gratis `pages.dev`:** tidak perlu apa-apa. Build menemukannya sendiri.
-- **Workers, atau domain sendiri:** setelah masuk ke editor (langkah 5), buka **Site Settings → Site Address**, isi alamat lengkapmu, misalnya `https://blog-saya.SUBDOMAIN-KAMU.workers.dev` atau `https://blog.example.com`, lalu simpan.
+- **Workers, atau domain sendiri:** setelah masuk ke editor (langkah 5), buka **Site Settings → General → Site Address**, isi alamat lengkapmu, misalnya `https://blog-saya.SUBDOMAIN-KAMU.workers.dev` atau `https://blog.example.com`, lalu simpan.
 
 Mesin pencari, sitemap dan RSS memakai alamat ini, jadi atur dulu sebelum situs kamu bagikan.
 
@@ -113,7 +113,7 @@ Setelah Cloudflare selesai membangun ulang, muat ulang `/admin` dengan Cmd+Shift
 
 ## Bahasa
 
-Pressless menyertakan bahasa Inggris (`en`), Indonesia (`id`) dan Mandarin (`zh`). Buka **Site Settings → Enabled Languages** di editor dan centang bahasa yang ingin tampil di situs. Konten bahasa yang dimatikan tetap di repo dan muncul lagi saat dicentang kembali. Bahasa Inggris adalah bahasa default dan selalu aktif. Editor menawarkan semua bahasa yang ada di `i18n.locales` pada `public/admin/config.yml`.
+Pressless menyertakan bahasa Inggris (`en`), Indonesia (`id`) dan Mandarin (`zh`). Buka **Site Settings → Languages & Menu → Enabled Languages** di editor dan centang bahasa yang ingin tampil di situs. Konten bahasa yang dimatikan tetap di repo dan muncul lagi saat dicentang kembali. Bahasa Inggris adalah bahasa default dan selalu aktif. Editor menawarkan semua bahasa yang ada di `i18n.locales` pada `public/admin/config.yml`.
 
 ## Jangan simpan rahasia di repo
 
@@ -125,7 +125,7 @@ Jangan pernah menaruh client secret atau token di file dalam repo, termasuk `.en
 |---|---|
 | Build gagal dengan "Pagefind was not able to build an index" | Pastikan build command-mu `npm run build` dan folder output-nya `dist`. Jangan jalankan `npx astro add cloudflare`; Pressless itu statis dan memakai `wrangler.jsonc` bawaan. |
 | Repo-mu tidak ada di daftar Cloudflare | Cloudflare belum punya akses. Buka [github.com/settings/installations](https://github.com/settings/installations), klik **Configure** di **Cloudflare Workers and Pages**, tambahkan repo-mu, simpan, lalu muat ulang halaman Cloudflare. |
-| Sitemap atau RSS masih mengarah ke `pressless.pages.dev` | Isi **Site Settings → Site Address** (langkah 4), lalu simpan. |
+| Sitemap atau RSS masih mengarah ke `pressless.pages.dev` | Isi **Site Settings → General → Site Address** (langkah 4), lalu simpan. |
 | Link mengarah ke nama lama setelah situs diganti nama atau diberi domain | Alamat ditulis saat build. Perbarui **Site Address** atau `SITE_URL` bila kamu mengisi salah satunya, lalu deploy ulang. |
 | Editor menampilkan artikel demo, atau mencoba menyimpan ke `anamdesk/pressless` | Repo-mu tidak terdeteksi. Isi sendiri baris `repo:` (langkah 2). |
 | Tombol **Sign In with GitHub** tidak ada di editor | Ini normal di situs baru. Masuk dengan token (langkah 5), atau pasang tombolnya (langkah 6). |

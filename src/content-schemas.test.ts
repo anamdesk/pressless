@@ -53,6 +53,6 @@ test('content schemas match the CMS collection fields', () => {
 });
 
 test('site settings match the CMS settings fields', () => {
-  const settingsFields = cmsCollection('settings').files?.[0]?.fields;
+  const settingsFields = cmsCollection('settings').files?.flatMap((file) => file.fields ?? []);
   assert.deepEqual(cmsFields(settingsFields), Object.keys(settings).sort());
 });
