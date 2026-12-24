@@ -112,7 +112,7 @@ After Cloudflare rebuilds, reload `/admin` with Cmd+Shift+R (Ctrl+Shift+R on Win
 
 ## Languages
 
-Pressless ships with English (`en`), Indonesian (`id`) and Mandarin (`zh`). The list is `i18n.locales` in `public/admin/config.yml`. Remove a code to hide that language in the editor and on the site, or add `zh` back to turn Mandarin on; its Markdown files stay in the repository and come back when you add the code again. Keep `i18n.default_locale` in the list.
+Pressless ships with English (`en`), Indonesian (`id`) and Mandarin (`zh`). Open **Site Settings → Enabled Languages** in the editor and tick the languages you want on the site. Content in a disabled language stays in the repository and comes back when you tick it again. English is the default language and always stays on. The editor offers every language listed in `i18n.locales` in `public/admin/config.yml`.
 
 ## Keep secrets out of your repository
 
