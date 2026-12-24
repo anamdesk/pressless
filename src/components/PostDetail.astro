@@ -5,6 +5,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLivePosts } from '../utils/posts';
 import { SUPPORTED, dateLocale as localeFor, localePrefix, parseEntryId, tagPath, type Alternates, type Locale } from '../utils/i18n';
 import { useLabels } from '../utils/labels';
+import { postSchemas } from '../utils/post-schema';
+import { relatedPosts } from '../utils/related-posts';
 import settings from '../data/settings.json';
 
 interface Props {
@@ -22,42 +24,8 @@ const { Content } = await render(post);
 const postUrl = new URL(`${prefix}/posts/${slug}`, Astro.site).href;
 const imageUrl = post.data.thumbnail ? new URL(post.data.thumbnail.src, Astro.site).href : undefined;
 
-const allLangPosts = await getLivePosts(lang);
-const relatedPosts = allLangPosts
-  .filter((p) => {
-    if (p.id === post.id) return false;
-    const sameCategory = post.data.category && p.data.category === post.data.category;
-    const sharedTag = post.data.tags?.some((t) => p.data.tags?.includes(t));
-    return sameCategory || sharedTag;
-  })
-  .slice(0, 3);
-
-const schemas: Record<string, unknown>[] = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: post.data.title,
-    description: post.data.description || post.data.directAnswer || '',
-    datePublished: post.data.date.toISOString(),
-    dateModified: (post.data.updatedDate || post.data.date).toISOString(),
-    author: { '@type': 'Person', name: post.data.author },
-    inLanguage: lang,
-    mainEntityOfPage: postUrl,
-    ...(imageUrl ? { image: imageUrl } : {}),
-  },
-];
-
-if (post.data.faqs && post.data.faqs.length > 0) {
-  schemas.push({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: post.data.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-    })),
-  });
-}
+const related = relatedPosts(post, await getLivePosts(lang));
+const schemas = postSchemas(post.data, { lang, url: postUrl, imageUrl });
 
 const showGiscus =
   settings.enableComments &&
@@ -126,11 +94,11 @@ const showGiscus =
     )}
   </article>
 
-  {relatedPosts.length > 0 && (
+  {related.length > 0 && (
     <section style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
       <h2 style="margin-top: 0;">{l.post.related}</h2>
       <ul style="padding-left: 1.25rem; margin: 0;">
-        {relatedPosts.map((rel) => {
+        {related.map((rel) => {
           const { slug: relSlug } = parseEntryId(rel.id);
           return (
             <li style="margin-bottom: 0.4rem;">
