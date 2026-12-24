@@ -1,6 +1,7 @@
 ---
-title: Hello asdf
+title: Hello World
 thumbnail: ../../../assets/images/hello-world.png
+description: Your first Pressless post. A quick tour of what you can do from the editor.
 directAnswer: 'Pressless lets you publish everything and maintain nothing: you write in a browser editor at /admin, your posts are stored as Markdown in your own Git repository, and your site ships as fast static pages.'
 faqs:
   - question: Do I need a database or a server?
@@ -15,7 +16,6 @@ category: technology
 tags:
   - astro
   - sveltia
-description: Your first Pressless post. A quick tour of what you can do from the editor.
 ---
 
 Welcome to **Pressless**: publish everything, maintain nothing. This post was created as a sample, so feel free to edit or delete it from the editor at `/admin`.
