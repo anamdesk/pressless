@@ -1,8 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
 import settings from '../data/settings.json';
-import { DEFAULT_LOCALE, LOCALES, hreflangLinks, localePrefix, parseEntryId, type Alternates, type Locale } from '../utils/i18n';
+import { DEFAULT_LOCALE, LOCALES, hreflangLinks, localePrefix, type Alternates, type Locale } from '../utils/i18n';
 import { useLabels } from '../utils/labels';
+import { getSiteNav } from '../utils/site-nav';
 
 interface Props {
   title?: string;
@@ -30,11 +30,8 @@ const ogImageURL = image ? new URL(image, Astro.site).href : '';
 
 const hreflang = hreflangLinks(alternates);
 
-const navItems = ((settings.navItems || []) as { label: string; url: string; external?: boolean; lang?: string }[])
-  .filter((item) => !item.lang || item.lang === lang);
+const { menu, categories } = await getSiteNav(lang);
 const socialLinks: { platform: string; url: string }[] = settings.socialLinks || [];
-const allPages = await getCollection('pages', ({ id, data }) => data.showInNav && parseEntryId(id).lang === lang);
-const allCategories = await getCollection('categories', ({ id }) => parseEntryId(id).lang === lang);
 
 const defaultWebSiteSchema = {
   '@context': 'https://schema.org',
@@ -212,20 +209,15 @@ const defaultWebSiteSchema = {
 
       <nav>
         <a href={prefix || '/'}>{l.nav.home}</a>
-        {navItems.length > 0
-          ? navItems.map((item) => (
-              <a
-                href={item.url}
-                target={item.external ? '_blank' : undefined}
-                rel={item.external ? 'noopener noreferrer' : undefined}
-              >
-                {item.label}
-              </a>
-            ))
-          : allPages.map((page) => {
-              const { slug } = parseEntryId(page.id);
-              return <a href={`${prefix}/${slug}`}>{page.data.title}</a>;
-            })}
+        {menu.map((item) => (
+          <a
+            href={item.url}
+            target={item.external ? '_blank' : undefined}
+            rel={item.external ? 'noopener noreferrer' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
         <a href={`${prefix}/search`}>{l.nav.search}</a>
         <span style="border-left: 1px solid var(--border); padding-left: 0.6rem; font-size: 0.85rem;">
           {LOCALES.map((loc, idx) => (
@@ -244,18 +236,15 @@ const defaultWebSiteSchema = {
     </main>
 
     <footer>
-      {allCategories.length > 0 && (
+      {categories.length > 0 && (
         <div style="margin-bottom: 0.75rem;">
           <strong>{l.nav.categories}</strong>
-          {allCategories.map((cat, idx) => {
-            const { slug } = parseEntryId(cat.id);
-            return (
-              <>
-                <a href={`${prefix}/category/${slug}`}>{cat.data.title}</a>
-                {idx < allCategories.length - 1 && ' · '}
-              </>
-            );
-          })}
+          {categories.map((cat, idx) => (
+            <>
+              <a href={cat.url}>{cat.label}</a>
+              {idx < categories.length - 1 && ' · '}
+            </>
+          ))}
         </div>
       )}
       {socialLinks.length > 0 && (
