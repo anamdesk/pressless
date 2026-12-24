@@ -1,6 +1,9 @@
 app_title: Pressless
 logo:
   src: /favicon.svg
+theme:
+  colors:
+    accent: { light: '#2271B1', dark: '#72AEE6' }
 
 backend:
   name: github
@@ -27,6 +30,7 @@ collections:
   - name: posts
     label: Posts
     label_singular: Post
+    icon: article
     folder: src/content/posts
     media_folder: src/assets/images
     public_folder: ../../../assets/images
@@ -36,30 +40,13 @@ collections:
     summary: "{{title}} — {{status}} ({{date}})"
     field_groups:
       - name: content_tab
-        label: Content
+        label: Write
         fields:
           - { label: "Title", name: "title", widget: "string", i18n: true }
           - { label: "Featured Image", name: "thumbnail", widget: "image", required: false, i18n: duplicate }
           - { label: "Content", name: "body", widget: "markdown", i18n: true }
-      - name: seo_aeo_tab
-        label: SEO & AEO
-        fields:
-          - { label: "Meta Description (SEO)", name: "description", widget: "text", required: false, i18n: true }
-          - label: "Direct Answer / Key Summary (AEO & GEO)"
-            name: "directAnswer"
-            widget: "text"
-            required: false
-            i18n: true
-          - label: "FAQ Items (AEO Schema)"
-            name: "faqs"
-            widget: "list"
-            required: false
-            i18n: true
-            fields:
-              - { label: "Question", name: "question", widget: "string" }
-              - { label: "Answer", name: "answer", widget: "text" }
       - name: publish_tab
-        label: Publishing & Taxonomy
+        label: Publish
         fields:
           - { label: "Status", name: "status", widget: "select", options: ["published", "draft"], default: "published", i18n: duplicate }
           - { label: "Publish Date", name: "date", widget: "datetime", i18n: duplicate }
@@ -75,10 +62,28 @@ collections:
             required: false
             i18n: duplicate
           - { label: "Tags", name: "tags", widget: "list", required: false, i18n: true }
+      - name: seo_aeo_tab
+        label: SEO & FAQ
+        fields:
+          - { label: "Search Description", name: "description", widget: "text", required: false, i18n: true, hint: "One or two sentences that can show in search results, link previews and your post list. If empty, the Quick Answer is used." }
+          - label: "Quick Answer"
+            name: "directAnswer"
+            widget: "text"
+            required: false
+            i18n: true
+          - label: "FAQ"
+            name: "faqs"
+            widget: "list"
+            required: false
+            i18n: true
+            fields:
+              - { label: "Question", name: "question", widget: "string" }
+              - { label: "Answer", name: "answer", widget: "text" }
 
   - name: categories
     label: Categories
     label_singular: Category
+    icon: category
     folder: src/content/categories
     create: true
     i18n: true
@@ -90,6 +95,7 @@ collections:
   - name: pages
     label: Pages
     label_singular: Page
+    icon: description
     folder: src/content/pages
     create: true
     i18n: true
@@ -100,61 +106,79 @@ collections:
       - { label: "Enable Contact Form on This Page", name: "enableContactForm", widget: "boolean", default: false, i18n: duplicate }
       - { label: "Content", name: "body", widget: "markdown", i18n: true }
 
+  - divider: true
+
   - name: settings
     label: Site Settings
+    icon: settings
     files:
       - name: general
-        label: General, SEO, Analytics & Ads
+        label: Site Settings
         file: src/data/settings.json
-        fields:
-          - { label: "Site Title", name: "siteTitle", widget: "string", default: "Pressless" }
-          - { label: "Tagline", name: "tagline", widget: "string", default: "Publish everything. Maintain nothing." }
-          - label: "Site Address (URL)"
-            name: "siteUrl"
-            widget: "string"
-            required: false
-            default: ""
-            pattern: ['^(https?://[^\s/]+\.[^\s/]+/?)?$', "Enter the full address, for example https://blog.example.com"]
-            hint: "The address visitors use, for example https://blog.example.com. Fill it in on Cloudflare Workers or when you use your own domain. On Cloudflare Pages, Netlify and Vercel it is found by itself."
-          - { label: "Site Logo", name: "logo", widget: "image", required: false }
-          - { label: "Default Social Share Image (OG Image)", name: "defaultOgImage", widget: "image", required: false }
-          - { label: "Posts Per Page", name: "postsPerPage", widget: "number", value_type: "int", min: 1, max: 50, default: 5 }
-          - { label: "Footer Copyright Text", name: "footerText", widget: "string", default: "© 2026 All Rights Reserved" }
-          - label: "Enabled Languages"
-            name: "enabledLanguages"
-            widget: "select"
-            multiple: true
-            options: [{ label: "English", value: "en" }, { label: "Indonesia", value: "id" }, { label: "中文", value: "zh" }]
-            default: ["en", "id", "zh"]
-            hint: "Languages shown on the site. Content in a disabled language stays in the repo but is not built. The default language always stays on."
-          - { label: "Show Admin Link", name: "showAdminLink", widget: "boolean", default: true, required: false, hint: "Show the Admin button in the menu to every visitor. When off, open the editor at /admin." }
-          - label: "Navigation Menu (Optional Override)"
-            name: "navItems"
-            widget: "list"
-            required: false
-            hint: "Leave empty to auto-list pages with Show in Navigation enabled. A language with no items here also uses the auto list."
+        field_groups:
+          - name: general_tab
+            label: General
             fields:
-              - { label: "Label", name: "label", widget: "string" }
-              - { label: "URL", name: "url", widget: "string", hint: "Internal path (e.g. /about) or external URL (https://...)" }
-              - { label: "Open in New Tab", name: "external", widget: "boolean", default: false }
-              - { label: "Language", name: "lang", widget: "select", options: [{ label: "All languages", value: "" }, { label: "English", value: "en" }, { label: "Indonesia", value: "id" }, { label: "中文", value: "zh" }], default: "", required: false, hint: "Show this item only on pages in this language." }
-          - label: "Social Media Links"
-            name: "socialLinks"
-            widget: "list"
-            required: false
+              - { label: "Site Title", name: "siteTitle", widget: "string", default: "Pressless" }
+              - { label: "Tagline", name: "tagline", widget: "string", default: "Publish everything. Maintain nothing." }
+              - label: "Site Address (URL)"
+                name: "siteUrl"
+                widget: "string"
+                required: false
+                default: ""
+                pattern: ['^(https?://[^\s/]+\.[^\s/]+/?)?$', "Enter the full address, for example https://blog.example.com"]
+                hint: "The address visitors use, for example https://blog.example.com. Fill it in on Cloudflare Workers or when you use your own domain. On Cloudflare Pages, Netlify and Vercel it is found by itself."
+              - { label: "Site Logo", name: "logo", widget: "image", required: false }
+              - { label: "Default Social Share Image (OG Image)", name: "defaultOgImage", widget: "image", required: false }
+              - { label: "Posts Per Page", name: "postsPerPage", widget: "number", value_type: "int", min: 1, max: 50, default: 5 }
+              - { label: "Footer Copyright Text", name: "footerText", widget: "string", default: "© 2026 All Rights Reserved" }
+          - name: menu_tab
+            label: Languages & Menu
             fields:
-              - { label: "Platform Name", name: "platform", widget: "string" }
-              - { label: "Profile URL", name: "url", widget: "string" }
-          - { label: "Google Search Console Verification Code", name: "googleVerification", widget: "string", required: false, hint: "Content value only from Google meta tag." }
-          - { label: "Google Analytics 4 Measurement ID", name: "gaMeasurementId", widget: "string", required: false, hint: "Format: G-XXXXXXXXXX" }
-          - { label: "Google Tag Manager ID", name: "gtmId", widget: "string", required: false, hint: "Format: GTM-XXXXXXX (manage GA4, Meta Pixel, TikTok Pixel, Google Ads via GTM)" }
-          - { label: "Google AdSense Client ID", name: "adsenseClientId", widget: "string", required: false, hint: "Format: ca-pub-XXXXXXXXXXXXXXXX" }
-          - { label: "ads.txt Content", name: "adsTxtContent", widget: "text", required: false, hint: "Example: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0" }
-          - { label: "Custom Head Scripts (Meta Pixel, Bing, Verification, etc.)", name: "customHeadScripts", widget: "text", required: false }
-          - { label: "Custom Body Footer Scripts", name: "customBodyScripts", widget: "text", required: false }
-          - { label: "Web3Forms Access Key (Contact Page)", name: "web3formsKey", widget: "string", required: false }
-          - { label: "Enable Comments (Giscus)", name: "enableComments", widget: "boolean", default: false }
-          - { label: "Giscus Repo", name: "giscusRepo", widget: "string", required: false, default: "anamdesk/pressless" }
-          - { label: "Giscus Repo ID", name: "giscusRepoId", widget: "string", required: false }
-          - { label: "Giscus Category", name: "giscusCategory", widget: "string", required: false, default: "Announcements" }
-          - { label: "Giscus Category ID", name: "giscusCategoryId", widget: "string", required: false }
+              - label: "Enabled Languages"
+                name: "enabledLanguages"
+                widget: "select"
+                multiple: true
+                options: [{ label: "English", value: "en" }, { label: "Indonesia", value: "id" }, { label: "中文", value: "zh" }]
+                default: ["en", "id", "zh"]
+                hint: "Languages shown on the site. Content in a disabled language stays in the repo but is not built. The default language always stays on."
+              - { label: "Show Admin Link", name: "showAdminLink", widget: "boolean", default: true, required: false, hint: "Show the Admin button in the menu to every visitor. When off, open the editor at /admin." }
+              - label: "Navigation Menu (Optional Override)"
+                name: "navItems"
+                widget: "list"
+                required: false
+                hint: "Leave empty to auto-list pages with Show in Navigation enabled. A language with no items here also uses the auto list."
+                fields:
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "URL", name: "url", widget: "string", hint: "Internal path (e.g. /about) or external URL (https://...)" }
+                  - { label: "Open in New Tab", name: "external", widget: "boolean", default: false }
+                  - { label: "Language", name: "lang", widget: "select", options: [{ label: "All languages", value: "" }, { label: "English", value: "en" }, { label: "Indonesia", value: "id" }, { label: "中文", value: "zh" }], default: "", required: false, hint: "Show this item only on pages in this language." }
+              - label: "Social Media Links"
+                name: "socialLinks"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Platform Name", name: "platform", widget: "string" }
+                  - { label: "Profile URL", name: "url", widget: "string" }
+          - name: contact_tab
+            label: Contact & Comments
+            fields:
+              - { label: "Web3Forms Access Key (Contact Page)", name: "web3formsKey", widget: "string", required: false }
+              - { label: "Enable Comments (Giscus)", name: "enableComments", widget: "boolean", default: false }
+              - { label: "Giscus Repo", name: "giscusRepo", widget: "string", required: false, default: "anamdesk/pressless" }
+              - { label: "Giscus Repo ID", name: "giscusRepoId", widget: "string", required: false }
+              - { label: "Giscus Category", name: "giscusCategory", widget: "string", required: false, default: "Announcements" }
+              - { label: "Giscus Category ID", name: "giscusCategoryId", widget: "string", required: false }
+          - name: analytics_tab
+            label: Analytics & Ads
+            fields:
+              - { label: "Google Search Console Verification Code", name: "googleVerification", widget: "string", required: false, hint: "Content value only from Google meta tag." }
+              - { label: "Google Analytics 4 Measurement ID", name: "gaMeasurementId", widget: "string", required: false, hint: "Format: G-XXXXXXXXXX" }
+              - { label: "Google Tag Manager ID", name: "gtmId", widget: "string", required: false, hint: "Format: GTM-XXXXXXX (manage GA4, Meta Pixel, TikTok Pixel, Google Ads via GTM)" }
+              - { label: "Google AdSense Client ID", name: "adsenseClientId", widget: "string", required: false, hint: "Format: ca-pub-XXXXXXXXXXXXXXXX" }
+              - { label: "ads.txt Content", name: "adsTxtContent", widget: "text", required: false, hint: "Example: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0" }
+          - name: code_tab
+            label: Custom Code
+            fields:
+              - { label: "Custom Head Scripts (Meta Pixel, Bing, Verification, etc.)", name: "customHeadScripts", widget: "text", required: false }
+              - { label: "Custom Body Footer Scripts", name: "customBodyScripts", widget: "text", required: false }

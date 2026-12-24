@@ -39,7 +39,7 @@ The mark is a P and an L that share one stem. The bowl of the P stops short of t
 | Name | Hex | Use |
 |---|---|---|
 | Pressless Blue | `#2271B1` | The P, links, primary buttons (`--accent` in the theme) |
-| Pressless Blue on dark backgrounds | `#72AEE6` | The P and links in graphics on dark backgrounds, such as slides and social images. The site has no dark mode yet (see [ROADMAP](ROADMAP.md)). |
+| Pressless Blue on dark backgrounds | `#72AEE6` | The P and links in graphics on dark backgrounds, such as slides and social images, and the accent of the editor's dark theme. The site has no dark mode yet (see [ROADMAP](ROADMAP.md)). |
 | Publish Orange | `#FF3E00` | The L foot. Use sparingly as a highlight, never for body text |
 | Ink | `#1D2327` | Headings and body text |
 | Muted | `#666666` | Secondary text |

@@ -11,7 +11,7 @@ type CmsCollection = {
   name: string;
   fields?: CmsField[];
   field_groups?: { fields?: CmsField[] }[];
-  files?: { fields?: CmsField[] }[];
+  files?: Pick<CmsCollection, 'fields' | 'field_groups'>[];
 };
 
 const config = YAML.parse(
@@ -25,6 +25,11 @@ function cmsCollection(name: string): CmsCollection {
   const collection = config.collections.find((entry) => entry.name === name);
   assert.ok(collection, `Missing CMS collection: ${name}`);
   return collection;
+}
+
+/** Every field of a collection or file, with or without tabs (`field_groups`). */
+function allFields({ fields = [], field_groups = [] }: Pick<CmsCollection, 'fields' | 'field_groups'>): CmsField[] {
+  return [...fields, ...field_groups.flatMap((group) => group.fields ?? [])];
 }
 
 function cmsFields(fields: CmsField[] = []): string[] {
@@ -42,10 +47,7 @@ test('content schemas match the CMS collection fields', () => {
   const pages = cmsCollection('pages');
 
   assert.deepEqual(
-    cmsFields([
-      ...(posts.fields ?? []),
-      ...(posts.field_groups ?? []).flatMap((group) => group.fields ?? []),
-    ]),
+    cmsFields(allFields(posts)),
     Object.keys(postsSchema({ image }).shape).sort()
   );
   assert.deepEqual(cmsFields(categories.fields), Object.keys(categoriesSchema.shape).sort());
@@ -53,6 +55,7 @@ test('content schemas match the CMS collection fields', () => {
 });
 
 test('site settings match the CMS settings fields', () => {
-  const settingsFields = cmsCollection('settings').files?.[0]?.fields;
-  assert.deepEqual(cmsFields(settingsFields), Object.keys(settings).sort());
+  const settingsFile = cmsCollection('settings').files?.[0];
+  assert.ok(settingsFile, 'Missing CMS settings file');
+  assert.deepEqual(cmsFields(allFields(settingsFile)), Object.keys(settings).sort());
 });

@@ -13,6 +13,8 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 - The Cloudflare guides explain how to tell a deploy worked, and what to do when your repository is not in the list.
 
 ### Changed
+- The editor is easier to find your way in: Site Settings has five tabs (General, Languages & Menu, Contact & Comments, Analytics & Ads, Custom Code) instead of one long page, the menu has icons, and the accent color is Pressless Blue.
+- Posts in the editor have the tabs **Write**, **Publish** and **SEO & FAQ**, with plainer field names, such as **Quick Answer**. Your content and settings are not changed.
 - Signing in is shorter: the guides link to a GitHub page where the token's name, 90-day expiration and permission are already filled in. You only pick your repository.
 - A new site shows only **Sign In Using Access Token** until you set up your own sign-in helper. Before, it also showed a **Sign In with GitHub** button that could not work yet.
 - The README lists the free plan limits of Cloudflare Pages, Netlify and GitHub Pages.
@@ -25,6 +27,7 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 1. If your editor saves to your own repo and `SITE_URL` is set, everything keeps working without changes. On Cloudflare Pages with your own domain and no `SITE_URL`, fill in **Site Address** after step 3, because the build now uses your `pages.dev` address.
 2. Copy `src/utils/`, `src/themes/default/components/Head.astro`, `src/themes/default/components/PostDetail.astro` and `astro.config.mjs`. If you changed any of these, merge your changes instead.
 3. Add the **Site Address (URL)** field to `public/admin/config.yml` and `"siteUrl": ""` to `src/data/settings.json`. Add both or neither: `npm test` checks that they match.
+4. Optional, for the new editor tabs: copy `public/admin/config.yml` and `src/content-schemas.test.ts`, then put back any values and fields you changed in `config.yml`. The new file already has the field from step 3.
 
 ## [0.4.0] - 2026-12-24
 
