@@ -29,5 +29,5 @@ Pressless builds static pages, so most risk sits in what ends up in those pages 
 **Out of scope**
 - Problems in Astro, Sveltia CMS, Pagefind or other dependencies. Please report those to their own projects.
 - Your host's configuration (Cloudflare Pages, Netlify, Vercel, GitHub Pages).
-- The **Custom Head Scripts** and **Custom Body Scripts** settings. They insert raw HTML on purpose, and only people with write access to the repository can change them.
+- The **Custom Head Scripts** and **Custom Body Footer Scripts** settings. They insert raw HTML on purpose, and only people with write access to the repository can change them.
 - Third-party services you turn on: Google Analytics, Tag Manager, AdSense, Giscus and Web3Forms.

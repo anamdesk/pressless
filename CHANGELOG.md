@@ -6,6 +6,10 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+### Fixed
+- The Indonesian sample post explains how to write a new post the same way as the other languages. Its old answer named a different admin address and only Chromium browsers.
+- The README gives the exact Node.js version you need for local work: 22.23.4 or newer.
+
 ## [0.5.0] - 2026-12-25
 
 ### Added

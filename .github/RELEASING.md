@@ -51,16 +51,26 @@ While the version starts with `0.`, a minor release may still include breaking c
 3. **Pressless-specific checks:**
    - If Sveltia CMS was upgraded, the `integrity` hash in `public/admin/index.html` matches the new file, and `/admin` opens with no console errors.
    - New content fields exist in both `src/content-schemas.ts` and `public/admin/config.yml`, and new settings fields exist in both `src/data/settings.json` and `public/admin/config.yml`.
+   - `npm test` also passes in a copy of the project whose `public/admin/config.yml` has its own `repo` and `base_url`, as on a user's site.
    - The sample content in every language still builds, and `npm run preview` shows the home page, a post, a category and the search page in each language.
 4. **Update `CHANGELOG.md`:** move the items under **Unreleased** into a new version section with today's date, use the headings Added, Changed, Fixed and Security, and add **How to upgrade** steps if sites must change anything. Update the compare links at the bottom.
-5. **Bump `version` in `package.json`.**
-6. **Commit, tag and push:**
+5. **Bump `version`** in `package.json` and `package-lock.json`: `npm version 0.2.0 --no-git-tag-version`.
+6. **Open a release pull request.** `main` only accepts pull requests:
    ```sh
+   git switch -c chore/release-v0.2.0
    git commit -am "Release v0.2.0"
-   git tag -a v0.2.0 -m "v0.2.0"
-   git push origin main --follow-tags
+   git push -u origin chore/release-v0.2.0
+   gh pr create --base main --title "Release v0.2.0"
    ```
-7. **Publish a GitHub Release** from the tag, with that version's changelog section as the notes:
+   Squash merge it when CI is green.
+7. **Tag the merged commit** after CI passes on `main`:
+   ```sh
+   git switch main
+   git pull --ff-only
+   git tag -a v0.2.0 -m "v0.2.0"
+   git push origin v0.2.0
+   ```
+8. **Publish a GitHub Release** from the tag, with that version's changelog section as the notes:
    ```sh
    gh release create v0.2.0 --title "v0.2.0" --notes-file <(awk '/^## \[0.2.0\]/{f=1;next} /^(## \[|\[)/{f=0} f' CHANGELOG.md)
    ```

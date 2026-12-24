@@ -10,7 +10,7 @@ Thanks for helping! Bug reports, ideas and pull requests are all welcome.
 
 ## Set up
 
-You need Node.js 22 or newer.
+You need Node.js 22.23.4 or newer.
 
 ```sh
 npm install
