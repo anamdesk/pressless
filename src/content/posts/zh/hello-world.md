@@ -1,5 +1,5 @@
 ---
-title: 你好，世界 u
+title: 你好，世界
 thumbnail: ../../../assets/images/hello-world.png
 description: 你的第一篇 Pressless 文章，快速了解在编辑器中可以做什么。
 directAnswer: Pressless 让你发布一切，无需维护：在 /admin 的浏览器编辑器中写作，文章以 Markdown 保存在你自己的 Git 仓库中，网站以快速静态页面发布。
