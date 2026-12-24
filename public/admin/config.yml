@@ -5,7 +5,7 @@ logo:
 backend:
   name: github
   # Your own repo is filled in when the site is built. Set it here only if that does not work.
-  repo: anamdesk/pressless
+  repo: demo/placeholder
   branch: main
   # GitHub sign-in helper (sveltia-cms-auth on Cloudflare Workers). Change to your own worker URL.
   base_url: https://sveltia-cms-auth.anamdesk.workers.dev

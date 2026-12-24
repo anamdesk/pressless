@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import type { AstroIntegration } from 'astro';
 import { parseDocument } from 'yaml';
 
-const DEMO_REPO = 'anamdesk/pressless';
+const DEMO_REPO = 'demo/placeholder';
 const DEMO_BASE_URL = 'https://sveltia-cms-auth.anamdesk.workers.dev';
 
 type HostEnv = Record<string, string | undefined>;
