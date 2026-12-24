@@ -1,17 +1,21 @@
 ---
-title: 你好，世界
-status: published
-date: 2026-12-24
-category: technology
+title: 你好，世界 u
 thumbnail: ../../../assets/images/hello-world.png
 description: 你的第一篇 Pressless 文章，快速了解在编辑器中可以做什么。
-directAnswer: "Pressless 让你发布一切，无需维护：在 /admin 的浏览器编辑器中写作，文章以 Markdown 保存在你自己的 Git 仓库中，网站以快速静态页面发布。"
-tags: [astro, sveltia]
+directAnswer: Pressless 让你发布一切，无需维护：在 /admin 的浏览器编辑器中写作，文章以 Markdown 保存在你自己的 Git 仓库中，网站以快速静态页面发布。
 faqs:
   - question: 我需要数据库或服务器吗？
     answer: 不需要。文章是 Git 中的 Markdown 文件，网站构建为静态页面，可托管在 Cloudflare Pages 或 Netlify 等免费静态托管服务上。
   - question: 如何撰写新文章？
     answer: 打开 /admin，登录后点击 New Post。保存后，网站在重新构建时发布更改。
+status: published
+date: 2026-12-24
+updatedDate: ''
+author: Admin
+category: technology
+tags:
+  - astro
+  - sveltia
 ---
 
 欢迎使用 **Pressless**：发布一切，无需维护。这篇文章是示例，欢迎在 `/admin` 的编辑器中修改或删除。
