@@ -1,0 +1,13 @@
+---
+import type { Locale } from '../../../utils/i18n';
+import { getCategoryLink } from '../../../utils/site-nav';
+
+interface Props {
+  lang: Locale;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const link = await getCategoryLink(lang, slug);
+---
+{link ? <a href={link.url} class="badge">{link.label}</a> : <span class="badge">{slug}</span>}

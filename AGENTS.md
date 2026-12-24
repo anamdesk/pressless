@@ -51,7 +51,7 @@ If another section of this file contradicts these rules, these rules win.
 | `src/utils/site-url.ts` | Core: picks the site address from `SITE_URL` or Netlify/Vercel environment variables (used by `astro.config.mjs`) |
 | `src/utils/posts.ts` | Core: `getLivePosts(lang?)`, reads live posts from Astro content |
 | `src/utils/post-rules.ts` | Core: `isLive` and `livePosts` publish rules and newest-first order |
-| `src/utils/site-nav.ts` | Core: `getSiteNav(lang)`, menu and category links for the layout |
+| `src/utils/site-nav.ts` | Core: `getSiteNav(lang)`, menu and category links for the layout; `getCategoryLink`, name and address of a post's category |
 | `src/utils/related-posts.ts` | Core: `relatedPosts`, posts that share a category or tag |
 | `src/utils/post-schema.ts` | Core: `postSchemas`, Article and FAQ JSON-LD for a post |
 | `src/content.config.ts` | Core: content collection setup (posts, pages, categories) |

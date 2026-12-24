@@ -2,19 +2,20 @@
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { useLabels, type Locale } from '../../../../utils/labels';
-import { localePrefix, parseEntryId } from '../../../../utils/i18n';
+import { localePrefix, parseEntryId, type Alternates } from '../../../../utils/i18n';
 
 interface Props {
   lang: Locale;
   category: CollectionEntry<'categories'>;
   posts: CollectionEntry<'posts'>[];
+  alternates: Alternates;
 }
 
-const { lang, category, posts } = Astro.props;
+const { lang, category, posts, alternates } = Astro.props;
 const l = useLabels(lang);
 const prefix = localePrefix(lang);
 ---
-<BaseLayout lang={lang} title={`${l.category.title} ${category.data.title}`}>
+<BaseLayout lang={lang} alternates={alternates} title={`${l.category.title} ${category.data.title}`}>
   <h1 style="margin-top: 0;">{l.category.title} {category.data.title}</h1>
   {posts.map((post) => {
     const { slug } = parseEntryId(post.id);
