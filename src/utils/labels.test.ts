@@ -21,14 +21,12 @@ test('every supported language has the same label keys', () => {
   }
 });
 
-type CmsField = { name?: string; options?: { value: string }[] };
-
 test('CMS language options cover every supported language', () => {
   const config = YAML.parse(
     readFileSync(new URL('../../public/admin/config.yml', import.meta.url), 'utf8')
-  ) as { collections: { name: string; files?: { fields?: CmsField[]; field_groups?: { fields?: CmsField[] }[] }[] }[] };
+  ) as { collections: { name: string; files?: { fields?: { name?: string; options?: { value: string }[] }[] }[] }[] };
   const settings = config.collections.find((c) => c.name === 'settings');
-  const fields = settings?.files?.flatMap((f) => [f, ...(f.field_groups ?? [])]).flatMap((group) => group.fields ?? []) ?? [];
+  const fields = settings?.files?.flatMap((f) => f.fields ?? []) ?? [];
   const navItems = fields.find((f) => f.name === 'navItems');
   const langOptions = (navItems as unknown as { fields?: { name?: string; options?: { value: string }[] }[] }).fields
     ?.find((f) => f.name === 'lang')?.options ?? [];

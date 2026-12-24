@@ -59,7 +59,7 @@ Pressless is a static site. Don't run `npx astro add cloudflare` and don't merge
 ## 4. Set your site address
 
 - **Pages, with the free `pages.dev` address:** nothing to do. The build finds it.
-- **Workers, or your own domain:** after you sign in (step 5), open **Site Settings → Site Address**, enter your full address, for example `https://my-blog.YOUR-SUBDOMAIN.workers.dev` or `https://blog.example.com`, and save.
+- **Workers, or your own domain:** after you sign in (step 5), open **Site Settings → General → Site Address**, enter your full address, for example `https://my-blog.YOUR-SUBDOMAIN.workers.dev` or `https://blog.example.com`, and save.
 
 Search engines, the sitemap and RSS use this address, so set it before you share the site.
 
@@ -113,7 +113,7 @@ After Cloudflare rebuilds, reload `/admin` with Cmd+Shift+R (Ctrl+Shift+R on Win
 
 ## Languages
 
-Pressless ships with English (`en`), Indonesian (`id`) and Mandarin (`zh`). Open **Site Settings → Enabled Languages** in the editor and tick the languages you want on the site. Content in a disabled language stays in the repository and comes back when you tick it again. English is the default language and always stays on. The editor offers every language listed in `i18n.locales` in `public/admin/config.yml`.
+Pressless ships with English (`en`), Indonesian (`id`) and Mandarin (`zh`). Open **Site Settings → Languages & Menu → Enabled Languages** in the editor and tick the languages you want on the site. Content in a disabled language stays in the repository and comes back when you tick it again. English is the default language and always stays on. The editor offers every language listed in `i18n.locales` in `public/admin/config.yml`.
 
 ## Keep secrets out of your repository
 
@@ -125,7 +125,7 @@ Never put the client secret or a token in a file in your repository, not even `.
 |---|---|
 | Build fails with "Pagefind was not able to build an index" | Check that your build command is `npm run build` and the output directory is `dist`. Don't run `npx astro add cloudflare`; Pressless is static and uses the included `wrangler.jsonc`. |
 | Your repository is not in Cloudflare's list | Cloudflare has no access to it. Open [github.com/settings/installations](https://github.com/settings/installations), click **Configure** next to **Cloudflare Workers and Pages**, add the repository, save, and reload the Cloudflare page. |
-| The sitemap or RSS still points to `pressless.pages.dev` | Fill in **Site Settings → Site Address** (step 4) and save. |
+| The sitemap or RSS still points to `pressless.pages.dev` | Fill in **Site Settings → General → Site Address** (step 4) and save. |
 | Links point to an old name after you renamed the site or added a domain | The address is written at build time. Update **Site Address** or `SITE_URL` if you set one of them, then redeploy. |
 | The editor shows the demo's posts, or tries to save to `anamdesk/pressless` | Your repository was not detected. Set the `repo:` line yourself (step 2). |
 | The editor has no **Sign In with GitHub** button | This is normal on a new site. Sign in with a token (step 5), or set up the button (step 6). |

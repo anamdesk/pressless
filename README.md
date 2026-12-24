@@ -29,7 +29,7 @@ A fast, multilingual blog you edit in the browser. Your posts live as Markdown i
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/anamdesk/pressless)
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/anamdesk/pressless)
 
-After **Deploy to Cloudflare**, sign in to the editor and fill in **Site Settings → Site Address** ([step 4](#quick-start-no-coding-needed)); Cloudflare Workers does not tell the build its address.
+After **Deploy to Cloudflare**, sign in to the editor and fill in **Site Settings → General → Site Address** ([step 4](#quick-start-no-coding-needed)); Cloudflare Workers does not tell the build its address.
 
 <br>
 
@@ -58,7 +58,7 @@ After **Deploy to Cloudflare**, sign in to the editor and fill in **Site Setting
 | | |
 |---|---|
 | ✍️ **Browser editor** | Write posts, pages and categories, and change site settings at `/admin`. No code needed. |
-| 🌏 **Multilingual** | English, Indonesian and Mandarin, with a language switcher. Turn a language on or off in **Site Settings → Enabled Languages**; content in a disabled language stays in the repo but is not built. Translated pages, posts and shared tags get `hreflang` tags. |
+| 🌏 **Multilingual** | English, Indonesian and Mandarin, with a language switcher. Turn a language on or off in **Site Settings → Languages & Menu → Enabled Languages**; content in a disabled language stays in the repo but is not built. Translated pages, posts and shared tags get `hreflang` tags. |
 | 🔎 **SEO basics** | Page titles and descriptions, canonical addresses, Open Graph tags, Article schema, sitemap, RSS and `robots.txt`. |
 | 💡 **Quick Answer and FAQ** | An optional summary box and a list of questions on each post, for your readers. |
 | ⚡ **Search** | Full-text search with [Pagefind](https://pagefind.app), built at deploy time. No external service. |
@@ -80,7 +80,7 @@ First time? Follow the step-by-step guide for Cloudflare and GitHub: [English](d
    - Build output directory: `dist`
 
    Cloudflare Workers works too: import the repo as a Worker with build command `npm run build` and the default deploy command `npx wrangler deploy`. Pressless includes `wrangler.jsonc` for the static files in `dist/`.
-4. **Set your site address, if needed.** Cloudflare Pages, Netlify and Vercel pass it to the build, so there is nothing to do. On Cloudflare Workers, another host, or with your own domain, sign in to the editor (step 5), fill in **Site Settings → Site Address**, and save. Do this before you share the site: the sitemap, RSS and search engines use this address. You can also set the `SITE_URL` build variable at your host, which wins over Site Address. The address is written at build time, so redeploy after you rename the site.
+4. **Set your site address, if needed.** Cloudflare Pages, Netlify and Vercel pass it to the build, so there is nothing to do. On Cloudflare Workers, another host, or with your own domain, sign in to the editor (step 5), fill in **Site Settings → General → Site Address**, and save. Do this before you share the site: the sitemap, RSS and search engines use this address. You can also set the `SITE_URL` build variable at your host, which wins over Site Address. The address is written at build time, so redeploy after you rename the site.
 5. **Start writing.** Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token**, and paste a token from [this pre-filled GitHub page](https://github.com/settings/personal-access-tokens/new?name=Pressless+editor&expires_in=90&contents=write): choose **Only select repositories**, pick your repository, and click **Generate token** ([details](docs/setup-cloudflare.md#5-sign-in-to-the-editor-and-write)). Then create your first post. Your site updates a minute or two after you save.
 
 > **Other hosts:** Netlify, Vercel and GitHub Pages work too. Use the same build command (`npm run build`) and output folder (`dist`). GitHub Pages needs a custom domain (or a `USERNAME.github.io` repo), because Pressless links assume the site lives at the root of its domain. The security headers (including admin `noindex`) come from `public/_headers` on Cloudflare Pages, Cloudflare Workers and Netlify, and from `vercel.json` on Vercel. GitHub Pages does not send them.
@@ -152,11 +152,11 @@ To change colors, corner radius or the font, edit the variables at the top of `s
 
 | What | Where |
 |---|---|
-| Site address | **Site Settings → Site Address**, or the `SITE_URL` environment variable, which wins (Cloudflare Pages, Netlify and Vercel are read automatically) |
+| Site address | **Site Settings → General → Site Address**, or the `SITE_URL` environment variable, which wins (Cloudflare Pages, Netlify and Vercel are read automatically) |
 | GitHub repo and branch the editor saves to | Detected from your GitHub repo at build time, on the `main` branch. To set them yourself, edit `backend` in `public/admin/config.yml`. |
 | Title, menu, analytics, ads, comments, contact form | **Site Settings** in the editor (saved to `src/data/settings.json`) |
-| Admin button in the menu | **Site Settings → Show Admin Link**. When off, open the editor at `/admin`. |
-| Languages | **Site Settings → Enabled Languages** switches each language on or off on the site (saved to `src/data/settings.json`). `i18n.locales` and `i18n.default_locale` in `public/admin/config.yml` list the languages the editor offers and the site builds; the default language is always on. Language names, date formats and date codes live in `src/utils/i18n.ts`. |
+| Admin button in the menu | **Site Settings → Languages & Menu → Show Admin Link**. When off, open the editor at `/admin`. |
+| Languages | **Site Settings → Languages & Menu → Enabled Languages** switches each language on or off on the site (saved to `src/data/settings.json`). `i18n.locales` and `i18n.default_locale` in `public/admin/config.yml` list the languages the editor offers and the site builds; the default language is always on. Language names, date formats and date codes live in `src/utils/i18n.ts`. |
 
 ## AI features in the editor
 
