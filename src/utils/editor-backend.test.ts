@@ -1,10 +1,18 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { parse } from 'yaml';
+import { parse, parseDocument } from 'yaml';
 import { buildRepo, ownBackend } from './editor-backend.ts';
 
-const config = readFileSync(new URL('../../public/admin/config.yml', import.meta.url), 'utf8');
+// The demo's own backend, so these tests also pass on a site that changed its config.yml.
+const doc = parseDocument(readFileSync(new URL('../../public/admin/config.yml', import.meta.url), 'utf8'));
+doc.set('backend', doc.createNode({
+  name: 'github',
+  repo: 'anamdesk/pressless',
+  branch: 'main',
+  base_url: 'https://sveltia-cms-auth.anamdesk.workers.dev',
+}));
+const config = doc.toString();
 const noOrigin = () => '';
 
 test('buildRepo reads the repo from Vercel, Netlify or the Git remote', () => {

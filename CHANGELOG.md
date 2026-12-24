@@ -6,6 +6,8 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-25
+
 ### Added
 - The editor finds your GitHub repo by itself: each build points `/admin` to the repo it was built from and leaves out the demo's sign-in helper. You no longer edit `public/admin/config.yml` to set up a new site. Values you set yourself stay as they are.
 - **Site Address** in Site Settings: set your site's address from the editor instead of a `SITE_URL` variable at your host. If both are set, `SITE_URL` wins.
@@ -27,7 +29,7 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 1. If your editor saves to your own repo and `SITE_URL` is set, everything keeps working without changes. On Cloudflare Pages with your own domain and no `SITE_URL`, fill in **Site Address** after step 3, because the build now uses your `pages.dev` address.
 2. Copy `src/utils/`, `src/themes/default/components/Head.astro`, `src/themes/default/components/PostDetail.astro` and `astro.config.mjs`. If you changed any of these, merge your changes instead.
 3. Add the **Site Address (URL)** field to `public/admin/config.yml` and `"siteUrl": ""` to `src/data/settings.json`. Add both or neither: `npm test` checks that they match.
-4. Optional, for the new editor menu: copy `public/admin/config.yml` and `src/content-schemas.test.ts`, then put back any values and fields you changed in `config.yml`. The new file already has the field from step 3.
+4. Optional, for the new editor menu: copy `public/admin/config.yml` and `src/content-schemas.test.ts`, then put back what you changed in `config.yml`, such as `repo`, `base_url` and your own fields. The new file already has the field from step 3.
 
 ## [0.4.0] - 2026-12-24
 
@@ -173,7 +175,8 @@ First public release.
 - JSON-LD output escapes `<`, so text such as `</script>` in a title cannot inject a script.
 - Site-wide `nosniff` and `Referrer-Policy` headers; `/admin` is `noindex` and cannot be framed (Cloudflare Pages and Netlify).
 
-[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/anamdesk/pressless/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/anamdesk/pressless/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/anamdesk/pressless/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/anamdesk/pressless/compare/v0.2.1...v0.2.2
