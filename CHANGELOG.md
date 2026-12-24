@@ -8,13 +8,21 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ### Added
 - The editor finds your GitHub repo by itself: each build points `/admin` to the repo it was built from and leaves out the demo's sign-in helper. You no longer edit `public/admin/config.yml` to set up a new site. Values you set yourself stay as they are.
+- **Site Address** in Site Settings: set your site's address from the editor instead of a `SITE_URL` variable at your host. If both are set, `SITE_URL` wins.
+- Cloudflare Pages: the build finds your `pages.dev` address by itself.
+- The Cloudflare guides explain how to tell a deploy worked, and what to do when your repository is not in the list.
 
 ### Changed
 - The README lists the free plan limits of Cloudflare Pages, Netlify and GitHub Pages.
 - The README no longer presents FAQ schema and `llms.txt` as SEO features: Google stopped showing FAQ rich results in May 2026 and does not use `llms.txt`. Both still work as before.
 
+### Fixed
+- A site whose address is not known no longer names the Pressless demo as its official address in canonical, `hreflang`, Open Graph and schema tags. The build log says how to set the address.
+
 ### How to upgrade
-- Nothing to do if your editor already saves to your own repo. To get the automatic setup, copy `src/utils/editor-backend.ts` and add `editorBackend()` to `integrations` in `astro.config.mjs`.
+1. If your editor saves to your own repo and `SITE_URL` is set, everything keeps working without changes. On Cloudflare Pages with your own domain and no `SITE_URL`, fill in **Site Address** after step 3, because the build now uses your `pages.dev` address.
+2. Copy `src/utils/`, `src/themes/default/components/Head.astro`, `src/themes/default/components/PostDetail.astro` and `astro.config.mjs`. If you changed any of these, merge your changes instead.
+3. Add the **Site Address (URL)** field to `public/admin/config.yml` and `"siteUrl": ""` to `src/data/settings.json`. Add both or neither: `npm test` checks that they match.
 
 ## [0.4.0] - 2026-12-24
 

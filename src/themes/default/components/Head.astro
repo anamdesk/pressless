@@ -1,6 +1,7 @@
 ---
 import settings from '../../../data/settings.json';
 import { hreflangLinks, type Alternates, type Locale } from '../../../utils/i18n';
+import { isSiteKnown } from '../../../utils/site-url';
 
 interface Props {
   title?: string;
@@ -13,9 +14,11 @@ interface Props {
 
 const { title, description, image, lang, alternates, schema } = Astro.props;
 const pageTitle = title ? `${title} | ${settings.siteTitle}` : settings.siteTitle;
+// Without a known address, leave out every absolute link: it would point to the demo.
+const siteKnown = isSiteKnown(Astro.site);
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const ogImageURL = image ? new URL(image, Astro.site).href : '';
-const hreflang = hreflangLinks(alternates);
+const ogImageURL = image && siteKnown ? new URL(image, Astro.site).href : '';
+const hreflang = siteKnown ? hreflangLinks(alternates) : [];
 
 const defaultWebSiteSchema = {
   '@context': 'https://schema.org',
@@ -23,7 +26,7 @@ const defaultWebSiteSchema = {
   name: settings.siteTitle,
   description: settings.tagline,
   inLanguage: lang,
-  url: Astro.site?.href,
+  url: siteKnown ? Astro.site?.href : undefined,
 };
 ---
 
@@ -32,7 +35,7 @@ const defaultWebSiteSchema = {
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonicalURL.href} />
+{siteKnown && <link rel="canonical" href={canonicalURL.href} />}
 <link rel="alternate" type="application/rss+xml" title={settings.siteTitle} href="/rss.xml" />
 
 <!-- Hreflang SEO untuk multibahasa: hanya pasangan terjemahan yang benar-benar ada -->
@@ -80,7 +83,7 @@ const defaultWebSiteSchema = {
 )}
 
 <meta property="og:type" content="website" />
-<meta property="og:url" content={canonicalURL.href} />
+{siteKnown && <meta property="og:url" content={canonicalURL.href} />}
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
 {ogImageURL && <meta property="og:image" content={ogImageURL} />}

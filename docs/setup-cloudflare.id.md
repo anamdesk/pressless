@@ -50,18 +50,20 @@ Cloudflare punya dua produk untuk situs statis: **Pages** dan **Workers**. Kedua
    | Build command | `npm run build` |
    | Deploy command | `npx wrangler deploy` (bawaan) |
 
-3. Klik **Save and Deploy**. Situsmu online di `https://NAMA-WORKER.SUBDOMAIN-KAMU.workers.dev`.
+3. Klik **Deploy** dan tunggu sampai log build selesai. Situsmu online di `https://NAMA-WORKER.SUBDOMAIN-KAMU.workers.dev`.
+
+**Tanda berhasil:** proyekmu muncul di daftar **Workers & Pages**, dan alamatnya membuka situsmu. Selama tombol deploy belum diklik, mengisi formulir saja belum membuat apa pun.
 
 Pressless adalah situs statis. Jangan jalankan `npx astro add cloudflare` dan jangan merge pull request yang menambahkan adapter Cloudflare; `wrangler.jsonc` bawaan sudah mengunggah `dist/`.
 
 ## 4. Atur alamat situs
 
-Netlify dan Vercel mengirim alamat situs ke build secara otomatis. Di Cloudflare, tambahkan build variable bernama `SITE_URL` berisi alamat lengkapmu, misalnya `https://blog-saya.pages.dev` atau `https://blog.example.com`:
+- **Pages, dengan alamat gratis `pages.dev`:** tidak perlu apa-apa. Build menemukannya sendiri.
+- **Workers, atau domain sendiri:** setelah masuk ke editor (langkah 5), buka **Site Settings → Site Address**, isi alamat lengkapmu, misalnya `https://blog-saya.SUBDOMAIN-KAMU.workers.dev` atau `https://blog.example.com`, lalu simpan.
 
-- **Pages:** buka **Settings → Variables and Secrets**, tambahkan `SITE_URL` untuk **Production**, lalu deploy ulang.
-- **Workers:** buka **Settings → Build → Build variables and secrets**, tambahkan `SITE_URL`, lalu deploy ulang.
+Mesin pencari, sitemap dan RSS memakai alamat ini, jadi atur dulu sebelum situs kamu bagikan.
 
-Kamu juga bisa mengubah `site` di `astro.config.mjs`. Mesin pencari, sitemap dan RSS memakai alamat ini, jadi atur dulu sebelum situs kamu bagikan.
+Kamu juga bisa mengisinya sebagai build variable bernama `SITE_URL`, yang didahulukan dari Site Address. Di Pages letaknya di **Settings → Variables and Secrets** (untuk **Production**), di Workers di **Settings → Build → Build variables and secrets**. Setelah itu, deploy ulang.
 
 ## 5. Masuk ke editor dan mulai menulis
 
@@ -122,8 +124,9 @@ Jangan pernah menaruh client secret atau token di file dalam repo, termasuk `.en
 | Yang kamu lihat | Yang harus dilakukan |
 |---|---|
 | Build gagal dengan "Pagefind was not able to build an index" | Pastikan build command-mu `npm run build` dan folder output-nya `dist`. Jangan jalankan `npx astro add cloudflare`; Pressless itu statis dan memakai `wrangler.jsonc` bawaan. |
-| Link, sitemap atau RSS masih mengarah ke `pressless.pages.dev` | Isi `SITE_URL` (langkah 4) atau ubah `site` di `astro.config.mjs`, lalu deploy ulang. |
-| Link mengarah ke nama lama setelah situs diganti nama atau diberi domain | Alamat ditulis saat build. Perbarui `SITE_URL` bila kamu mengisinya, lalu deploy ulang. |
+| Repo-mu tidak ada di daftar Cloudflare | Cloudflare belum punya akses. Buka [github.com/settings/installations](https://github.com/settings/installations), klik **Configure** di **Cloudflare Workers and Pages**, tambahkan repo-mu, simpan, lalu muat ulang halaman Cloudflare. |
+| Sitemap atau RSS masih mengarah ke `pressless.pages.dev` | Isi **Site Settings → Site Address** (langkah 4), lalu simpan. |
+| Link mengarah ke nama lama setelah situs diganti nama atau diberi domain | Alamat ditulis saat build. Perbarui **Site Address** atau `SITE_URL` bila kamu mengisi salah satunya, lalu deploy ulang. |
 | Editor menampilkan artikel demo, atau mencoba menyimpan ke `anamdesk/pressless` | Repo-mu tidak terdeteksi. Isi sendiri baris `repo:` (langkah 2). |
 | Sign In with GitHub membuka `api.netlify.com` | `base_url` belum ada di `config.yml`, atau perubahannya belum tayang. Cek langkah 6.4, tunggu build selesai, lalu muat ulang dengan Cmd+Shift+R. |
 | Jendela login menampilkan "GitHub App client ID or secret is not configured" | Variabel layanan login belum diisi, atau sudah diisi tapi belum klik **Deploy**. Ulangi langkah 6.3. |

@@ -29,7 +29,7 @@ A fast, multilingual blog you edit in the browser. Your posts live as Markdown i
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/anamdesk/pressless)
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/anamdesk/pressless)
 
-On Cloudflare, also set `SITE_URL` to your site address and redeploy ([step 4](#quick-start-no-coding-needed)); Cloudflare does not set it for you.
+After **Deploy to Cloudflare**, sign in to the editor and fill in **Site Settings → Site Address** ([step 4](#quick-start-no-coding-needed)); Cloudflare Workers does not tell the build its address.
 
 <br>
 
@@ -80,7 +80,7 @@ First time? Follow the step-by-step guide for Cloudflare and GitHub: [English](d
    - Build output directory: `dist`
 
    Cloudflare Workers works too: import the repo as a Worker with build command `npm run build` and the default deploy command `npx wrangler deploy`. Pressless includes `wrangler.jsonc` for the static files in `dist/`.
-4. **Set your site address.** Netlify and Vercel set it automatically from the build environment. On Cloudflare Pages, Cloudflare Workers, a custom domain or another host, set `SITE_URL` in your host's build environment variables (or edit `site` in `astro.config.mjs`). Set it before you share the site. The address is written at build time: after you rename the site or add a custom domain, redeploy (or set `SITE_URL`), or links will still point to the old address.
+4. **Set your site address, if needed.** Cloudflare Pages, Netlify and Vercel pass it to the build, so there is nothing to do. On Cloudflare Workers, another host, or with your own domain, sign in to the editor (step 5), fill in **Site Settings → Site Address**, and save. Do this before you share the site: the sitemap, RSS and search engines use this address. You can also set the `SITE_URL` build variable at your host, which wins over Site Address. The address is written at build time, so redeploy after you rename the site.
 5. **Start writing.** Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token** with a fine-grained token that has **Contents: Read and write** on your repository ([how to make one](docs/setup-cloudflare.md#5-sign-in-to-the-editor-and-write)), and create your first post. Your site updates a minute or two after you save.
 
 > **Other hosts:** Netlify, Vercel and GitHub Pages work too. Use the same build command (`npm run build`) and output folder (`dist`). GitHub Pages needs a custom domain (or a `USERNAME.github.io` repo), because Pressless links assume the site lives at the root of its domain. The security headers (including admin `noindex`) come from `public/_headers` on Cloudflare Pages, Cloudflare Workers and Netlify, and from `vercel.json` on Vercel. GitHub Pages does not send them.
@@ -152,7 +152,7 @@ To change colors, corner radius or the font, edit the variables at the top of `s
 
 | What | Where |
 |---|---|
-| Site address | `SITE_URL` environment variable, or `site` in `astro.config.mjs` (Netlify and Vercel are read automatically) |
+| Site address | **Site Settings → Site Address**, or the `SITE_URL` environment variable, which wins (Cloudflare Pages, Netlify and Vercel are read automatically) |
 | GitHub repo and branch the editor saves to | Detected from your GitHub repo at build time, on the `main` branch. To set them yourself, edit `backend` in `public/admin/config.yml`. |
 | Title, menu, analytics, ads, comments, contact form | **Site Settings** in the editor (saved to `src/data/settings.json`) |
 | Admin button in the menu | **Site Settings → Show Admin Link**. When off, open the editor at `/admin`. |

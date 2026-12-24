@@ -50,18 +50,20 @@ Cloudflare offers two products for a static site: **Pages** and **Workers**. Bot
    | Build command | `npm run build` |
    | Deploy command | `npx wrangler deploy` (the default) |
 
-3. Click **Save and Deploy**. Your site is live at `https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev`.
+3. Click **Deploy** and wait for the build log to finish. Your site is live at `https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev`.
+
+**How to tell it worked:** your project is listed under **Workers & Pages**, and its address opens your site. The form alone creates nothing until you click the deploy button.
 
 Pressless is a static site. Don't run `npx astro add cloudflare` and don't merge a pull request that adds a Cloudflare adapter; the included `wrangler.jsonc` already uploads `dist/`.
 
 ## 4. Set your site address
 
-Netlify and Vercel pass the site address to the build automatically. On Cloudflare, add a build variable named `SITE_URL` with your full address, for example `https://my-blog.pages.dev` or `https://blog.example.com`:
+- **Pages, with the free `pages.dev` address:** nothing to do. The build finds it.
+- **Workers, or your own domain:** after you sign in (step 5), open **Site Settings → Site Address**, enter your full address, for example `https://my-blog.YOUR-SUBDOMAIN.workers.dev` or `https://blog.example.com`, and save.
 
-- **Pages:** open **Settings → Variables and Secrets**, add `SITE_URL` for **Production**, then redeploy.
-- **Workers:** open **Settings → Build → Build variables and secrets**, add `SITE_URL`, then redeploy.
+Search engines, the sitemap and RSS use this address, so set it before you share the site.
 
-You can also edit `site` in `astro.config.mjs`. Search engines, the sitemap and RSS use this address, so set it before you share the site.
+You can also set it as a build variable named `SITE_URL`, which wins over Site Address. On Pages it is under **Settings → Variables and Secrets** (for **Production**), on Workers under **Settings → Build → Build variables and secrets**. Redeploy afterwards.
 
 ## 5. Sign in to the editor and write
 
@@ -122,8 +124,9 @@ Never put the client secret or a token in a file in your repository, not even `.
 | What you see | What to do |
 |---|---|
 | Build fails with "Pagefind was not able to build an index" | Check that your build command is `npm run build` and the output directory is `dist`. Don't run `npx astro add cloudflare`; Pressless is static and uses the included `wrangler.jsonc`. |
-| Links, the sitemap or RSS still point to `pressless.pages.dev` | Set `SITE_URL` (step 4) or edit `site` in `astro.config.mjs`, then redeploy. |
-| Links point to an old name after you renamed the site or added a domain | The address is written at build time. Update `SITE_URL` if you set it, then redeploy. |
+| Your repository is not in Cloudflare's list | Cloudflare has no access to it. Open [github.com/settings/installations](https://github.com/settings/installations), click **Configure** next to **Cloudflare Workers and Pages**, add the repository, save, and reload the Cloudflare page. |
+| The sitemap or RSS still points to `pressless.pages.dev` | Fill in **Site Settings → Site Address** (step 4) and save. |
+| Links point to an old name after you renamed the site or added a domain | The address is written at build time. Update **Site Address** or `SITE_URL` if you set one of them, then redeploy. |
 | The editor shows the demo's posts, or tries to save to `anamdesk/pressless` | Your repository was not detected. Set the `repo:` line yourself (step 2). |
 | Sign In with GitHub opens `api.netlify.com` | `base_url` is missing in `config.yml`, or the change is not live yet. Check step 6.4, wait for the rebuild, and reload with Cmd+Shift+R. |
 | The sign-in window says "GitHub App client ID or secret is not configured" | The helper has no variables yet, or they were saved without clicking **Deploy**. Repeat step 6.3. |
