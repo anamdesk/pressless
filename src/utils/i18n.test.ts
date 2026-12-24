@@ -4,25 +4,29 @@ import { readFileSync } from 'node:fs';
 import YAML from 'yaml';
 import { DEFAULT_LOCALE, LOCALES, SUPPORTED, collectAlternates, collectTagAlternates, hreflangLinks, localePrefix, parseEntryId, resolveLocales, tagPath } from './i18n.ts';
 
-test('parseEntryId reads the language folder', () => {
+// Sites may turn languages off or change the default; cases with fixed en/id/zh paths only hold for the shipped setup.
+const skip = (DEFAULT_LOCALE !== 'en' || Object.keys(SUPPORTED).some((lang) => !LOCALES.includes(lang as keyof typeof SUPPORTED)))
+  && 'needs every language active and English as the default';
+
+test('parseEntryId reads the language folder', { skip }, () => {
   assert.deepEqual(parseEntryId('en/hello'), { lang: 'en', slug: 'hello' });
   assert.deepEqual(parseEntryId('id/a/b'), { lang: 'id', slug: 'a/b' });
   assert.deepEqual(parseEntryId('zh/a'), { lang: 'zh', slug: 'a' });
 });
 
-test('parseEntryId falls back to the default language', () => {
+test('parseEntryId falls back to the default language', { skip }, () => {
   assert.deepEqual(parseEntryId('hello'), { lang: 'en', slug: 'hello' });
   assert.deepEqual(parseEntryId('fr/hello'), { lang: 'en', slug: 'fr/hello' });
   assert.deepEqual(parseEntryId('id'), { lang: 'en', slug: 'id' });
 });
 
-test('localePrefix is empty only for the default language', () => {
+test('localePrefix is empty only for the default language', { skip }, () => {
   assert.equal(localePrefix('en'), '');
   assert.equal(localePrefix('id'), '/id');
   assert.equal(localePrefix('zh'), '/zh');
 });
 
-test('collectAlternates pairs entries that share the same slug across language folders', () => {
+test('collectAlternates pairs entries that share the same slug across language folders', { skip }, () => {
   const alternates = collectAlternates(
     ['en/about', 'id/about', 'en/only-en', 'id/only-id', 'en/post', 'id/post'],
     (lang, slug) => `${localePrefix(lang)}/${slug}`
@@ -33,7 +37,7 @@ test('collectAlternates pairs entries that share the same slug across language f
   assert.deepEqual(alternates.get('only-id'), { id: '/id/only-id' });
 });
 
-test('collectAlternates does not pair different slugs', () => {
+test('collectAlternates does not pair different slugs', { skip }, () => {
   const alternates = collectAlternates(
     ['en/hello-world', 'id/welcome-to-pressless'],
     (lang, slug) => `${localePrefix(lang)}/${slug}`
@@ -42,13 +46,13 @@ test('collectAlternates does not pair different slugs', () => {
   assert.deepEqual(alternates.get('welcome-to-pressless'), { id: '/id/welcome-to-pressless' });
 });
 
-test('tagPath encodes tags and prefixes the language', () => {
+test('tagPath encodes tags and prefixes the language', { skip }, () => {
   assert.equal(tagPath('en', 'astro'), '/tags/astro');
   assert.equal(tagPath('id', 'sveltia-cms'), '/id/tags/sveltia-cms');
   assert.equal(tagPath('en', 'web dev'), '/tags/web%20dev');
 });
 
-test('collectTagAlternates pairs tags used in both languages', () => {
+test('collectTagAlternates pairs tags used in both languages', { skip }, () => {
   const alternates = collectTagAlternates([
     { id: 'en/one', tags: ['astro', 'only-en'] },
     { id: 'id/dua', tags: ['astro', 'web dev'] },
@@ -58,7 +62,7 @@ test('collectTagAlternates pairs tags used in both languages', () => {
   assert.deepEqual(alternates.get('web dev'), { id: '/id/tags/web%20dev' });
 });
 
-test('hreflangLinks emits tags only for a real pair', () => {
+test('hreflangLinks emits tags only for a real pair', { skip }, () => {
   assert.deepEqual(hreflangLinks({}), []);
   assert.deepEqual(hreflangLinks({ en: '/posts/foo' }), []);
   assert.deepEqual(hreflangLinks({ en: '/about', id: '/id/about' }), [
@@ -68,11 +72,14 @@ test('hreflangLinks emits tags only for a real pair', () => {
   ]);
 });
 
-test('LOCALES and DEFAULT_LOCALE come from config.yml', () => {
+test('LOCALES and DEFAULT_LOCALE come from config.yml and Site Settings', () => {
   const config = YAML.parse(
     readFileSync(new URL('../../public/admin/config.yml', import.meta.url), 'utf8')
   ) as { i18n: { locales: string[]; default_locale: string } };
-  assert.deepEqual(LOCALES, config.i18n.locales);
+  const settings = JSON.parse(
+    readFileSync(new URL('../data/settings.json', import.meta.url), 'utf8')
+  ) as { enabledLanguages?: string[] };
+  assert.deepEqual(LOCALES, resolveLocales(config, settings.enabledLanguages).locales);
   assert.equal(DEFAULT_LOCALE, config.i18n.default_locale);
   for (const lang of LOCALES) assert.ok(lang in SUPPORTED);
 });

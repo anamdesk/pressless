@@ -51,7 +51,7 @@ While the version starts with `0.`, a minor release may still include breaking c
 3. **Pressless-specific checks:**
    - If Sveltia CMS was upgraded, the `integrity` hash in `public/admin/index.html` matches the new file, and `/admin` opens with no console errors.
    - New content fields exist in both `src/content-schemas.ts` and `public/admin/config.yml`, and new settings fields exist in both `src/data/settings.json` and `public/admin/config.yml`.
-   - The English and Indonesian sample content still builds, and `npm run preview` shows the home page, a post, a category and `/search`.
+   - The sample content in every language still builds, and `npm run preview` shows the home page, a post, a category and the search page in each language.
 4. **Update `CHANGELOG.md`:** move the items under **Unreleased** into a new version section with today's date, use the headings Added, Changed, Fixed and Security, and add **How to upgrade** steps if sites must change anything. Update the compare links at the bottom.
 5. **Bump `version` in `package.json`.**
 6. **Commit, tag and push:**

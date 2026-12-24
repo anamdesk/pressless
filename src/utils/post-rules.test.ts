@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { DEFAULT_LOCALE, LOCALES } from './i18n.ts';
 import { isLive, livePosts } from './post-rules.ts';
 
 function post(id: string, status: 'published' | 'draft', date: string) {
@@ -14,7 +15,7 @@ test('isLive accepts published posts up to the build time', () => {
   assert.equal(isLive(post('en/draft', 'draft', '2026-12-22T12:00:00Z'), now), false);
 });
 
-test('livePosts drops drafts, future posts and other languages, newest first', () => {
+test('livePosts drops drafts, future posts and other languages, newest first', { skip: (DEFAULT_LOCALE !== 'en' || !LOCALES.includes('id')) && 'needs English as the default and Indonesian active' }, () => {
   const now = new Date('2026-12-23T12:00:00Z');
   const posts = [
     post('en/old', 'published', '2026-12-01T00:00:00Z'),
