@@ -21,7 +21,7 @@ If another section of this file contradicts these rules, these rules win.
 
 ### 1. Hard Rules (Mandatory)
 - **Max File Size (500 LOC):** Active logic (`src/utils/*.ts`), entrypoints (`src/pages/**/*.astro`, `src/pages/*.ts`), and UI files (`src/layouts/*.astro`, `src/components/**/*.astro`) MUST NOT exceed 500 lines. Before adding new features to a file >= 500 lines, STOP and propose a split plan first.
-- **Thin Entrypoints & UI (Max 250 LOC):** Keep business logic out of routes, endpoints, layouts and components. Extract core logic into `src/utils/`. `src/layouts/BaseLayout.astro` was already over this limit when the rule was added: do not refactor it during unrelated work, but do not grow it either. Put new markup in a component under `src/components/`.
+- **Thin Entrypoints & UI (Max 250 LOC):** Keep business logic out of routes, endpoints, layouts and components. Extract core logic into `src/utils/`. Put new markup in a component under `src/components/`, not in `src/layouts/BaseLayout.astro`.
 - **No Code Truncation:** NEVER output placeholders like `// ... existing code ...` or `<!-- ... rest of markup ... -->` when rewriting files. Always provide complete, runnable code.
 - **Scope Guard (Bugfix Exception):** When fixing a minor bug (< 15 lines changed) in an existing file > 500 LOC, fix the bug directly WITHOUT refactoring the whole file unless explicitly asked.
 
@@ -57,7 +57,8 @@ If another section of this file contradicts these rules, these rules win.
 | `src/content.config.ts` | Core: content collection setup (posts, pages, categories) |
 | `src/content-schemas.ts` | Core: content schemas; `content-schemas.test.ts` checks them against the CMS and `settings.json` |
 | `src/pages/[...lang]/` | Shared routes for every active language. The default language has no prefix; others use `/<lang>` (e.g. `/id/`, `/zh/`) |
-| `src/layouts/`, `src/components/` | Theme: markup and styles only |
+| `src/layouts/`, `src/components/` | Theme: markup only. `BaseLayout.astro` is the page shell; `Head`, `Header` and `Footer` are its parts |
+| `src/styles/theme.css` | Theme: global styles and design tokens (colors, radius, font) |
 | `src/content/<collection>/<lang>/` | Content files, one folder per language |
 | `src/data/settings.json` | Site Settings, edited from the CMS |
 | `public/admin/config.yml` | CMS fields; must match the schemas |
@@ -95,8 +96,8 @@ npm run build    # build + search index
 
 ## Security rules
 
-- Never render CMS content as raw HTML. Use normal `{expression}` output, which Astro escapes. `set:html` is only for the two Custom Scripts settings, which are raw HTML on purpose, and the JSON-LD in `src/layouts/BaseLayout.astro`, which escapes `<`.
-- JSON inside a `<script>` tag must escape `<`: `JSON.stringify(data).replace(/</g, '\\u003c')`, as the JSON-LD in `src/layouts/BaseLayout.astro` does.
+- Never render CMS content as raw HTML. Use normal `{expression}` output, which Astro escapes. `set:html` is only for the two Custom Scripts settings, which are raw HTML on purpose, and the JSON-LD in `src/components/Head.astro`, which escapes `<`.
+- JSON inside a `<script>` tag must escape `<`: `JSON.stringify(data).replace(/</g, '\\u003c')`, as the JSON-LD in `src/components/Head.astro` does.
 - Do not add a Content-Security-Policy header: it breaks Google Analytics, Tag Manager, AdSense and custom scripts that users turn on.
 - Report or fix vulnerabilities following [SECURITY.md](SECURITY.md). Never describe an unfixed vulnerability in a public issue, commit message or PR.
 

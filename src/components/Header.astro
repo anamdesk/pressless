@@ -1,0 +1,51 @@
+---
+import settings from '../data/settings.json';
+import { LOCALES, localePrefix, type Alternates, type Locale } from '../utils/i18n';
+import { useLabels } from '../utils/labels';
+import type { NavLink } from '../utils/site-nav';
+
+interface Props {
+  lang: Locale;
+  alternates: Alternates;
+  menu: NavLink[];
+}
+
+const { lang, alternates, menu } = Astro.props;
+const prefix = localePrefix(lang);
+const l = useLabels(lang);
+---
+
+<header>
+  <div>
+    <a href={prefix || '/'} class="brand">
+      {settings.logo && <img src={settings.logo} alt="" />}
+      <div>
+        <strong style="font-size: 1.35rem; display: block; line-height: 1.2;">{settings.siteTitle}</strong>
+        <span style="display: block; font-size: 0.9rem; line-height: 1.4; color: var(--muted);">{settings.tagline}</span>
+      </div>
+    </a>
+  </div>
+
+  <nav>
+    <a href={prefix || '/'}>{l.nav.home}</a>
+    {menu.map((item) => (
+      <a
+        href={item.url}
+        target={item.external ? '_blank' : undefined}
+        rel={item.external ? 'noopener noreferrer' : undefined}
+      >
+        {item.label}
+      </a>
+    ))}
+    <a href={`${prefix}/search`}>{l.nav.search}</a>
+    <span style="border-left: 1px solid var(--border); padding-left: 0.6rem; font-size: 0.85rem;">
+      {LOCALES.map((loc, idx) => (
+        <>
+          <a href={alternates[loc] ?? (localePrefix(loc) || '/')} style={loc === lang ? 'font-weight: 700;' : ''}>{loc.toUpperCase()}</a>
+          {idx < LOCALES.length - 1 && ' | '}
+        </>
+      ))}
+    </span>
+    <a href="/admin/index.html" class="badge">{l.nav.admin}</a>
+  </nav>
+</header>

@@ -1,0 +1,97 @@
+---
+import settings from '../data/settings.json';
+import { hreflangLinks, type Alternates, type Locale } from '../utils/i18n';
+
+interface Props {
+  title?: string;
+  description: string;
+  image: string;
+  lang: Locale;
+  alternates: Alternates;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, image, lang, alternates, schema } = Astro.props;
+const pageTitle = title ? `${title} | ${settings.siteTitle}` : settings.siteTitle;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = image ? new URL(image, Astro.site).href : '';
+const hreflang = hreflangLinks(alternates);
+
+const defaultWebSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: settings.siteTitle,
+  description: settings.tagline,
+  inLanguage: lang,
+  url: Astro.site?.href,
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL.href} />
+<link rel="alternate" type="application/rss+xml" title={settings.siteTitle} href="/rss.xml" />
+
+<!-- Hreflang SEO untuk multibahasa: hanya pasangan terjemahan yang benar-benar ada -->
+{hreflang.map((link) => (
+  <link rel="alternate" hreflang={link.hreflang} href={new URL(link.path, Astro.site).href} />
+))}
+
+<!-- Google Search Console Verification -->
+{settings.googleVerification && (
+  <meta name="google-site-verification" content={settings.googleVerification} />
+)}
+
+<!-- Google Tag Manager (Head) -->
+{settings.gtmId && (
+  <script is:inline define:vars={{ gtmId: settings.gtmId }}>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer',gtmId);
+  </script>
+)}
+
+<!-- Google Analytics 4 (gtag.js) -->
+{settings.gaMeasurementId && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${settings.gaMeasurementId}`}></script>
+    <script is:inline define:vars={{ gaId: settings.gaMeasurementId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', gaId);
+    </script>
+  </>
+)}
+
+<!-- Google AdSense -->
+{settings.adsenseClientId && (
+  <script
+    is:inline
+    async
+    src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${settings.adsenseClientId}`}
+    crossorigin="anonymous"
+  ></script>
+)}
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonicalURL.href} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+{ogImageURL && <meta property="og:image" content={ogImageURL} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+{ogImageURL && <meta name="twitter:image" content={ogImageURL} />}
+
+<!-- escape < so text like </script> in a title cannot end the JSON-LD block -->
+<script type="application/ld+json" set:html={JSON.stringify(schema || defaultWebSiteSchema).replace(/</g, '\\u003c')} />
+
+<!-- Custom Head Scripts (Meta Pixel, Bing, Third-Party Ads) -->
+{settings.customHeadScripts && <Fragment set:html={settings.customHeadScripts} />}
