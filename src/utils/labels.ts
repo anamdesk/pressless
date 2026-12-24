@@ -7,6 +7,8 @@ export type { Locale };
 export const labels = {
   en: {
     nav: {
+      skip: 'Skip to content',
+      main: 'Main menu',
       home: 'Home',
       search: 'Search',
       categories: 'Categories: ',
@@ -59,6 +61,8 @@ export const labels = {
   },
   id: {
     nav: {
+      skip: 'Lewati ke konten',
+      main: 'Menu utama',
       home: 'Beranda',
       search: 'Cari',
       categories: 'Kategori: ',
@@ -111,6 +115,8 @@ export const labels = {
   },
   zh: {
     nav: {
+      skip: '跳到正文',
+      main: '主菜单',
       home: '首页',
       search: '搜索',
       categories: '分类：',

@@ -5,6 +5,7 @@ import Head from '../components/Head.astro';
 import Header from '../components/Header.astro';
 import settings from '../../../data/settings.json';
 import { DEFAULT_LOCALE, type Alternates, type Locale } from '../../../utils/i18n';
+import { useLabels } from '../../../utils/labels';
 import { getSiteNav } from '../../../utils/site-nav';
 
 interface Props {
@@ -46,9 +47,10 @@ const { menu, categories } = await getSiteNav(lang);
       </noscript>
     )}
 
+    <a href="#content" class="skip-link">{useLabels(lang).nav.skip}</a>
     <Header {lang} {alternates} {menu} />
 
-    <main>
+    <main id="content" tabindex="-1">
       <slot />
     </main>
 

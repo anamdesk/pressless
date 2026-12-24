@@ -47,7 +47,7 @@ const showGiscus =
   <article data-pagefind-body>
     <h1 style="margin: 0 0 0.5rem 0;">{post.data.title}</h1>
     <div style="font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem;">
-      {l.post.by} <strong>{post.data.author}</strong> ·
+      {l.post.by} <strong>{post.data.author}</strong> ·{' '}
       <time datetime={post.data.date.toISOString()}>
         {post.data.date.toLocaleDateString(dateLocale, { dateStyle: 'long' })}
       </time>
@@ -73,7 +73,7 @@ const showGiscus =
         style="margin-bottom: 1.5rem;"
       />
     )}
-    <Content />
+    <div class="prose"><Content /></div>
     {post.data.faqs && post.data.faqs.length > 0 && (
       <section style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
         <h2 style="margin-top: 0;">{l.post.faq}</h2>

@@ -149,6 +149,7 @@ To change colors, corner radius or the font, edit the variables at the top of `s
 | Site address | `SITE_URL` environment variable, or `site` in `astro.config.mjs` (Netlify and Vercel are read automatically) |
 | GitHub repo and branch the editor saves to | `backend` in `public/admin/config.yml` |
 | Title, menu, analytics, ads, comments, contact form | **Site Settings** in the editor (saved to `src/data/settings.json`) |
+| Admin button in the menu | **Site Settings → Show Admin Link**. When off, open the editor at `/admin`. |
 | Languages | **Site Settings → Enabled Languages** switches each language on or off on the site (saved to `src/data/settings.json`). `i18n.locales` and `i18n.default_locale` in `public/admin/config.yml` list the languages the editor offers and the site builds; the default language is always on. Language names, date formats and date codes live in `src/utils/i18n.ts`. |
 
 ## AI features in the editor
