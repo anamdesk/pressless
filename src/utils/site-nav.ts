@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content';
 import settings from '../data/settings.json';
 import { localePrefix, parseEntryId, type Locale } from './i18n';
 
-interface NavLink {
+export interface NavLink {
   label: string;
   url: string;
   external?: boolean;

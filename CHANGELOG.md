@@ -6,6 +6,9 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+### Changed
+- Theme colors, corner radius and font are now variables at the top of `src/styles/theme.css`, and the page head, header and footer are separate files in `src/components/`. The site looks the same. If you edited `src/layouts/BaseLayout.astro`, move your changes to the matching file.
+
 ## [0.3.0] - 2026-12-24
 
 ### Added

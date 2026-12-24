@@ -131,14 +131,15 @@ src/content/         Your content (Markdown), one folder per language
 src/data/settings.json   Site settings edited from the CMS
 src/utils/           Core helpers: languages (i18n.ts), live posts (posts.ts, post-rules.ts)
 src/pages/           Routes: pages, feeds, sitemap, robots.txt, llms.txt
-src/layouts/         Theme: page shell, header, footer, meta tags
-src/components/      Theme: post card, post detail
+src/layouts/         Theme: page shell
+src/components/      Theme: meta tags, header, footer, post card, post detail
+src/styles/          Theme: colors, font and global styles (theme.css)
 wrangler.jsonc       Cloudflare Workers static assets config
 ```
 
 The sample posts in English and Indonesian are separate examples, not translations of each other. Replace them with your own posts. To pair a translation, give the files in each language folder the same name; only those pairs get `hreflang` tags and a direct language-switcher link.
 
-To change the look, edit `src/layouts/` and `src/components/`. To change how content is loaded or routed, edit `src/utils/` and `src/pages/`.
+To change colors, corner radius or the font, edit the variables at the top of `src/styles/theme.css`. To change the markup, edit `src/layouts/` and `src/components/`. To change how content is loaded or routed, edit `src/utils/` and `src/pages/`.
 
 ## Configuration
 

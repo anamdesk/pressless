@@ -1,0 +1,43 @@
+---
+import settings from '../data/settings.json';
+import type { Locale } from '../utils/i18n';
+import { useLabels } from '../utils/labels';
+import type { NavLink } from '../utils/site-nav';
+
+interface Props {
+  lang: Locale;
+  categories: NavLink[];
+}
+
+const { lang, categories } = Astro.props;
+const l = useLabels(lang);
+const socialLinks: { platform: string; url: string }[] = settings.socialLinks || [];
+---
+
+<footer>
+  {categories.length > 0 && (
+    <div style="margin-bottom: 0.75rem;">
+      <strong>{l.nav.categories}</strong>
+      {categories.map((cat, idx) => (
+        <>
+          <a href={cat.url}>{cat.label}</a>
+          {idx < categories.length - 1 && ' · '}
+        </>
+      ))}
+    </div>
+  )}
+  {socialLinks.length > 0 && (
+    <div style="margin-bottom: 0.75rem;">
+      <strong>{l.nav.follow}</strong>
+      {socialLinks.map((item, idx) => (
+        <>
+          <a href={item.url} target="_blank" rel="noopener noreferrer">{item.platform}</a>
+          {idx < socialLinks.length - 1 && ' · '}
+        </>
+      ))}
+    </div>
+  )}
+  <div>
+    {settings.footerText} · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap-index.xml">Sitemap</a>
+  </div>
+</footer>
