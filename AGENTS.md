@@ -9,6 +9,40 @@ This file is the single source of instructions for every agent (Codex, Cursor, C
 - Any task that touches code — writing, fixing, refactoring, reviewing, adding tests or dependencies — load and follow the `ponytail` skill first.
 - Docs-only or notes work does not need it.
 
+## Code Modularity & Workflow Rules
+
+If another section of this file contradicts these rules, these rules win.
+
+### 0. Priority & Conflict Resolution
+1. **Correctness, Security & Scope Guard:** Never break existing behavior, violate the [Security rules](#security-rules), or refactor unrelated code during small bugfixes.
+2. **Hard Modularity Limits:** Prevent monolithic files (> 500 LOC) regardless of other rules.
+3. **Minimalism / YAGNI (the `ponytail` skill):** Write minimal code using native Astro and platform features; avoid premature abstractions unless required by modularity limits.
+4. **Soft Modularity Targets:** Aim for 200–300 LOC per active code file.
+
+### 1. Hard Rules (Mandatory)
+- **Max File Size (500 LOC):** Active logic (`src/utils/*.ts`), entrypoints (`src/pages/**/*.astro`, `src/pages/*.ts`), and UI files (`src/layouts/*.astro`, `src/components/**/*.astro`) MUST NOT exceed 500 lines. Before adding new features to a file >= 500 lines, STOP and propose a split plan first.
+- **Thin Entrypoints & UI (Max 250 LOC):** Keep business logic out of routes, endpoints, layouts and components. Extract core logic into `src/utils/`. `src/layouts/BaseLayout.astro` was already over this limit when the rule was added: do not refactor it during unrelated work, but do not grow it either. Put new markup in a component under `src/components/`.
+- **No Code Truncation:** NEVER output placeholders like `// ... existing code ...` or `<!-- ... rest of markup ... -->` when rewriting files. Always provide complete, runnable code.
+- **Scope Guard (Bugfix Exception):** When fixing a minor bug (< 15 lines changed) in an existing file > 500 LOC, fix the bug directly WITHOUT refactoring the whole file unless explicitly asked.
+
+### 2. Soft Rules (Default Guidelines)
+- **Ideal Target (200–300 LOC):** Keep active logic files within 200–300 lines; entrypoints and UI files stay under the 250-line hard limit. This is a ceiling to aim under, not a minimum: do not merge or pad small files to reach it.
+- **Structural Trigger:** Split a file if it contains > 4 distinct exported functions/methods or > 3 nested UI sub-components, even if it is still under 300 lines. For existing files, propose the split instead of doing it inside an unrelated task.
+- **Function Size (Max 50 LOC):** Extract functions or methods exceeding 50 lines into descriptive private helpers.
+- **Exempt Files:** Line limits DO NOT apply to declarative/data files:
+  - Schemas and types: `src/content-schemas.ts`, `src/content.config.ts`
+  - Labels: `src/utils/labels.ts`
+  - Content and settings: `src/content/**/*.md`, `src/data/settings.json`
+  - Configs: `public/admin/config.yml`, `public/_headers`, `astro.config.mjs`, `tsconfig.json`, `vercel.json`, `wrangler.jsonc`, `package.json`, `package-lock.json`, `.github/workflows/*.yml`
+  - Tests: `src/**/*.test.ts`
+  - Docs: `*.md`
+- **Soft Limit Warning:** If an edit pushes an active logic/UI file past 300 lines, append a 1-line note at the end of your response suggesting how to split it later.
+
+### 3. Execution Protocol
+- **Verify Line Count:** Check actual line counts using terminal commands (e.g., `wc -l src/utils/i18n.ts`) rather than estimating.
+- **Plan Multi-File Changes:** If a task requires creating or modifying > 3 files, output a brief file tree plan and wait for confirmation before writing code. This includes the [Recipes](#recipes) below.
+- **Post-Split Cleanup & Verification:** Remove all unused imports, avoid circular dependencies, and verify with `npm test && npm run check && npm run build`.
+
 ## Project map
 
 | Path | Role |
