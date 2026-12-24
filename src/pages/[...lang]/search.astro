@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DEFAULT_LOCALE, LOCALES, localePrefix, type Locale } from '../../utils/i18n';
+import { useLabels } from '../../utils/labels';
+
+// One page per language: Pagefind only searches the index that matches <html lang>.
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({
+    params: { lang: lang === DEFAULT_LOCALE ? undefined : lang },
+    props: { lang },
+  }));
+}
+
+const { lang } = Astro.props as { lang: Locale };
+const l = useLabels(lang);
+const alternates = Object.fromEntries(LOCALES.map((loc) => [loc, `${localePrefix(loc)}/search`]));
+---
+
+<BaseLayout {lang} {alternates} title={l.search.title} description={l.search.description}>
+  <h1 style="margin-top: 0;">{l.search.heading}</h1>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <div id="search"></div>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.PagefindUI) {
+        new PagefindUI({ element: '#search', showSubResults: true });
+      }
+    });
+  </script>
+  <p style="font-size: 0.85rem; color: var(--muted); margin-top: 1.5rem;">
+    {l.search.note} <code>npm run build</code>.
+  </p>
+</BaseLayout>

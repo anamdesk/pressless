@@ -30,6 +30,12 @@ export const labels = {
       pageOf: (page: number, last: number) => `Page ${page} of ${last}`,
       older: 'Older Posts →',
     },
+    search: {
+      title: 'Search',
+      description: 'Search articles across the site.',
+      heading: 'Search Articles',
+      note: 'Note: Search index is generated automatically during',
+    },
     static: {
       yourName: 'Your Name',
       emailAddress: 'Email Address',
@@ -76,6 +82,12 @@ export const labels = {
       pageOf: (page: number, last: number) => `Halaman ${page} dari ${last}`,
       older: 'Lebih Lama →',
     },
+    search: {
+      title: 'Cari',
+      description: 'Cari artikel di seluruh situs.',
+      heading: 'Cari Artikel',
+      note: 'Catatan: indeks pencarian dibuat otomatis saat',
+    },
     static: {
       yourName: 'Nama Anda',
       emailAddress: 'Alamat Email',
@@ -121,6 +133,12 @@ export const labels = {
       newer: '← 较新的文章',
       pageOf: (page: number, last: number) => `第 ${page} 页，共 ${last} 页`,
       older: '更早的文章 →',
+    },
+    search: {
+      title: '搜索',
+      description: '搜索本站文章。',
+      heading: '搜索文章',
+      note: '注意：搜索索引会自动生成，生成命令：',
     },
     static: {
       yourName: '您的姓名',
