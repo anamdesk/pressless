@@ -1,21 +1,18 @@
 {
-  "siteTitle": "Pressless",
-  "tagline": "Publish everything. Maintain nothing.",
-  "siteUrl": "",
-  "logo": "/logo.svg",
-  "defaultOgImage": "",
-  "postsPerPage": 5,
-  "footerText": "© 2026 All Rights Reserved",
+  "enabledLanguages": [
+    "en",
+    "id"
+  ],
+  "showAdminLink": true,
+  "navItems": [],
+  "socialLinks": [],
   "adsenseClientId": "",
   "adsTxtContent": "",
   "customBodyScripts": "",
   "customHeadScripts": "",
+  "defaultOgImage": "",
   "enableComments": false,
-  "enabledLanguages": [
-    "en",
-    "id",
-    "zh"
-  ],
+  "footerText": "© 2026 All Rights Reserved",
   "gaMeasurementId": "",
   "giscusCategory": "Announcements",
   "giscusCategoryId": "",
@@ -23,8 +20,10 @@
   "giscusRepoId": "",
   "googleVerification": "",
   "gtmId": "",
-  "navItems": [],
-  "showAdminLink": true,
-  "socialLinks": [],
+  "logo": "/logo.svg",
+  "postsPerPage": 5,
+  "siteTitle": "Pressless",
+  "siteUrl": "",
+  "tagline": "Publish everything. Maintain nothing.",
   "web3formsKey": ""
 }
