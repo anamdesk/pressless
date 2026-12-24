@@ -1,0 +1,19 @@
+---
+import StaticPage from '../../components/pages/StaticPage.astro';
+import { getStaticPagePaths } from '../../utils/route-paths';
+import { DEFAULT_LOCALE, LOCALES } from '../../utils/i18n';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of LOCALES) {
+    const langParam = lang === DEFAULT_LOCALE ? undefined : lang;
+    for (const path of await getStaticPagePaths(lang, 'slug')) {
+      paths.push({ ...path, params: { ...path.params, lang: langParam }, props: { ...path.props, lang } });
+    }
+  }
+  return paths;
+}
+
+const { page, alternates, lang } = Astro.props;
+---
+<StaticPage {lang} {page} {alternates} />

@@ -7,7 +7,12 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 ## [Unreleased]
 
 ### Added
+- Mandarin (`/zh/`) and a language switch: `i18n.locales` in `public/admin/config.yml` now controls which languages the editor offers and the site builds. Content in a disabled language stays in the repo but is not built.
+- Content in a language not listed in `i18n.locales` is skipped by the build, so a disabled language never leaks into the default language, sitemap, RSS or `llms.txt`.
 - **Deploy with Vercel** and **Deploy to Cloudflare** buttons in the README, next to Deploy to Netlify. Cloudflare users must set `SITE_URL` after deploying.
+
+### Changed
+- Routes for every language now share one set of files under `src/pages/[...lang]/`, and all reader-facing text lives in `src/utils/labels.ts` (English, Indonesian, Mandarin). `yaml` is now a runtime dependency because the build reads `public/admin/config.yml`.
 
 ## [0.2.2] - 2026-12-23
 

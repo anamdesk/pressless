@@ -1,0 +1,19 @@
+---
+import PostDetail from '../../../components/PostDetail.astro';
+import { getPostPaths } from '../../../utils/route-paths';
+import { DEFAULT_LOCALE, LOCALES } from '../../../utils/i18n';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of LOCALES) {
+    const langParam = lang === DEFAULT_LOCALE ? undefined : lang;
+    for (const path of await getPostPaths(lang, 'slug')) {
+      paths.push({ ...path, params: { ...path.params, lang: langParam }, props: { ...path.props, lang } });
+    }
+  }
+  return paths;
+}
+
+const { post, alternates, lang } = Astro.props;
+---
+<PostDetail {post} {lang} {alternates} />

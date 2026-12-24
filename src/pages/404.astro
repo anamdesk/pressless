@@ -1,17 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { LOCALES, SUPPORTED, localePrefix } from '../utils/i18n';
 ---
 
 <BaseLayout title="404 - Page Not Found">
   <section style="text-align: center; padding: 3rem 0;">
     <h1 style="font-size: 3rem; margin: 0 0 0.5rem 0;">404</h1>
     <p style="color: var(--muted); margin: 0 0 1.5rem 0;">
-      Page not found / Halaman tidak ditemukan.
+      Page not found / Halaman tidak ditemukan / 页面未找到.
     </p>
     <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
-      <a href="/" class="badge">Home (EN)</a>
-      <a href="/id" class="badge">Beranda (ID)</a>
-      <a href="/search" class="badge">Search / Cari</a>
+      {LOCALES.map((lang) => (
+        <a href={localePrefix(lang) || '/'} class="badge">{SUPPORTED[lang].label}</a>
+      ))}
+      <a href="/search" class="badge">Search / Cari / 搜索</a>
     </div>
   </section>
 </BaseLayout>

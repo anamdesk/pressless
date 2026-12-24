@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../PostCard.astro';
 import { useLabels, type Locale } from '../../utils/labels';
+import { localePrefix } from '../../utils/i18n';
 
 interface Props {
   lang: Locale;
@@ -16,14 +17,14 @@ interface Props {
 
 const { lang, page } = Astro.props;
 const l = useLabels(lang);
-const prefix = lang === 'id' ? '/id' : '';
+const prefix = localePrefix(lang);
 ---
 <BaseLayout lang={lang} title={l.archive.title(page.currentPage)}>
   <h1 style="margin-top: 0;">{l.archive.heading(page.currentPage)}</h1>
 
   {page.data.map((post) => <PostCard post={post} lang={lang} />)}
 
-  <nav class="pagination" aria-label="Pagination">
+  <nav class="pagination" aria-label={l.nav.pagination}>
     <div>
       {page.url.prev && (
         <a href={page.currentPage === 2 ? (prefix || '/') : page.url.prev} class="badge">

@@ -1,12 +1,13 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { siteUrl } from './src/utils/site-url.ts';
+import { DEFAULT_LOCALE, LOCALES, SUPPORTED } from './src/utils/i18n.ts';
 
 export default defineConfig({
   site: siteUrl(),
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en', 'id'],
+    defaultLocale: DEFAULT_LOCALE,
+    locales: LOCALES,
     routing: {
       prefixDefaultLocale: false,
     },
@@ -15,11 +16,8 @@ export default defineConfig({
     sitemap({
       filter: (page) => !page.includes('/admin'),
       i18n: {
-        defaultLocale: 'en',
-        locales: {
-          en: 'en-US',
-          id: 'id-ID',
-        },
+        defaultLocale: DEFAULT_LOCALE,
+        locales: Object.fromEntries(LOCALES.map((lang) => [lang, SUPPORTED[lang].dateLocale])),
       },
     }),
   ],

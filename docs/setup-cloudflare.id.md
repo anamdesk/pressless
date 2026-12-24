@@ -110,6 +110,10 @@ Langkah ini menambahkan tombol **Sign In with GitHub**, jadi kamu tidak perlu me
 
 Setelah Cloudflare selesai membangun ulang, muat ulang `/admin` dengan Cmd+Shift+R (Ctrl+Shift+R di Windows), lalu klik **Sign In with GitHub**.
 
+## Bahasa
+
+Pressless menyertakan bahasa Inggris (`en`), Indonesia (`id`) dan Mandarin (`zh`). Daftarnya ada di `i18n.locales` pada `public/admin/config.yml`. Hapus satu kode untuk menyembunyikan bahasa itu di editor dan di situs, atau tambahkan `zh` kembali untuk mengaktifkan Mandarin; file Markdown-nya tetap di repo dan muncul lagi saat kodenya ditambahkan kembali. Pastikan `i18n.default_locale` ada di daftar.
+
 ## Jangan simpan rahasia di repo
 
 Jangan pernah menaruh client secret atau token di file dalam repo, termasuk `.env.local`. Repo-mu bisa saja publik, dan Git menyimpan setiap versi file. Simpan rahasia di password manager dan di variabel **Secret** Cloudflare. Kalau sebuah rahasia sempat masuk ke file atau ke percakapan, buat yang baru dan hapus yang lama.

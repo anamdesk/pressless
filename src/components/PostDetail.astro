@@ -3,7 +3,8 @@ import { render, type CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLivePosts } from '../utils/posts';
-import { localePrefix, parseEntryId, tagPath, type Alternates, type Locale } from '../utils/i18n';
+import { SUPPORTED, dateLocale as localeFor, localePrefix, parseEntryId, tagPath, type Alternates, type Locale } from '../utils/i18n';
+import { useLabels } from '../utils/labels';
 import settings from '../data/settings.json';
 
 interface Props {
@@ -15,7 +16,8 @@ interface Props {
 const { post, lang, alternates } = Astro.props;
 const { slug } = parseEntryId(post.id);
 const prefix = localePrefix(lang);
-const isId = lang === 'id';
+const l = useLabels(lang);
+const dateLocale = localeFor(lang);
 const { Content } = await render(post);
 const postUrl = new URL(`${prefix}/posts/${slug}`, Astro.site).href;
 const imageUrl = post.data.thumbnail ? new URL(post.data.thumbnail.src, Astro.site).href : undefined;
@@ -76,9 +78,9 @@ const showGiscus =
   <article data-pagefind-body>
     <h1 style="margin: 0 0 0.5rem 0;">{post.data.title}</h1>
     <div style="font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem;">
-      {isId ? 'Oleh' : 'By'} <strong>{post.data.author}</strong> ·
+      {l.post.by} <strong>{post.data.author}</strong> ·
       <time datetime={post.data.date.toISOString()}>
-        {post.data.date.toLocaleDateString(isId ? 'id-ID' : 'en-US', { dateStyle: 'long' })}
+        {post.data.date.toLocaleDateString(dateLocale, { dateStyle: 'long' })}
       </time>
       {post.data.category && (
         <>
@@ -89,7 +91,7 @@ const showGiscus =
     </div>
     {post.data.directAnswer && (
       <aside class="direct-answer">
-        <strong>{isId ? 'Ringkasan Cepat:' : 'Quick Answer:'}</strong> {post.data.directAnswer}
+        <strong>{l.post.quickAnswer}</strong> {post.data.directAnswer}
       </aside>
     )}
     {post.data.thumbnail && (
@@ -105,7 +107,7 @@ const showGiscus =
     <Content />
     {post.data.faqs && post.data.faqs.length > 0 && (
       <section style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
-        <h2 style="margin-top: 0;">{isId ? 'Pertanyaan Umum (FAQ)' : 'Frequently Asked Questions'}</h2>
+        <h2 style="margin-top: 0;">{l.post.faq}</h2>
         {post.data.faqs.map((faq) => (
           <details style="margin-bottom: 0.75rem;">
             <summary style="cursor: pointer; font-weight: 600;">{faq.question}</summary>
@@ -116,7 +118,7 @@ const showGiscus =
     )}
     {post.data.tags && post.data.tags.length > 0 && (
       <div data-pagefind-ignore style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border);">
-        <strong>{isId ? 'Tag: ' : 'Tags: '}</strong>
+        <strong>{l.post.tags}</strong>
         {post.data.tags.map((tag) => (
           <a href={tagPath(lang, tag)} class="badge" style="margin-right: 0.35rem;">#{tag}</a>
         ))}
@@ -126,7 +128,7 @@ const showGiscus =
 
   {relatedPosts.length > 0 && (
     <section style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
-      <h2 style="margin-top: 0;">{isId ? 'Artikel Terkait' : 'Related Posts'}</h2>
+      <h2 style="margin-top: 0;">{l.post.related}</h2>
       <ul style="padding-left: 1.25rem; margin: 0;">
         {relatedPosts.map((rel) => {
           const { slug: relSlug } = parseEntryId(rel.id);
@@ -142,7 +144,7 @@ const showGiscus =
 
   {showGiscus && (
     <section style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
-      <h2 style="margin-top: 0;">{isId ? 'Komentar' : 'Comments'}</h2>
+      <h2 style="margin-top: 0;">{l.post.comments}</h2>
       <script
         is:inline
         src="https://giscus.app/client.js"
@@ -156,7 +158,7 @@ const showGiscus =
         data-emit-metadata="0"
         data-input-position="bottom"
         data-theme="light"
-        data-lang={lang}
+        data-lang={SUPPORTED[lang].giscusLocale}
         crossorigin="anonymous"
         async
       ></script>
@@ -164,6 +166,6 @@ const showGiscus =
   )}
 
   <p style="margin-top: 2rem;">
-    <a href={prefix || '/'}>{isId ? '← Kembali ke Beranda' : '← Back to all posts'}</a>
+    <a href={prefix || '/'}>{l.post.backHome}</a>
   </p>
 </BaseLayout>

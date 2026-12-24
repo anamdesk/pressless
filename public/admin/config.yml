@@ -18,7 +18,7 @@ slug:
 
 i18n:
   structure: multiple_folders
-  locales: [en, id]
+  locales: [en, id, zh]
   default_locale: en
 
 collections:
@@ -120,7 +120,7 @@ collections:
               - { label: "Label", name: "label", widget: "string" }
               - { label: "URL", name: "url", widget: "string", hint: "Internal path (e.g. /about) or external URL (https://...)" }
               - { label: "Open in New Tab", name: "external", widget: "boolean", default: false }
-              - { label: "Language", name: "lang", widget: "select", options: [{ label: "All languages", value: "" }, { label: "English", value: "en" }, { label: "Indonesia", value: "id" }], default: "", required: false, hint: "Show this item only on pages in this language." }
+              - { label: "Language", name: "lang", widget: "select", options: [{ label: "All languages", value: "" }, { label: "English", value: "en" }, { label: "Indonesia", value: "id" }, { label: "中文", value: "zh" }], default: "", required: false, hint: "Show this item only on pages in this language." }
           - label: "Social Media Links"
             name: "socialLinks"
             widget: "list"

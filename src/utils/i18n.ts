@@ -1,6 +1,54 @@
-export const LOCALES = ['en', 'id'] as const;
-export type Locale = (typeof LOCALES)[number];
-export const DEFAULT_LOCALE: Locale = 'en';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import YAML from 'yaml';
+
+export const SUPPORTED = {
+  en: { label: 'English', dateLocale: 'en-US', giscusLocale: 'en' },
+  id: { label: 'Indonesia', dateLocale: 'id-ID', giscusLocale: 'id' },
+  zh: { label: '中文', dateLocale: 'zh-CN', giscusLocale: 'zh-CN' },
+} as const;
+export type Locale = keyof typeof SUPPORTED;
+
+type Config = { i18n?: { locales?: string[]; default_locale?: string } };
+// Build and tests run from the project root; a relative import URL breaks once Astro bundles prerender code into dist/.
+const config = YAML.parse(
+  readFileSync(resolve(process.cwd(), 'public/admin/config.yml'), 'utf8')
+) as Config;
+
+export function resolveLocales(raw: Config): { locales: Locale[]; defaultLocale: Locale } {
+  const configured = raw.i18n?.locales ?? [];
+  const unknown = configured.filter((code) => !(code in SUPPORTED));
+  if (unknown.length > 0) {
+    throw new Error(
+      `config.yml i18n.locales has unknown language code(s): ${unknown.join(', ')}. ` +
+        `Supported: ${Object.keys(SUPPORTED).join(', ')}.`
+    );
+  }
+  if (configured.length === 0) {
+    throw new Error('config.yml i18n.locales must list at least one language.');
+  }
+  const defaultLocale = raw.i18n?.default_locale ?? 'en';
+  if (!(defaultLocale in SUPPORTED)) {
+    throw new Error(
+      `config.yml i18n.default_locale "${defaultLocale}" is not supported. ` +
+        `Supported: ${Object.keys(SUPPORTED).join(', ')}.`
+    );
+  }
+  if (!configured.includes(defaultLocale)) {
+    throw new Error(
+      `config.yml i18n.default_locale "${defaultLocale}" must also be listed in i18n.locales.`
+    );
+  }
+  return { locales: configured as Locale[], defaultLocale: defaultLocale as Locale };
+}
+
+const { locales, defaultLocale } = resolveLocales(config);
+export const LOCALES = locales;
+export const DEFAULT_LOCALE = defaultLocale;
+
+export function dateLocale(lang: Locale): string {
+  return SUPPORTED[lang].dateLocale;
+}
 
 export type Alternates = Partial<Record<Locale, string>>;
 
@@ -24,7 +72,7 @@ function alternatesFrom(langs: Set<Locale>, pathFor: (lang: Locale) => string): 
   return entry;
 }
 
-// Content in two languages is the same translation pair only when the slug
+// Content in different languages is the same translation pair only when the slug
 // (the file path inside the language folder) is the same.
 export function collectAlternates(
   ids: string[],

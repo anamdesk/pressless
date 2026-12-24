@@ -2,10 +2,18 @@ import type { Locale } from './i18n';
 export type { Locale };
 
 /**
- * Interface text per language, shared by the EN and ID routes.
+ * Interface text per language, shared by the routes for every language.
  */
 export const labels = {
   en: {
+    nav: {
+      home: 'Home',
+      search: 'Search',
+      categories: 'Categories: ',
+      follow: 'Follow: ',
+      admin: 'Admin →',
+      pagination: 'Pagination',
+    },
     home: {
       title: 'Latest Posts',
       heading: 'Latest Posts',
@@ -28,8 +36,30 @@ export const labels = {
       message: 'Message',
       sendMessage: 'Send Message',
     },
+    post: {
+      by: 'By',
+      quickAnswer: 'Quick Answer:',
+      faq: 'Frequently Asked Questions',
+      tags: 'Tags: ',
+      related: 'Related Posts',
+      comments: 'Comments',
+      readMore: 'Read more →',
+      backHome: '← Back to all posts',
+    },
+    tag: {
+      description: (tag: string) => `Articles tagged with #${tag}`,
+      backHome: '← Back to Home',
+    },
   },
   id: {
+    nav: {
+      home: 'Beranda',
+      search: 'Cari',
+      categories: 'Kategori: ',
+      follow: 'Ikuti: ',
+      admin: 'Admin →',
+      pagination: 'Navigasi halaman',
+    },
     home: {
       title: 'Artikel Terbaru',
       heading: 'Artikel Terbaru',
@@ -51,6 +81,66 @@ export const labels = {
       emailAddress: 'Alamat Email',
       message: 'Pesan Anda',
       sendMessage: 'Kirim Pesan',
+    },
+    post: {
+      by: 'Oleh',
+      quickAnswer: 'Ringkasan Cepat:',
+      faq: 'Pertanyaan Umum (FAQ)',
+      tags: 'Tag: ',
+      related: 'Artikel Terkait',
+      comments: 'Komentar',
+      readMore: 'Baca selengkapnya →',
+      backHome: '← Kembali ke Beranda',
+    },
+    tag: {
+      description: (tag: string) => `Artikel dengan tag #${tag}`,
+      backHome: '← Kembali ke Beranda',
+    },
+  },
+  zh: {
+    nav: {
+      home: '首页',
+      search: '搜索',
+      categories: '分类：',
+      follow: '关注：',
+      admin: '管理后台 →',
+      pagination: '分页',
+    },
+    home: {
+      title: '最新文章',
+      heading: '最新文章',
+      empty: '暂无已发布文章。请在以下位置创建',
+      older: '更早的文章 →',
+    },
+    category: {
+      title: '分类：',
+    },
+    archive: {
+      title: (page: number) => `文章 - 第 ${page} 页`,
+      heading: (page: number) => `最新文章（第 ${page} 页）`,
+      newer: '← 较新的文章',
+      pageOf: (page: number, last: number) => `第 ${page} 页，共 ${last} 页`,
+      older: '更早的文章 →',
+    },
+    static: {
+      yourName: '您的姓名',
+      emailAddress: '电子邮箱',
+      message: '留言内容',
+      sendMessage: '发送消息',
+    },
+    post: {
+      by: '作者',
+      quickAnswer: '快速摘要：',
+      faq: '常见问题 (FAQ)',
+      tags: '标签：',
+      related: '相关文章',
+      comments: '评论',
+      readMore: '阅读全文 →',
+      backHome: '← 返回文章列表',
+    },
+    tag: {
+      description: (tag: string) => `带有 #${tag} 标签的文章`,
+      backHome: '← 返回首页',
     },
   },
 } as const;

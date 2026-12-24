@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import settings from '../data/settings.json';
 import { DEFAULT_LOCALE, LOCALES, hreflangLinks, localePrefix, parseEntryId, type Alternates, type Locale } from '../utils/i18n';
+import { useLabels } from '../utils/labels';
 
 interface Props {
   title?: string;
@@ -22,6 +23,7 @@ const {
 } = Astro.props;
 
 const prefix = localePrefix(lang);
+const l = useLabels(lang);
 const pageTitle = title ? `${title} | ${settings.siteTitle}` : settings.siteTitle;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = image ? new URL(image, Astro.site).href : '';
@@ -209,7 +211,7 @@ const defaultWebSiteSchema = {
       </div>
 
       <nav>
-        <a href={prefix || '/'}>{lang === 'id' ? 'Beranda' : 'Home'}</a>
+        <a href={prefix || '/'}>{l.nav.home}</a>
         {navItems.length > 0
           ? navItems.map((item) => (
               <a
@@ -224,7 +226,7 @@ const defaultWebSiteSchema = {
               const { slug } = parseEntryId(page.id);
               return <a href={`${prefix}/${slug}`}>{page.data.title}</a>;
             })}
-        <a href="/search">{lang === 'id' ? 'Cari' : 'Search'}</a>
+        <a href="/search">{l.nav.search}</a>
         <span style="border-left: 1px solid var(--border); padding-left: 0.6rem; font-size: 0.85rem;">
           {LOCALES.map((loc, idx) => (
             <>
@@ -233,7 +235,7 @@ const defaultWebSiteSchema = {
             </>
           ))}
         </span>
-        <a href="/admin/index.html" class="badge">Admin →</a>
+        <a href="/admin/index.html" class="badge">{l.nav.admin}</a>
       </nav>
     </header>
 
@@ -244,7 +246,7 @@ const defaultWebSiteSchema = {
     <footer>
       {allCategories.length > 0 && (
         <div style="margin-bottom: 0.75rem;">
-          <strong>{lang === 'id' ? 'Kategori: ' : 'Categories: '}</strong>
+          <strong>{l.nav.categories}</strong>
           {allCategories.map((cat, idx) => {
             const { slug } = parseEntryId(cat.id);
             return (
@@ -258,7 +260,7 @@ const defaultWebSiteSchema = {
       )}
       {socialLinks.length > 0 && (
         <div style="margin-bottom: 0.75rem;">
-          <strong>Follow: </strong>
+          <strong>{l.nav.follow}</strong>
           {socialLinks.map((item, idx) => (
             <>
               <a href={item.url} target="_blank" rel="noopener noreferrer">{item.platform}</a>
