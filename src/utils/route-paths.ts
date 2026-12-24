@@ -24,15 +24,22 @@ export async function getTagPaths(lang: Locale) {
 }
 
 export async function getCategoryPaths(lang: Locale) {
-  const categories = await getCollection('categories', ({ id }) => parseEntryId(id).lang === lang);
+  const categories = await getCollection('categories');
+  const alternates = collectAlternates(categories.map((cat) => cat.id), (lang, slug) => `${localePrefix(lang)}/category/${slug}`);
   const posts = await getLivePosts(lang);
-  return categories.map((cat) => {
-    const slug = parseEntryId(cat.id).slug;
-    return {
-      params: { category: slug },
-      props: { category: cat, posts: posts.filter((p) => p.data.category === slug) },
-    };
-  });
+  return categories
+    .filter((cat) => parseEntryId(cat.id).lang === lang)
+    .map((cat) => {
+      const { slug } = parseEntryId(cat.id);
+      return {
+        params: { category: slug },
+        props: {
+          category: cat,
+          posts: posts.filter((p) => p.data.category === slug),
+          alternates: alternates.get(slug) ?? {},
+        },
+      };
+    });
 }
 
 export async function getPostPaths(lang: Locale, paramName: string) {
