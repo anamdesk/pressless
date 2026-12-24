@@ -16,6 +16,9 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 ### Changed
 - Routes for every language now share one set of files under `src/pages/[...lang]/`, and all reader-facing text lives in `src/utils/labels.ts` (English, Indonesian, Mandarin). `yaml` is now a runtime dependency because the build reads `public/admin/config.yml`.
 
+### Fixed
+- Search now finds posts in every language. `/search` only searched the default language; each active language now has its own search page (`/id/search`, `/zh/search`) and the menu links to it.
+
 ## [0.2.2] - 2026-12-23
 
 ### Changed

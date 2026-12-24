@@ -226,7 +226,7 @@ const defaultWebSiteSchema = {
               const { slug } = parseEntryId(page.id);
               return <a href={`${prefix}/${slug}`}>{page.data.title}</a>;
             })}
-        <a href="/search">{l.nav.search}</a>
+        <a href={`${prefix}/search`}>{l.nav.search}</a>
         <span style="border-left: 1px solid var(--border); padding-left: 0.6rem; font-size: 0.85rem;">
           {LOCALES.map((loc, idx) => (
             <>
