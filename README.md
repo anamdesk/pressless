@@ -29,7 +29,7 @@ A fast, multilingual blog you edit in the browser. Your posts live as Markdown i
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/anamdesk/pressless)
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/anamdesk/pressless)
 
-After **Deploy to Cloudflare**, set `SITE_URL` to your Worker address and redeploy ([step 4](#quick-start-no-coding-needed)); Cloudflare does not set it for you.
+After any of these buttons, point the editor to your own repo ([step 2](#quick-start-no-coding-needed)); until then it still points to the demo.<br>On Cloudflare, also set `SITE_URL` to your site address and redeploy (step 4); Cloudflare does not set it for you.
 
 <br>
 
@@ -49,7 +49,7 @@ After **Deploy to Cloudflare**, set `SITE_URL` to your Worker address and redepl
 | Database | Required | None: content is Markdown in Git |
 | Updates and security patches | Core, themes and plugins | No server software to patch |
 | Backups | A plugin or your host | Every change is a Git commit |
-| SEO schema, FAQ, `llms.txt` | Extra plugins | Built in |
+| Social sharing tags and Article schema | Usually a plugin | Built in |
 | Many languages | Plugins or paid add-ons (WPML) | Built in (English, Indonesian and Mandarin; turn any on or off in one list) |
 | Editor | WordPress admin | Sveltia CMS at `/admin` |
 
@@ -59,7 +59,8 @@ After **Deploy to Cloudflare**, set `SITE_URL` to your Worker address and redepl
 |---|---|
 | ✍️ **Browser editor** | Write posts, pages and categories, and change site settings at `/admin`. No code needed. |
 | 🌏 **Multilingual** | English, Indonesian and Mandarin, with a language switcher. Turn a language on or off in **Site Settings → Enabled Languages**; content in a disabled language stays in the repo but is not built. Translated pages, posts and shared tags get `hreflang` tags. |
-| 🔎 **SEO, AEO and GEO** | Article and FAQ schema, a Quick Answer field, Open Graph, sitemap, RSS, `robots.txt` and `llms.txt`. |
+| 🔎 **SEO basics** | Page titles and descriptions, canonical addresses, Open Graph tags, Article schema, sitemap, RSS and `robots.txt`. |
+| 💡 **Quick Answer and FAQ** | An optional summary box and a list of questions on each post, for your readers. |
 | ⚡ **Search** | Full-text search with [Pagefind](https://pagefind.app), built at deploy time. No external service. |
 | 💬 **Comments** | [Giscus](https://giscus.app), powered by GitHub Discussions. |
 | 📮 **Contact form** | [Web3Forms](https://web3forms.com), with no backend. |
@@ -73,7 +74,7 @@ First time? Follow the step-by-step guide for Cloudflare and GitHub: [English](d
 
 1. **Make your copy.** Click **Use this template** on GitHub (or fork this repo). You can also run `npm create astro@latest -- --template anamdesk/pressless` locally, or use the **Deploy to Netlify**, **Deploy with Vercel** or **Deploy to Cloudflare** button above.
 2. **Point the editor to your repo.** In your new repo, open `public/admin/config.yml`, click the pencil icon, and change `repo: anamdesk/pressless` to `repo: YOUR-USERNAME/YOUR-REPO`. Delete the `base_url:` line and the comment above it; that address belongs to the demo site, and you will add your own in the [Sign In with GitHub](#sign-in-with-github-optional) steps if you want it. Then commit the change.
-3. **Deploy to Cloudflare.** In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git**, pick your repo, and use:
+3. **Deploy to Cloudflare.** In the Cloudflare dashboard, open **Workers & Pages → Create**, click the small link **Looking to deploy Pages? Get started** at the bottom, choose **Import an existing Git repository**, pick your repo, and use:
    - Framework preset: **Astro**
    - Build command: `npm run build`
    - Build output directory: `dist`
@@ -83,6 +84,11 @@ First time? Follow the step-by-step guide for Cloudflare and GitHub: [English](d
 5. **Start writing.** Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token** with a fine-grained token that has **Contents: Read and write** on your repository ([how to make one](docs/setup-cloudflare.md#5-sign-in-to-the-editor-and-write)), and create your first post. Your site updates a minute or two after you save.
 
 > **Other hosts:** Netlify, Vercel and GitHub Pages work too. Use the same build command (`npm run build`) and output folder (`dist`). GitHub Pages needs a custom domain (or a `USERNAME.github.io` repo), because Pressless links assume the site lives at the root of its domain. The security headers (including admin `noindex`) come from `public/_headers` on Cloudflare Pages, Cloudflare Workers and Netlify, and from `vercel.json` on Vercel. GitHub Pages does not send them.
+
+> **Free plan limits (checked December 2026):** every save in the editor publishes the site again, and free plans limit how often you can do that.
+> - **Cloudflare Pages:** [500 builds a month](https://developers.cloudflare.com/pages/platform/limits/).
+> - **Netlify:** the credit-based free plan has 300 credits a month and [each production deploy uses 15](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/), so 20 saves at most. Visitor traffic uses credits too, and your sites are paused when they run out.
+> - **GitHub Pages:** [not allowed for online businesses or shops](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
 
 ## Sign In with GitHub (optional)
 
