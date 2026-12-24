@@ -118,6 +118,7 @@ collections:
             options: [{ label: "English", value: "en" }, { label: "Indonesia", value: "id" }, { label: "中文", value: "zh" }]
             default: ["en", "id", "zh"]
             hint: "Languages shown on the site. Content in a disabled language stays in the repo but is not built. The default language always stays on."
+          - { label: "Show Admin Link", name: "showAdminLink", widget: "boolean", default: true, required: false, hint: "Show the Admin button in the menu to every visitor. When off, open the editor at /admin." }
           - label: "Navigation Menu (Optional Override)"
             name: "navItems"
             widget: "list"

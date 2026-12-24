@@ -6,6 +6,7 @@
   "postsPerPage": 5,
   "footerText": "© 2026 All Rights Reserved",
   "enabledLanguages": ["en", "id", "zh"],
+  "showAdminLink": true,
   "navItems": [],
   "googleVerification": "",
   "gaMeasurementId": "",

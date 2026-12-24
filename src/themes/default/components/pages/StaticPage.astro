@@ -18,14 +18,14 @@ const { Content } = await render(page);
 <BaseLayout lang={lang} alternates={alternates} title={page.data.title}>
   <article>
     <h1 style="margin-top: 0;">{page.data.title}</h1>
-    <Content />
+    <div class="prose"><Content /></div>
     {page.data.enableContactForm && settings.web3formsKey && (
-      <form action="https://api.web3forms.com/submit" method="POST" style="display: grid; gap: 1rem; margin-top: 1.5rem;">
+      <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
         <input type="hidden" name="access_key" value={settings.web3formsKey} />
-        <input type="text" name="name" placeholder={l.static.yourName} required style="padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px;" />
-        <input type="email" name="email" placeholder={l.static.emailAddress} required style="padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px;" />
-        <textarea name="message" rows="5" placeholder={l.static.message} required style="padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px;"></textarea>
-        <button type="submit" style="padding: 0.7rem 1.25rem; background: var(--accent); color: #fff; border: none; border-radius: 6px; width: fit-content;">{l.static.sendMessage}</button>
+        <label>{l.static.yourName}<input type="text" name="name" autocomplete="name" required /></label>
+        <label>{l.static.emailAddress}<input type="email" name="email" autocomplete="email" required /></label>
+        <label>{l.static.message}<textarea name="message" rows="5" required></textarea></label>
+        <button type="submit">{l.static.sendMessage}</button>
       </form>
     )}
   </article>

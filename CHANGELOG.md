@@ -6,14 +6,23 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+### Added
+- **Show Admin Link** in Site Settings: hide the Admin button from visitors. It stays on by default; the editor is always at `/admin`.
+- A "Skip to content" link for keyboard users, and the menu marks the current page and language.
+
 ### Changed
-- The theme now lives in one folder, `src/themes/default/`. To make your own theme, copy the folder and point `@theme/*` in `tsconfig.json` at the copy. The site looks the same.
+- The theme now lives in one folder, `src/themes/default/`. To make your own theme, copy the folder and point `@theme/*` in `tsconfig.json` at the copy.
 - Theme colors, corner radius and font are variables at the top of `src/themes/default/styles/theme.css`. The page head, header and footer are separate files in `src/themes/default/components/`.
 - The Hello World sample post has a featured image.
+- Tables, code and quotes in posts and pages have their own styles, and links inside the text are underlined so they do not rely on color alone.
+- The Quick Answer box has a thin border on all sides instead of a blue bar on the left.
 
 ### Fixed
 - Post pages and post lists show the category name in the reader's language instead of its file name (`技术` instead of `technology`). If the category does not exist in that language, it is no longer a link, because the page it pointed to did not exist.
 - Category pages have `hreflang` tags, and the language switcher goes to the same category instead of the home page.
+- A wide table scrolls by itself on a phone instead of making the whole page scroll sideways.
+- Contact form fields have visible labels and a border that is easier to see.
+- Language and footer links are large enough to tap, long titles are no longer spaced too far apart, and post pages have a space before the date.
 
 ### How to upgrade
 1. Copy the new `src/themes/`, `src/pages/`, `src/utils/` and `tsconfig.json`. If you changed files in `src/pages/`, `src/utils/` or `tsconfig.json`, merge your changes instead of overwriting them.
@@ -23,6 +32,7 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
    - other files keep their name under `src/themes/default/components/`
    - the markup of `src/pages/404.astro` and `src/pages/[...lang]/search.astro` goes to `NotFoundPage.astro` and `SearchPage.astro` in `src/themes/default/components/pages/`
 3. Delete `src/layouts/` and `src/components/`.
+4. To get the new switch, add the **Show Admin Link** field to `public/admin/config.yml` and `"showAdminLink": true` to `src/data/settings.json`. Add both or neither: `npm test` checks that they match.
 
 ## [0.3.0] - 2026-12-24
 
