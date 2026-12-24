@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../PostCard.astro';
 import { useLabels, type Locale } from '../../utils/labels';
+import { LOCALES, localePrefix } from '../../utils/i18n';
 
 interface Props {
   lang: Locale;
@@ -12,9 +13,10 @@ interface Props {
 
 const { lang, posts, hasNextPage } = Astro.props;
 const l = useLabels(lang);
-const prefix = lang === 'id' ? '/id' : '';
+const prefix = localePrefix(lang);
+const alternates = Object.fromEntries(LOCALES.map((loc) => [loc, localePrefix(loc) || '/']));
 ---
-<BaseLayout lang={lang} alternates={{ en: '/', id: '/id' }} title={l.home.title}>
+<BaseLayout lang={lang} {alternates} title={l.home.title}>
   <h1 style="margin-top: 0;">{l.home.heading}</h1>
 
   {posts.length === 0 ? (
@@ -26,7 +28,7 @@ const prefix = lang === 'id' ? '/id' : '';
       {posts.map((post) => <PostCard post={post} lang={lang} />)}
 
       {hasNextPage && (
-        <nav class="pagination" aria-label="Pagination">
+        <nav class="pagination" aria-label={l.nav.pagination}>
           <span></span>
           <a href={`${prefix}/page/2`} class="badge">{l.home.older}</a>
         </nav>

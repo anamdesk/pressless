@@ -1,0 +1,20 @@
+---
+import HomePage from '../../components/pages/HomePage.astro';
+import { getLivePosts } from '../../utils/posts';
+import settings from '../../data/settings.json';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from '../../utils/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({
+    params: { lang: lang === DEFAULT_LOCALE ? undefined : lang },
+    props: { lang },
+  }));
+}
+
+const { lang } = Astro.props as { lang: Locale };
+const PAGE_SIZE = settings.postsPerPage || 5;
+const allPosts = await getLivePosts(lang);
+const posts = allPosts.slice(0, PAGE_SIZE);
+const hasNextPage = allPosts.length > PAGE_SIZE;
+---
+<HomePage {lang} {posts} {hasNextPage} />

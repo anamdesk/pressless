@@ -110,6 +110,10 @@ This adds a **Sign In with GitHub** button, so you don't paste a token. Do the s
 
 After Cloudflare rebuilds, reload `/admin` with Cmd+Shift+R (Ctrl+Shift+R on Windows) and click **Sign In with GitHub**.
 
+## Languages
+
+Pressless ships with English (`en`), Indonesian (`id`) and Mandarin (`zh`). The list is `i18n.locales` in `public/admin/config.yml`. Remove a code to hide that language in the editor and on the site, or add `zh` back to turn Mandarin on; its Markdown files stay in the repository and come back when you add the code again. Keep `i18n.default_locale` in the list.
+
 ## Keep secrets out of your repository
 
 Never put the client secret or a token in a file in your repository, not even `.env.local`. Your repository may be public, and Git keeps every version. Store secrets in a password manager and in Cloudflare's **Secret** variables. If a secret ever lands in a file or a chat, make a new one and delete the old one.

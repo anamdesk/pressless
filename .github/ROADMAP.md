@@ -9,6 +9,7 @@ Want to help? Pick an item and open an issue first, so we can agree on the appro
 - [ ] **Split the theme from the core:** keep the layouts and components in one theme folder that gets ready-made data, so a new theme is just a copied folder.
 - [x] **Shared page templates for both languages, so a fix is made once:** remove the duplicated English and Indonesian route files. Done in v0.2.0.
 - [ ] **WordPress importer:** a script that turns a WordPress export (WXR XML) into Pressless Markdown posts, pages, categories and images.
+- [x] **More languages:** English, Indonesian and Mandarin, with a language switch (`i18n.locales` in `public/admin/config.yml`). Done (Unreleased, target v0.3.0).
 
 ## Next: built-in features, each with an on/off switch
 
@@ -29,7 +30,6 @@ Want to help? Pick an item and open an issue first, so we can agree on the appro
 - [ ] Scheduled rebuilds, so future-dated posts go live on their own (Cloudflare Pages deploy hook + GitHub Actions cron)
 - [ ] **Base path support:** build every internal link from `import.meta.env.BASE_URL`, so Pressless also runs under a sub-path such as `USERNAME.github.io/REPO` on GitHub Pages without a custom domain
 - [ ] More themes
-- [ ] More languages than English and Indonesian
 
 ## Not planned
 

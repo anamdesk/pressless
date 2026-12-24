@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { localePrefix, parseEntryId, type Alternates, type Locale } from '../utils/i18n';
+import { dateLocale as localeFor, localePrefix, parseEntryId, type Alternates, type Locale } from '../utils/i18n';
+import { useLabels } from '../utils/labels';
 
 interface Props {
   lang: Locale;
@@ -12,14 +13,15 @@ interface Props {
 
 const { lang, tag, posts, alternates } = Astro.props;
 const prefix = localePrefix(lang);
-const dateLocale = lang === 'id' ? 'id-ID' : 'en-US';
+const dateLocale = localeFor(lang);
+const l = useLabels(lang);
 ---
 
 <BaseLayout
   lang={lang}
   alternates={alternates}
   title={`Tag: #${tag}`}
-  description={lang === 'id' ? `Artikel dengan tag #${tag}` : `Articles tagged with #${tag}`}
+  description={l.tag.description(tag)}
 >
   <h1 style="margin-top: 0;">Tag: #{tag}</h1>
 
@@ -40,6 +42,6 @@ const dateLocale = lang === 'id' ? 'id-ID' : 'en-US';
   })}
 
   <p style="margin-top: 2rem;">
-    <a href={prefix || '/'}>{lang === 'id' ? '← Kembali ke Beranda' : '← Back to Home'}</a>
+    <a href={prefix || '/'}>{l.tag.backHome}</a>
   </p>
 </BaseLayout>

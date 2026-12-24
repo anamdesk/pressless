@@ -1,6 +1,6 @@
 # Pressless: instructions for AI coding agents
 
-Pressless is a bilingual (English/Indonesian) static blog built with Astro and Sveltia CMS. Content is Markdown in Git; the CMS at `/admin` edits those files. There is no server or database.
+Pressless is a multilingual (English/Indonesian/Mandarin) static blog built with Astro and Sveltia CMS. The active languages are listed in `i18n.locales` in `public/admin/config.yml`. Content is Markdown in Git; the CMS at `/admin` edits those files. There is no server or database.
 
 This file is the single source of instructions for every agent (Codex, Cursor, Copilot, Windsurf, Zed and others read it directly; Claude Code reads it through `CLAUDE.md`). For Gemini CLI, set `"context": { "fileName": ["AGENTS.md"] }` in `.gemini/settings.json`.
 
@@ -19,7 +19,7 @@ This file is the single source of instructions for every agent (Codex, Cursor, C
 | `src/utils/post-rules.ts` | Core: `isLive` and `livePosts` publish rules and newest-first order |
 | `src/content.config.ts` | Core: content collection setup (posts, pages, categories) |
 | `src/content-schemas.ts` | Core: content schemas; `content-schemas.test.ts` checks them against the CMS and `settings.json` |
-| `src/pages/` | Routes. English at the root, Indonesian under `src/pages/id/` |
+| `src/pages/[...lang]/` | Shared routes for every active language. The default language has no prefix; others use `/<lang>` (e.g. `/id/`, `/zh/`) |
 | `src/layouts/`, `src/components/` | Theme: markup and styles only |
 | `src/content/<collection>/<lang>/` | Content files, one folder per language |
 | `src/data/settings.json` | Site Settings, edited from the CMS |
@@ -42,8 +42,9 @@ npm run build    # build + search index
 - **Add a field to posts, pages or categories:** update `src/content-schemas.ts` and `public/admin/config.yml` (same `name`, and set `i18n: true` or `i18n: duplicate`), then use it in the theme. The schema sync test fails if the two sides differ.
 - **Add a site setting:** add it to `src/data/settings.json` (empty or default value), to the `settings` collection in `public/admin/config.yml`, and use it via `import settings from '.../data/settings.json'`. The schema sync test fails if the two sides differ.
 - **Add an optional feature:** gate it behind a boolean setting, like `enableComments`.
-- **Add reader-facing text:** provide English and Indonesian. The EN and ID route files are near-copies (`src/pages/X` and `src/pages/id/X`): change both.
-- **Translate a page or post:** give the English and Indonesian files the same slug (`en/foo.md` ↔ `id/foo.md`). Only these pairs get `hreflang` tags and a direct language-switcher link.
+- **Add reader-facing text:** add it to `src/utils/labels.ts` for every language in `SUPPORTED` (`en`, `id`, `zh`). Routes live once under `src/pages/[...lang]/` and pick labels by `lang`.
+- **Translate a page or post:** give the files in each language folder the same slug (`en/foo.md` ↔ `id/foo.md` ↔ `zh/foo.md`). Only these pairs get `hreflang` tags and a direct language-switcher link.
+- **Add or remove a language:** edit `i18n.locales` in `public/admin/config.yml` (and add the code to `SUPPORTED` in `src/utils/i18n.ts` if it is new). Content in disabled languages stays in the repo but is not built.
 - **Build a URL or filter by language:** use `parseEntryId`, `localePrefix` and `getLivePosts`. Do not re-implement them.
 - **Change core logic in `src/utils/`:** add or update a case in the matching `*.test.ts`. Publish rules live in `post-rules.ts` so they run under `node:test`; `getLivePosts` is a thin wrapper over `astro:content` checked by the build.
 - **Write text that carries the Pressless name** (pages, README, sample content, UI copy): follow [BRAND.md](.github/BRAND.md). Spell it `Pressless`, use the official tagline "Publish everything. Maintain nothing.", and use the brand colors from BRAND.md instead of inventing new ones.

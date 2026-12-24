@@ -1,10 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { collectAlternates, collectTagAlternates, hreflangLinks, localePrefix, parseEntryId, tagPath } from './i18n.ts';
+import { readFileSync } from 'node:fs';
+import YAML from 'yaml';
+import { DEFAULT_LOCALE, LOCALES, SUPPORTED, collectAlternates, collectTagAlternates, hreflangLinks, localePrefix, parseEntryId, resolveLocales, tagPath } from './i18n.ts';
 
 test('parseEntryId reads the language folder', () => {
   assert.deepEqual(parseEntryId('en/hello'), { lang: 'en', slug: 'hello' });
   assert.deepEqual(parseEntryId('id/a/b'), { lang: 'id', slug: 'a/b' });
+  assert.deepEqual(parseEntryId('zh/a'), { lang: 'zh', slug: 'a' });
 });
 
 test('parseEntryId falls back to the default language', () => {
@@ -16,6 +19,7 @@ test('parseEntryId falls back to the default language', () => {
 test('localePrefix is empty only for the default language', () => {
   assert.equal(localePrefix('en'), '');
   assert.equal(localePrefix('id'), '/id');
+  assert.equal(localePrefix('zh'), '/zh');
 });
 
 test('collectAlternates pairs entries that share the same slug across language folders', () => {
@@ -62,4 +66,23 @@ test('hreflangLinks emits tags only for a real pair', () => {
     { hreflang: 'id', path: '/id/about' },
     { hreflang: 'x-default', path: '/about' },
   ]);
+});
+
+test('LOCALES and DEFAULT_LOCALE come from config.yml', () => {
+  const config = YAML.parse(
+    readFileSync(new URL('../../public/admin/config.yml', import.meta.url), 'utf8')
+  ) as { i18n: { locales: string[]; default_locale: string } };
+  assert.deepEqual(LOCALES, config.i18n.locales);
+  assert.equal(DEFAULT_LOCALE, config.i18n.default_locale);
+  for (const lang of LOCALES) assert.ok(lang in SUPPORTED);
+});
+
+test('resolveLocales rejects bad language config', () => {
+  assert.throws(() => resolveLocales({ i18n: { locales: ['en', 'xx'] } }), /unknown language code.*xx/);
+  assert.throws(() => resolveLocales({ i18n: { locales: [] } }), /at least one language/);
+  assert.throws(() => resolveLocales({ i18n: { locales: ['en', 'id'], default_locale: 'zh' } }), /must also be listed/);
+  assert.deepEqual(resolveLocales({ i18n: { locales: ['en', 'zh'], default_locale: 'en' } }), {
+    locales: ['en', 'zh'],
+    defaultLocale: 'en',
+  });
 });

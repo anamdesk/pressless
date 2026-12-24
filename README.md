@@ -9,7 +9,7 @@
 
 ### Publish everything. Maintain nothing.
 
-A fast, bilingual blog you edit in the browser. Your posts live as Markdown in your own Git repo,<br>and your site ships as static pages, hosted for free.
+A fast, multilingual blog you edit in the browser. Your posts live as Markdown in your own Git repo,<br>and your site ships as static pages, hosted for free.
 
 [![CI](https://github.com/anamdesk/pressless/actions/workflows/ci.yml/badge.svg)](https://github.com/anamdesk/pressless/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2271B1.svg)](LICENSE)
@@ -50,7 +50,7 @@ After **Deploy to Cloudflare**, set `SITE_URL` to your Worker address and redepl
 | Updates and security patches | Core, themes and plugins | No server software to patch |
 | Backups | A plugin or your host | Every change is a Git commit |
 | SEO schema, FAQ, `llms.txt` | Extra plugins | Built in |
-| Two languages | A plugin (WPML is paid) | Built in (English and Indonesian) |
+| Many languages | Plugins or paid add-ons (WPML) | Built in (English, Indonesian and Mandarin; turn any on or off in one list) |
 | Editor | WordPress admin | Sveltia CMS at `/admin` |
 
 ## Features
@@ -58,7 +58,7 @@ After **Deploy to Cloudflare**, set `SITE_URL` to your Worker address and redepl
 | | |
 |---|---|
 | ✍️ **Browser editor** | Write posts, pages and categories, and change site settings at `/admin`. No code needed. |
-| 🌏 **Bilingual** | English and Indonesian, with a language switcher. Translated pages, posts and shared tags get `hreflang` tags. |
+| 🌏 **Multilingual** | English, Indonesian and Mandarin, with a language switcher. Turn a language on or off by editing `i18n.locales` in `public/admin/config.yml`; content in a disabled language stays in the repo but is not built. Translated pages, posts and shared tags get `hreflang` tags. |
 | 🔎 **SEO, AEO and GEO** | Article and FAQ schema, a Quick Answer field, Open Graph, sitemap, RSS, `robots.txt` and `llms.txt`. |
 | ⚡ **Search** | Full-text search with [Pagefind](https://pagefind.app), built at deploy time. No external service. |
 | 💬 **Comments** | [Giscus](https://giscus.app), powered by GitHub Discussions. |
@@ -136,7 +136,7 @@ src/components/      Theme: post card, post detail
 wrangler.jsonc       Cloudflare Workers static assets config
 ```
 
-The sample posts in English and Indonesian are separate examples, not translations of each other. Replace them with your own posts. To pair a translation, give the English and Indonesian files the same name in their folders; only those pairs get `hreflang` tags and a direct language-switcher link.
+The sample posts in English and Indonesian are separate examples, not translations of each other. Replace them with your own posts. To pair a translation, give the files in each language folder the same name; only those pairs get `hreflang` tags and a direct language-switcher link.
 
 To change the look, edit `src/layouts/` and `src/components/`. To change how content is loaded or routed, edit `src/utils/` and `src/pages/`.
 
@@ -147,7 +147,7 @@ To change the look, edit `src/layouts/` and `src/components/`. To change how con
 | Site address | `SITE_URL` environment variable, or `site` in `astro.config.mjs` (Netlify and Vercel are read automatically) |
 | GitHub repo and branch the editor saves to | `backend` in `public/admin/config.yml` |
 | Title, menu, analytics, ads, comments, contact form | **Site Settings** in the editor (saved to `src/data/settings.json`) |
-| Languages | `i18n` in `astro.config.mjs`, `LOCALES` in `src/utils/i18n.ts`, `i18n` in `public/admin/config.yml` and the routes under `src/pages/id/` |
+| Languages | `i18n.locales` and `i18n.default_locale` in `public/admin/config.yml`. Both the editor and the build read this list. Mandarin (`zh`) is already on; remove it to hide it, add it back to turn it on. The site reads supported language names and date formats from `src/utils/i18n.ts`. |
 
 ## AI features in the editor
 

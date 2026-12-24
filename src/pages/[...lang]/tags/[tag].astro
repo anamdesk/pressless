@@ -1,0 +1,19 @@
+---
+import TagPage from '../../../components/TagPage.astro';
+import { getTagPaths } from '../../../utils/route-paths';
+import { DEFAULT_LOCALE, LOCALES } from '../../../utils/i18n';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of LOCALES) {
+    const langParam = lang === DEFAULT_LOCALE ? undefined : lang;
+    for (const path of await getTagPaths(lang)) {
+      paths.push({ ...path, params: { ...path.params, lang: langParam }, props: { ...path.props, lang } });
+    }
+  }
+  return paths;
+}
+
+const { tag, posts, alternates, lang } = Astro.props;
+---
+<TagPage {lang} {tag} {posts} {alternates} />
