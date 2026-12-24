@@ -8,6 +8,7 @@ import { SUPPORTED, dateLocale as localeFor, localePrefix, parseEntryId, tagPath
 import { useLabels } from '../../../utils/labels';
 import { postSchemas } from '../../../utils/post-schema';
 import { relatedPosts } from '../../../utils/related-posts';
+import { isSiteKnown } from '../../../utils/site-url';
 import settings from '../../../data/settings.json';
 
 interface Props {
@@ -22,8 +23,9 @@ const prefix = localePrefix(lang);
 const l = useLabels(lang);
 const dateLocale = localeFor(lang);
 const { Content } = await render(post);
-const postUrl = new URL(`${prefix}/posts/${slug}`, Astro.site).href;
-const imageUrl = post.data.thumbnail ? new URL(post.data.thumbnail.src, Astro.site).href : undefined;
+const siteKnown = isSiteKnown(Astro.site);
+const postUrl = siteKnown ? new URL(`${prefix}/posts/${slug}`, Astro.site).href : undefined;
+const imageUrl = siteKnown && post.data.thumbnail ? new URL(post.data.thumbnail.src, Astro.site).href : undefined;
 
 const related = relatedPosts(post, await getLivePosts(lang));
 const schemas = postSchemas(post.data, { lang, url: postUrl, imageUrl });

@@ -11,7 +11,7 @@ interface PostData {
 }
 
 /** JSON-LD for a post: Article, plus FAQPage when the post has FAQ items. */
-export function postSchemas(data: PostData, page: { lang: Locale; url: string; imageUrl?: string }) {
+export function postSchemas(data: PostData, page: { lang: Locale; url?: string; imageUrl?: string }) {
   const schemas: Record<string, unknown>[] = [
     {
       '@context': 'https://schema.org',
@@ -22,7 +22,7 @@ export function postSchemas(data: PostData, page: { lang: Locale; url: string; i
       dateModified: (data.updatedDate || data.date).toISOString(),
       author: { '@type': 'Person', name: data.author },
       inLanguage: page.lang,
-      mainEntityOfPage: page.url,
+      ...(page.url ? { mainEntityOfPage: page.url } : {}),
       ...(page.imageUrl ? { image: page.imageUrl } : {}),
     },
   ];

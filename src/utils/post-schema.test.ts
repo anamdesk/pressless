@@ -21,6 +21,11 @@ test('postSchemas builds only an Article for a minimal post', () => {
   ]);
 });
 
+test('postSchemas leaves out the page address when it is not known', () => {
+  const [article] = postSchemas({ title: 'A', date, author: 'Admin' }, { lang: 'en' });
+  assert.equal('mainEntityOfPage' in article, false);
+});
+
 test('postSchemas uses the Quick Answer, updated date, image and FAQ when present', () => {
   const [article, faq] = postSchemas(
     {
