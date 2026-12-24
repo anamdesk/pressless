@@ -24,6 +24,7 @@ The mark is a P and an L that share one stem. The bowl of the P stops short of t
 | `public/logo.svg` | Light backgrounds |
 | `public/logo-dark.svg` | Dark backgrounds |
 | `public/favicon.svg` | App icons and browser tabs (mark on a white rounded square) |
+| `.github/assets/social-preview.png` | Link previews of the GitHub repo (1280 × 640) |
 
 **Do**
 - Keep clear space around the mark of at least the width of its stem.

@@ -33,7 +33,7 @@ After **Deploy to Cloudflare**, set `SITE_URL` to your Worker address and redepl
 
 <br>
 
-<img src=".github/assets/screenshot.png" width="860" alt="A Pressless post page with a Quick Answer box and an FAQ section">
+<img src=".github/assets/screenshot.png" width="860" alt="A Pressless post page with a language switcher, a Quick Answer box and a featured image">
 
 </div>
 

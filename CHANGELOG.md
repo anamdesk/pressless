@@ -6,6 +6,8 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-24
+
 ### Added
 - **Show Admin Link** in Site Settings: hide the Admin button from visitors. It stays on by default; the editor is always at `/admin`.
 - A "Skip to content" link for keyboard users, and the menu marks the current page and language.
@@ -148,7 +150,8 @@ First public release.
 - JSON-LD output escapes `<`, so text such as `</script>` in a title cannot inject a script.
 - Site-wide `nosniff` and `Referrer-Policy` headers; `/admin` is `noindex` and cannot be framed (Cloudflare Pages and Netlify).
 
-[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/anamdesk/pressless/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/anamdesk/pressless/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/anamdesk/pressless/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/anamdesk/pressless/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/anamdesk/pressless/compare/v0.2.0...v0.2.1
