@@ -20,8 +20,8 @@ If another section of this file contradicts these rules, these rules win.
 4. **Soft Modularity Targets:** Aim for 200–300 LOC per active code file.
 
 ### 1. Hard Rules (Mandatory)
-- **Max File Size (500 LOC):** Active logic (`src/utils/*.ts`), entrypoints (`src/pages/**/*.astro`, `src/pages/*.ts`), and UI files (`src/layouts/*.astro`, `src/components/**/*.astro`) MUST NOT exceed 500 lines. Before adding new features to a file >= 500 lines, STOP and propose a split plan first.
-- **Thin Entrypoints & UI (Max 250 LOC):** Keep business logic out of routes, endpoints, layouts and components. Extract core logic into `src/utils/`. Put new markup in a component under `src/components/`, not in `src/layouts/BaseLayout.astro`.
+- **Max File Size (500 LOC):** Active logic (`src/utils/*.ts`), entrypoints (`src/pages/**/*.astro`, `src/pages/*.ts`), and UI files (`src/themes/**/*.astro`) MUST NOT exceed 500 lines. Before adding new features to a file >= 500 lines, STOP and propose a split plan first.
+- **Thin Entrypoints & UI (Max 250 LOC):** Keep business logic out of routes, endpoints, layouts and components. Extract core logic into `src/utils/`. Put new markup in a component under `src/themes/default/components/`, not in `layouts/BaseLayout.astro`.
 - **No Code Truncation:** NEVER output placeholders like `// ... existing code ...` or `<!-- ... rest of markup ... -->` when rewriting files. Always provide complete, runnable code.
 - **Scope Guard (Bugfix Exception):** When fixing a minor bug (< 15 lines changed) in an existing file > 500 LOC, fix the bug directly WITHOUT refactoring the whole file unless explicitly asked.
 
@@ -57,8 +57,8 @@ If another section of this file contradicts these rules, these rules win.
 | `src/content.config.ts` | Core: content collection setup (posts, pages, categories) |
 | `src/content-schemas.ts` | Core: content schemas; `content-schemas.test.ts` checks them against the CMS and `settings.json` |
 | `src/pages/[...lang]/` | Shared routes for every active language. The default language has no prefix; others use `/<lang>` (e.g. `/id/`, `/zh/`) |
-| `src/layouts/`, `src/components/` | Theme: markup only. `BaseLayout.astro` is the page shell; `Head`, `Header` and `Footer` are its parts |
-| `src/styles/theme.css` | Theme: global styles and design tokens (colors, radius, font) |
+| `src/themes/default/` | Theme: markup and styles only. `layouts/BaseLayout.astro` is the page shell; `components/` holds its parts (`Head`, `Header`, `Footer`), the posts and `pages/` (one component per route); `styles/theme.css` has the global styles and design tokens |
+| `tsconfig.json` | `@theme/*` points at the active theme folder; routes import the theme only through it |
 | `src/content/<collection>/<lang>/` | Content files, one folder per language |
 | `src/data/settings.json` | Site Settings, edited from the CMS |
 | `public/admin/config.yml` | CMS fields; must match the schemas |
@@ -96,8 +96,8 @@ npm run build    # build + search index
 
 ## Security rules
 
-- Never render CMS content as raw HTML. Use normal `{expression}` output, which Astro escapes. `set:html` is only for the two Custom Scripts settings, which are raw HTML on purpose, and the JSON-LD in `src/components/Head.astro`, which escapes `<`.
-- JSON inside a `<script>` tag must escape `<`: `JSON.stringify(data).replace(/</g, '\\u003c')`, as the JSON-LD in `src/components/Head.astro` does.
+- Never render CMS content as raw HTML. Use normal `{expression}` output, which Astro escapes. `set:html` is only for the two Custom Scripts settings, which are raw HTML on purpose, and the JSON-LD in `src/themes/default/components/Head.astro`, which escapes `<`.
+- JSON inside a `<script>` tag must escape `<`: `JSON.stringify(data).replace(/</g, '\\u003c')`, as the JSON-LD in `src/themes/default/components/Head.astro` does.
 - Do not add a Content-Security-Policy header: it breaks Google Analytics, Tag Manager, AdSense and custom scripts that users turn on.
 - Report or fix vulnerabilities following [SECURITY.md](SECURITY.md). Never describe an unfixed vulnerability in a public issue, commit message or PR.
 
@@ -106,7 +106,7 @@ npm run build    # build + search index
 - Commit real keys or IDs in `src/data/settings.json`. The defaults stay empty.
 - Change the Sveltia CMS version in `public/admin/index.html` without updating its `integrity` hash.
 - Add a dependency for something a few lines can do.
-- Put logic in `src/layouts/` or `src/components/` that belongs in `src/utils/`.
+- Put logic in `src/themes/` that belongs in `src/utils/`, or call `getCollection` from a theme. Themes get content from the route or from `src/utils/`.
 - Use the WordPress name (or any other product name) in a tagline or headline. Mention it only in factual comparisons.
 
 ## Astro documentation

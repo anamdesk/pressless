@@ -6,7 +6,7 @@ Want to help? Pick an item and open an issue first, so we can agree on the appro
 
 ## Now
 
-- [ ] **Split the theme from the core:** keep the layouts and components in one theme folder that gets ready-made data, so a new theme is just a copied folder.
+- [x] **Split the theme from the core:** keep the layouts and components in one theme folder that gets ready-made data, so a new theme is just a copied folder. Done (Unreleased, target v0.4.0).
 - [x] **Shared page templates for both languages, so a fix is made once:** remove the duplicated English and Indonesian route files. Done in v0.2.0.
 - [ ] **WordPress importer:** a script that turns a WordPress export (WXR XML) into Pressless Markdown posts, pages, categories and images.
 - [x] **More languages:** English, Indonesian and Mandarin, with an on/off switch for each in **Site Settings**. Done in v0.3.0.
