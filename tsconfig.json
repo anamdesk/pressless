@@ -1,5 +1,9 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "public/admin/**"]
+  "exclude": ["dist", "public/admin/**"],
+  "compilerOptions": {
+    // The active theme. To switch themes, point this at another folder in src/themes/.
+    "paths": { "@theme/*": ["./src/themes/default/*"] }
+  }
 }

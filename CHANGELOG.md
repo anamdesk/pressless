@@ -7,7 +7,17 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 ## [Unreleased]
 
 ### Changed
-- Theme colors, corner radius and font are now variables at the top of `src/styles/theme.css`, and the page head, header and footer are separate files in `src/components/`. The site looks the same. If you edited `src/layouts/BaseLayout.astro`, move your changes to the matching file.
+- The theme now lives in one folder, `src/themes/default/`. To make your own theme, copy the folder and point `@theme/*` in `tsconfig.json` at the copy. The site looks the same.
+- Theme colors, corner radius and font are variables at the top of `src/themes/default/styles/theme.css`. The page head, header and footer are separate files in `src/themes/default/components/`.
+
+### How to upgrade
+1. Copy the new `src/themes/`, `src/pages/`, `src/utils/` and `tsconfig.json`. If you changed files in `src/pages/`, `src/utils/` or `tsconfig.json`, merge your changes instead of overwriting them.
+2. If you changed the look, move your edits before the next step. Files in `src/layouts/` and `src/components/` are no longer used, so edits left there have no effect:
+   - styles from `src/layouts/BaseLayout.astro` go to `src/themes/default/styles/theme.css`
+   - its head, header and footer go to `Head.astro`, `Header.astro` and `Footer.astro` in `src/themes/default/components/`
+   - other files keep their name under `src/themes/default/components/`
+   - the markup of `src/pages/404.astro` and `src/pages/[...lang]/search.astro` goes to `NotFoundPage.astro` and `SearchPage.astro` in `src/themes/default/components/pages/`
+3. Delete `src/layouts/` and `src/components/`.
 
 ## [0.3.0] - 2026-12-24
 
