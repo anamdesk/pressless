@@ -67,17 +67,17 @@ Kamu juga bisa mengisinya sebagai build variable bernama `SITE_URL`, yang didahu
 
 ## 5. Masuk ke editor dan mulai menulis
 
-Cara masuk paling sederhana adalah dengan access token GitHub.
+Kamu masuk dengan access token GitHub, semacam kata sandi yang hanya berlaku untuk repo yang kamu pilih.
 
-1. Buka [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new). Ini halaman token **fine-grained**.
-2. Token name: `pressless editor`. Expiration: 90 hari atau kurang.
-3. **Repository access:** pilih **Only select repositories**, lalu pilih repo blogmu. Pastikan repo itu sudah muncul di daftar di bawah menu.
-4. **Permissions:** klik **Add permissions**, pilih **Contents**, lalu ubah ke **Read and write**. Biarkan yang lain apa adanya.
-5. Klik **Generate token** dan salin tokennya. Simpan di password manager, karena GitHub hanya menampilkannya sekali.
-6. Buka `https://SITUS-KAMU/admin`, pilih **Sign In Using Access Token**, lalu tempel tokennya.
-7. Ubah sebuah post dan klik **Save**. Perubahan masuk sebagai commit di repo-mu, dan situs diperbarui sekitar satu atau dua menit kemudian.
+1. Buka [halaman GitHub yang sudah terisi ini](https://github.com/settings/personal-access-tokens/new?name=Pressless+editor&expires_in=90&contents=write). Nama, masa berlaku 90 hari, dan izin **Contents: Read and write** sudah terisi.
+2. **Repository access:** pilih **Only select repositories**, lalu pilih repo blogmu. Pastikan repo itu sudah muncul di daftar di bawah menu. Kalau repo-nya milik organisasi, pilih dulu organisasinya di **Resource owner**.
+3. Klik **Generate token** dan salin tokennya. Simpan di password manager, karena GitHub hanya menampilkannya sekali.
+4. Buka `https://SITUS-KAMU/admin`, pilih **Sign In Using Access Token**, lalu tempel tokennya.
+5. Ubah sebuah post dan klik **Save**. Perubahan masuk sebagai commit di repo-mu, dan situs diperbarui sekitar satu atau dua menit kemudian.
 
-Langkah 3 dan 4 sama-sama wajib. Token tanpa repo, atau tanpa **Contents: Read and write**, tetap bisa masuk dan membaca repo publikmu, tapi gagal menyimpan dengan pesan "Resource not accessible by personal access token".
+Langkah 2 wajib. Token tanpa repo, atau tanpa **Contents: Read and write**, tetap bisa masuk dan membaca repo publikmu, tapi gagal menyimpan dengan pesan "Resource not accessible by personal access token".
+
+Token berhenti berlaku setelah 90 hari. Kalau sudah lewat, hapus token lama di [github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens), lalu ulangi langkah 1 sampai 4.
 
 [Token classic](https://github.com/settings/tokens/new) dengan scope `repo` juga bisa, tapi bisa mengakses semua repo-mu, jadi lebih baik pakai token fine-grained.
 
@@ -128,6 +128,7 @@ Jangan pernah menaruh client secret atau token di file dalam repo, termasuk `.en
 | Sitemap atau RSS masih mengarah ke `pressless.pages.dev` | Isi **Site Settings → Site Address** (langkah 4), lalu simpan. |
 | Link mengarah ke nama lama setelah situs diganti nama atau diberi domain | Alamat ditulis saat build. Perbarui **Site Address** atau `SITE_URL` bila kamu mengisi salah satunya, lalu deploy ulang. |
 | Editor menampilkan artikel demo, atau mencoba menyimpan ke `anamdesk/pressless` | Repo-mu tidak terdeteksi. Isi sendiri baris `repo:` (langkah 2). |
+| Tombol **Sign In with GitHub** tidak ada di editor | Ini normal di situs baru. Masuk dengan token (langkah 5), atau pasang tombolnya (langkah 6). |
 | Sign In with GitHub membuka `api.netlify.com` | `base_url` belum ada di `config.yml`, atau perubahannya belum tayang. Cek langkah 6.4, tunggu build selesai, lalu muat ulang dengan Cmd+Shift+R. |
 | Jendela login menampilkan "GitHub App client ID or secret is not configured" | Variabel layanan login belum diisi, atau sudah diisi tapi belum klik **Deploy**. Ulangi langkah 6.3. |
 | GitHub bilang redirect URI tidak valid | Redirect URI di GitHub App harus diakhiri `/callback`. |

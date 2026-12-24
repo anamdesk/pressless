@@ -33,7 +33,7 @@ test('buildRepo ignores repos that are not on GitHub', () => {
 test('ownBackend replaces only the demo repo and sign-in helper', () => {
   const before = parse(config);
   const after = parse(ownBackend(config, 'jane/blog'));
-  assert.deepEqual(after.backend, { name: 'github', repo: 'jane/blog', branch: 'main' });
+  assert.deepEqual(after.backend, { name: 'github', repo: 'jane/blog', branch: 'main', auth_methods: ['token'] });
   assert.deepEqual({ ...after, backend: null }, { ...before, backend: null });
 });
 
@@ -49,4 +49,14 @@ test('ownBackend keeps values the site owner set', () => {
   assert.deepEqual(parse(ownBackend(ownHelper, 'jane/blog')).backend, {
     name: 'github', repo: 'jane/blog', base_url: 'https://auth.jane.workers.dev',
   });
+});
+
+test('ownBackend keeps Sign In with GitHub when the owner removed base_url to use Netlify sign-in', () => {
+  const netlify = 'backend:\n  name: github\n  repo: anamdesk/pressless\n';
+  assert.deepEqual(parse(ownBackend(netlify, 'jane/blog')).backend, { name: 'github', repo: 'jane/blog' });
+});
+
+test('ownBackend keeps auth_methods the site owner set', () => {
+  const own = config.replace('  branch: main\n', '  branch: main\n  auth_methods: [oauth, token]\n');
+  assert.deepEqual(parse(ownBackend(own, 'jane/blog')).backend.auth_methods, ['oauth', 'token']);
 });

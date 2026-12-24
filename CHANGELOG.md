@@ -13,6 +13,8 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 - The Cloudflare guides explain how to tell a deploy worked, and what to do when your repository is not in the list.
 
 ### Changed
+- Signing in is shorter: the guides link to a GitHub page where the token's name, 90-day expiration and permission are already filled in. You only pick your repository.
+- A new site shows only **Sign In Using Access Token** until you set up your own sign-in helper. Before, it also showed a **Sign In with GitHub** button that could not work yet.
 - The README lists the free plan limits of Cloudflare Pages, Netlify and GitHub Pages.
 - The README no longer presents FAQ schema and `llms.txt` as SEO features: Google stopped showing FAQ rich results in May 2026 and does not use `llms.txt`. Both still work as before.
 
