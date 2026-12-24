@@ -4,6 +4,11 @@ Pressless is a bilingual (English/Indonesian) static blog built with Astro and S
 
 This file is the single source of instructions for every agent (Codex, Cursor, Copilot, Windsurf, Zed and others read it directly; Claude Code reads it through `CLAUDE.md`). For Gemini CLI, set `"context": { "fileName": ["AGENTS.md"] }` in `.gemini/settings.json`.
 
+## Skills
+
+- Any task that touches code — writing, fixing, refactoring, reviewing, adding tests or dependencies — load and follow the `ponytail` skill first.
+- Docs-only or notes work does not need it.
+
 ## Project map
 
 | Path | Role |
