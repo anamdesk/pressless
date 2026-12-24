@@ -67,17 +67,17 @@ You can also set it as a build variable named `SITE_URL`, which wins over Site A
 
 ## 5. Sign in to the editor and write
 
-The simplest way to sign in is with a GitHub access token.
+You sign in with a GitHub access token, a kind of password that only works for the repository you pick.
 
-1. Open [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new). This is the **fine-grained** token page.
-2. Token name: `pressless editor`. Expiration: 90 days or less.
-3. **Repository access:** choose **Only select repositories**, then pick your blog repository. Check that it now shows in the list under the menu.
-4. **Permissions:** click **Add permissions**, choose **Contents**, and set it to **Read and write**. Leave everything else as it is.
-5. Click **Generate token** and copy it. Save it in a password manager. GitHub shows it only once.
-6. Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token**, and paste the token.
-7. Edit a post and click **Save**. The change is committed to your repository, and the site updates a minute or two later.
+1. Open [this pre-filled GitHub page](https://github.com/settings/personal-access-tokens/new?name=Pressless+editor&expires_in=90&contents=write). The name, the 90-day expiration and the **Contents: Read and write** permission are already filled in.
+2. **Repository access:** choose **Only select repositories**, then pick your blog repository. Check that it now shows in the list under the menu. If the repository belongs to an organization, choose that organization under **Resource owner** first.
+3. Click **Generate token** and copy it. Save it in a password manager. GitHub shows it only once.
+4. Open `https://YOUR-SITE/admin`, choose **Sign In Using Access Token**, and paste the token.
+5. Edit a post and click **Save**. The change is committed to your repository, and the site updates a minute or two later.
 
-Steps 3 and 4 are both needed. A token with no repository, or without **Contents: Read and write**, can still sign in and read your public repository, but saving fails with "Resource not accessible by personal access token".
+Don't skip step 2. A token with no repository, or without **Contents: Read and write**, can still sign in and read your public repository, but saving fails with "Resource not accessible by personal access token".
+
+The token stops working after 90 days. Then delete the old one at [github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens) and repeat steps 1 to 4.
 
 A [classic token](https://github.com/settings/tokens/new) with the `repo` scope also works, but it can reach all your repositories, so prefer the fine-grained token.
 
@@ -128,6 +128,7 @@ Never put the client secret or a token in a file in your repository, not even `.
 | The sitemap or RSS still points to `pressless.pages.dev` | Fill in **Site Settings → Site Address** (step 4) and save. |
 | Links point to an old name after you renamed the site or added a domain | The address is written at build time. Update **Site Address** or `SITE_URL` if you set one of them, then redeploy. |
 | The editor shows the demo's posts, or tries to save to `anamdesk/pressless` | Your repository was not detected. Set the `repo:` line yourself (step 2). |
+| The editor has no **Sign In with GitHub** button | This is normal on a new site. Sign in with a token (step 5), or set up the button (step 6). |
 | Sign In with GitHub opens `api.netlify.com` | `base_url` is missing in `config.yml`, or the change is not live yet. Check step 6.4, wait for the rebuild, and reload with Cmd+Shift+R. |
 | The sign-in window says "GitHub App client ID or secret is not configured" | The helper has no variables yet, or they were saved without clicking **Deploy**. Repeat step 6.3. |
 | GitHub says the redirect URI is not valid | The GitHub App's Redirect URI must end with `/callback`. |

@@ -32,7 +32,10 @@ export function buildRepo(env: HostEnv = process.env, origin: () => string = git
   return githubRepo(env.REPOSITORY_URL) ?? githubRepo(origin());
 }
 
-/** Replaces the demo's repo and sign-in helper in config.yml. Values the site owner set stay as they are. */
+/**
+ * Replaces the demo's repo in config.yml and removes its sign-in helper. Without a helper Sign In with GitHub cannot work,
+ * so only token sign-in is offered. Values the site owner set stay as they are.
+ */
 export function ownBackend(config: string, repo: string | undefined): string {
   const doc = parseDocument(config);
   const current = doc.getIn(['backend', 'repo']);
@@ -40,7 +43,10 @@ export function ownBackend(config: string, repo: string | undefined): string {
   if (target === DEMO_REPO) return config;
 
   doc.setIn(['backend', 'repo'], target);
-  if (doc.getIn(['backend', 'base_url']) === DEMO_BASE_URL) doc.deleteIn(['backend', 'base_url']);
+  if (doc.getIn(['backend', 'base_url']) === DEMO_BASE_URL) {
+    doc.deleteIn(['backend', 'base_url']);
+    if (!doc.hasIn(['backend', 'auth_methods'])) doc.setIn(['backend', 'auth_methods'], doc.createNode(['token']));
+  }
   return doc.toString({ lineWidth: 0 });
 }
 
