@@ -6,6 +6,10 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+### Changed
+- The README lists the free plan limits of Cloudflare Pages, Netlify and GitHub Pages, and says to point the editor to your own repo after using a deploy button.
+- The README no longer presents FAQ schema and `llms.txt` as SEO features: Google stopped showing FAQ rich results in May 2026 and does not use `llms.txt`. Both still work as before.
+
 ## [0.4.0] - 2026-12-24
 
 ### Added
