@@ -77,6 +77,29 @@ test('LOCALES and DEFAULT_LOCALE come from config.yml', () => {
   for (const lang of LOCALES) assert.ok(lang in SUPPORTED);
 });
 
+test('resolveLocales applies enabledLanguages from Site Settings and keeps the default language', () => {
+  const config = { i18n: { locales: ['en', 'id', 'zh'], default_locale: 'en' } };
+  assert.deepEqual(resolveLocales(config, ['en', 'id']).locales, ['en', 'id']);
+  assert.deepEqual(resolveLocales(config, []).locales, ['en']);
+  assert.deepEqual(
+    resolveLocales({ i18n: { locales: ['en', 'zh'], default_locale: 'zh' } }, ['en']).locales,
+    ['en', 'zh']
+  );
+  assert.deepEqual(
+    resolveLocales({ i18n: { locales: ['en', 'zh'], default_locale: 'zh' } }, []).locales,
+    ['zh']
+  );
+  assert.deepEqual(resolveLocales(config, ['en', 'id', 'zh']).locales, ['en', 'id', 'zh']);
+  assert.throws(() => resolveLocales(config, ['en', 'xx']), /enabledLanguages has unknown language/);
+});
+
+test('settings.json enabled languages are languages the site supports', () => {
+  const settings = JSON.parse(
+    readFileSync(new URL('../data/settings.json', import.meta.url), 'utf8')
+  ) as { enabledLanguages: string[] };
+  for (const lang of settings.enabledLanguages) assert.ok(lang in SUPPORTED);
+});
+
 test('resolveLocales rejects bad language config', () => {
   assert.throws(() => resolveLocales({ i18n: { locales: ['en', 'xx'] } }), /unknown language code.*xx/);
   assert.throws(() => resolveLocales({ i18n: { locales: [] } }), /at least one language/);

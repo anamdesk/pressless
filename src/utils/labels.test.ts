@@ -32,4 +32,7 @@ test('CMS language options cover every supported language', () => {
     ?.find((f) => f.name === 'lang')?.options ?? [];
   const values = langOptions.map((o) => o.value);
   for (const lang of Object.keys(SUPPORTED)) assert.ok(values.includes(lang), `CMS lang option missing: ${lang}`);
+  const enabled = fields.find((f) => f.name === 'enabledLanguages');
+  const enabledValues = (enabled?.options ?? []).map((o) => o.value);
+  for (const lang of Object.keys(SUPPORTED)) assert.ok(enabledValues.includes(lang), `CMS enabledLanguages option missing: ${lang}`);
 });

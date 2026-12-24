@@ -5,6 +5,7 @@
   "defaultOgImage": "",
   "postsPerPage": 5,
   "footerText": "© 2026 All Rights Reserved",
+  "enabledLanguages": ["en", "id", "zh"],
   "navItems": [],
   "googleVerification": "",
   "gaMeasurementId": "",

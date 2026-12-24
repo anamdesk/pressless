@@ -111,6 +111,13 @@ collections:
           - { label: "Default Social Share Image (OG Image)", name: "defaultOgImage", widget: "image", required: false }
           - { label: "Posts Per Page", name: "postsPerPage", widget: "number", value_type: "int", min: 1, max: 50, default: 5 }
           - { label: "Footer Copyright Text", name: "footerText", widget: "string", default: "© 2026 All Rights Reserved" }
+          - label: "Enabled Languages"
+            name: "enabledLanguages"
+            widget: "select"
+            multiple: true
+            options: [{ label: "English", value: "en" }, { label: "Indonesia", value: "id" }, { label: "中文", value: "zh" }]
+            default: ["en", "id", "zh"]
+            hint: "Languages shown on the site. Content in a disabled language stays in the repo but is not built. The default language always stays on."
           - label: "Navigation Menu (Optional Override)"
             name: "navItems"
             widget: "list"

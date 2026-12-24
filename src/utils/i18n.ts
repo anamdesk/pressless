@@ -10,12 +10,16 @@ export const SUPPORTED = {
 export type Locale = keyof typeof SUPPORTED;
 
 type Config = { i18n?: { locales?: string[]; default_locale?: string } };
+type Settings = { enabledLanguages?: string[] };
 // Build and tests run from the project root; a relative import URL breaks once Astro bundles prerender code into dist/.
 const config = YAML.parse(
   readFileSync(resolve(process.cwd(), 'public/admin/config.yml'), 'utf8')
 ) as Config;
+const settings = JSON.parse(
+  readFileSync(resolve(process.cwd(), 'src/data/settings.json'), 'utf8')
+) as Settings;
 
-export function resolveLocales(raw: Config): { locales: Locale[]; defaultLocale: Locale } {
+export function resolveLocales(raw: Config, enabled?: string[]): { locales: Locale[]; defaultLocale: Locale } {
   const configured = raw.i18n?.locales ?? [];
   const unknown = configured.filter((code) => !(code in SUPPORTED));
   if (unknown.length > 0) {
@@ -39,10 +43,22 @@ export function resolveLocales(raw: Config): { locales: Locale[]; defaultLocale:
       `config.yml i18n.default_locale "${defaultLocale}" must also be listed in i18n.locales.`
     );
   }
-  return { locales: configured as Locale[], defaultLocale: defaultLocale as Locale };
+  if (enabled) {
+    const unknownEnabled = enabled.filter((code) => !(code in SUPPORTED));
+    if (unknownEnabled.length > 0) {
+      throw new Error(
+        `settings.json enabledLanguages has unknown language code(s): ${unknownEnabled.join(', ')}. ` +
+          `Supported: ${Object.keys(SUPPORTED).join(', ')}.`
+      );
+    }
+  }
+  const active = enabled
+    ? configured.filter((code) => code === defaultLocale || enabled.includes(code))
+    : configured;
+  return { locales: active as Locale[], defaultLocale: defaultLocale as Locale };
 }
 
-const { locales, defaultLocale } = resolveLocales(config);
+const { locales, defaultLocale } = resolveLocales(config, settings.enabledLanguages);
 export const LOCALES = locales;
 export const DEFAULT_LOCALE = defaultLocale;
 

@@ -112,7 +112,7 @@ Setelah Cloudflare selesai membangun ulang, muat ulang `/admin` dengan Cmd+Shift
 
 ## Bahasa
 
-Pressless menyertakan bahasa Inggris (`en`), Indonesia (`id`) dan Mandarin (`zh`). Daftarnya ada di `i18n.locales` pada `public/admin/config.yml`. Hapus satu kode untuk menyembunyikan bahasa itu di editor dan di situs, atau tambahkan `zh` kembali untuk mengaktifkan Mandarin; file Markdown-nya tetap di repo dan muncul lagi saat kodenya ditambahkan kembali. Pastikan `i18n.default_locale` ada di daftar.
+Pressless menyertakan bahasa Inggris (`en`), Indonesia (`id`) dan Mandarin (`zh`). Buka **Site Settings → Enabled Languages** di editor dan centang bahasa yang ingin tampil di situs. Konten bahasa yang dimatikan tetap di repo dan muncul lagi saat dicentang kembali. Bahasa Inggris adalah bahasa default dan selalu aktif. Editor menawarkan semua bahasa yang ada di `i18n.locales` pada `public/admin/config.yml`.
 
 ## Jangan simpan rahasia di repo
 

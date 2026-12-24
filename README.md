@@ -58,7 +58,7 @@ After **Deploy to Cloudflare**, set `SITE_URL` to your Worker address and redepl
 | | |
 |---|---|
 | ✍️ **Browser editor** | Write posts, pages and categories, and change site settings at `/admin`. No code needed. |
-| 🌏 **Multilingual** | English, Indonesian and Mandarin, with a language switcher. Turn a language on or off by editing `i18n.locales` in `public/admin/config.yml`; content in a disabled language stays in the repo but is not built. Translated pages, posts and shared tags get `hreflang` tags. |
+| 🌏 **Multilingual** | English, Indonesian and Mandarin, with a language switcher. Turn a language on or off in **Site Settings → Enabled Languages**; content in a disabled language stays in the repo but is not built. Translated pages, posts and shared tags get `hreflang` tags. |
 | 🔎 **SEO, AEO and GEO** | Article and FAQ schema, a Quick Answer field, Open Graph, sitemap, RSS, `robots.txt` and `llms.txt`. |
 | ⚡ **Search** | Full-text search with [Pagefind](https://pagefind.app), built at deploy time. No external service. |
 | 💬 **Comments** | [Giscus](https://giscus.app), powered by GitHub Discussions. |
@@ -147,7 +147,7 @@ To change the look, edit `src/layouts/` and `src/components/`. To change how con
 | Site address | `SITE_URL` environment variable, or `site` in `astro.config.mjs` (Netlify and Vercel are read automatically) |
 | GitHub repo and branch the editor saves to | `backend` in `public/admin/config.yml` |
 | Title, menu, analytics, ads, comments, contact form | **Site Settings** in the editor (saved to `src/data/settings.json`) |
-| Languages | `i18n.locales` and `i18n.default_locale` in `public/admin/config.yml`. Both the editor and the build read this list. Mandarin (`zh`) is already on; remove it to hide it, add it back to turn it on. The site reads supported language names and date formats from `src/utils/i18n.ts`. |
+| Languages | **Site Settings → Enabled Languages** switches each language on or off on the site (saved to `src/data/settings.json`). `i18n.locales` and `i18n.default_locale` in `public/admin/config.yml` list the languages the editor offers and the site builds; the default language is always on. Language names, date formats and date codes live in `src/utils/i18n.ts`. |
 
 ## AI features in the editor
 
