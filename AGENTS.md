@@ -49,6 +49,7 @@ If another section of this file contradicts these rules, these rules win.
 |---|---|
 | `src/utils/i18n.ts` | Core: languages, `parseEntryId` (entry id → `{ lang, slug }`), `localePrefix`, alternates (`collectAlternates`, `collectTagAlternates`, `hreflangLinks`) and `tagPath` |
 | `src/utils/site-url.ts` | Core: picks the site address from `SITE_URL` or Netlify/Vercel environment variables (used by `astro.config.mjs`) |
+| `src/utils/editor-backend.ts` | Core: after a build, points the published editor (`dist/admin/config.yml`) at the GitHub repo it was built from. Clone URLs can hold a token: never log or publish them |
 | `src/utils/posts.ts` | Core: `getLivePosts(lang?)`, reads live posts from Astro content |
 | `src/utils/post-rules.ts` | Core: `isLive` and `livePosts` publish rules and newest-first order |
 | `src/utils/site-nav.ts` | Core: `getSiteNav(lang)`, menu and category links for the layout; `getCategoryLink`, name and address of a post's category |

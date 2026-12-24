@@ -6,9 +6,15 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ## [Unreleased]
 
+### Added
+- The editor finds your GitHub repo by itself: each build points `/admin` to the repo it was built from and leaves out the demo's sign-in helper. You no longer edit `public/admin/config.yml` to set up a new site. Values you set yourself stay as they are.
+
 ### Changed
-- The README lists the free plan limits of Cloudflare Pages, Netlify and GitHub Pages, and says to point the editor to your own repo after using a deploy button.
+- The README lists the free plan limits of Cloudflare Pages, Netlify and GitHub Pages.
 - The README no longer presents FAQ schema and `llms.txt` as SEO features: Google stopped showing FAQ rich results in May 2026 and does not use `llms.txt`. Both still work as before.
+
+### How to upgrade
+- Nothing to do if your editor already saves to your own repo. To get the automatic setup, copy `src/utils/editor-backend.ts` and add `editorBackend()` to `integrations` in `astro.config.mjs`.
 
 ## [0.4.0] - 2026-12-24
 

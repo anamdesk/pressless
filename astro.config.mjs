@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { editorBackend } from './src/utils/editor-backend.ts';
 import { siteUrl } from './src/utils/site-url.ts';
 import { DEFAULT_LOCALE, LOCALES, SUPPORTED } from './src/utils/i18n.ts';
 
@@ -20,5 +21,6 @@ export default defineConfig({
         locales: Object.fromEntries(LOCALES.map((lang) => [lang, SUPPORTED[lang].dateLocale])),
       },
     }),
+    editorBackend(),
   ],
 });

@@ -10,12 +10,11 @@ Panduan ini membawamu dari nol sampai punya situs online yang bisa langsung ditu
 2. Beri nama, misalnya `blog-saya`, dan pilih **Public**.
 3. Klik **Create repository**.
 
-## 2. Arahkan editor ke salinanmu
+## 2. Editor menemukan salinanmu sendiri
 
-1. Di repo barumu, buka `public/admin/config.yml`, lalu klik ikon pensil.
-2. Ganti `repo: anamdesk/pressless` menjadi `repo: USERNAME-KAMU/NAMA-REPO`.
-3. Hapus baris `base_url:` beserta komentar di atasnya. Alamat itu milik situs demo. Kalau mau, kamu bisa menambahkan alamatmu sendiri di langkah 6.
-4. Klik **Commit changes**.
+Tidak ada yang perlu diedit di sini. Setiap build mengarahkan editor ke repo GitHub asalnya.
+
+Untuk memeriksanya setelah langkah 3, buka `https://SITUS-KAMU/admin/config.yml` dan lihat baris `repo:`. Isinya harus `USERNAME-KAMU/NAMA-REPO`. Kalau masih `anamdesk/pressless`, buka `public/admin/config.yml` di repo-mu, klik ikon pensil, ubah baris `repo:` itu sendiri, lalu klik **Commit changes**.
 
 ## 3. Deploy di Cloudflare
 
@@ -102,7 +101,7 @@ Langkah ini menambahkan tombol **Sign In with GitHub**, jadi kamu tidak perlu me
    | `ALLOWED_DOMAINS` | alamat situsmu tanpa `https://`, misalnya `blog-saya.pages.dev` | Text |
 
    Lalu klik **Deploy**.
-4. **Beri tahu editor alamat layanan login.** Di `public/admin/config.yml`, tambahkan baris ini di bawah `backend:`, lalu commit:
+4. **Beri tahu editor alamat layanan login.** Di `public/admin/config.yml`, ganti baris `base_url:` milik demo di bawah `backend:` dengan alamat layanan login-mu (tambahkan kalau barisnya tidak ada), lalu commit:
 
    ```yaml
    base_url: https://sveltia-cms-auth.SUBDOMAIN-KAMU.workers.dev
@@ -125,6 +124,7 @@ Jangan pernah menaruh client secret atau token di file dalam repo, termasuk `.en
 | Build gagal dengan "Pagefind was not able to build an index" | Pastikan build command-mu `npm run build` dan folder output-nya `dist`. Jangan jalankan `npx astro add cloudflare`; Pressless itu statis dan memakai `wrangler.jsonc` bawaan. |
 | Link, sitemap atau RSS masih mengarah ke `pressless.pages.dev` | Isi `SITE_URL` (langkah 4) atau ubah `site` di `astro.config.mjs`, lalu deploy ulang. |
 | Link mengarah ke nama lama setelah situs diganti nama atau diberi domain | Alamat ditulis saat build. Perbarui `SITE_URL` bila kamu mengisinya, lalu deploy ulang. |
+| Editor menampilkan artikel demo, atau mencoba menyimpan ke `anamdesk/pressless` | Repo-mu tidak terdeteksi. Isi sendiri baris `repo:` (langkah 2). |
 | Sign In with GitHub membuka `api.netlify.com` | `base_url` belum ada di `config.yml`, atau perubahannya belum tayang. Cek langkah 6.4, tunggu build selesai, lalu muat ulang dengan Cmd+Shift+R. |
 | Jendela login menampilkan "GitHub App client ID or secret is not configured" | Variabel layanan login belum diisi, atau sudah diisi tapi belum klik **Deploy**. Ulangi langkah 6.3. |
 | GitHub bilang redirect URI tidak valid | Redirect URI di GitHub App harus diakhiri `/callback`. |

@@ -29,7 +29,7 @@ A fast, multilingual blog you edit in the browser. Your posts live as Markdown i
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/anamdesk/pressless)
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/anamdesk/pressless)
 
-After any of these buttons, point the editor to your own repo ([step 2](#quick-start-no-coding-needed)); until then it still points to the demo.<br>On Cloudflare, also set `SITE_URL` to your site address and redeploy (step 4); Cloudflare does not set it for you.
+On Cloudflare, also set `SITE_URL` to your site address and redeploy ([step 4](#quick-start-no-coding-needed)); Cloudflare does not set it for you.
 
 <br>
 
@@ -73,7 +73,7 @@ After any of these buttons, point the editor to your own repo ([step 2](#quick-s
 First time? Follow the step-by-step guide for Cloudflare and GitHub: [English](docs/setup-cloudflare.md) · [Bahasa Indonesia](docs/setup-cloudflare.id.md). It covers the traps below in detail.
 
 1. **Make your copy.** Click **Use this template** on GitHub (or fork this repo). You can also run `npm create astro@latest -- --template anamdesk/pressless` locally, or use the **Deploy to Netlify**, **Deploy with Vercel** or **Deploy to Cloudflare** button above.
-2. **Point the editor to your repo.** In your new repo, open `public/admin/config.yml`, click the pencil icon, and change `repo: anamdesk/pressless` to `repo: YOUR-USERNAME/YOUR-REPO`. Delete the `base_url:` line and the comment above it; that address belongs to the demo site, and you will add your own in the [Sign In with GitHub](#sign-in-with-github-optional) steps if you want it. Then commit the change.
+2. **The editor finds your repo by itself.** Each build points the editor to the GitHub repo it was built from, so there is nothing to edit. To check, open `https://YOUR-SITE/admin/config.yml` after step 3 and look at the `repo:` line. If it still says `anamdesk/pressless`, set `repo: YOUR-USERNAME/YOUR-REPO` in `public/admin/config.yml` and commit.
 3. **Deploy to Cloudflare.** In the Cloudflare dashboard, open **Workers & Pages → Create**, click the small link **Looking to deploy Pages? Get started** at the bottom, choose **Import an existing Git repository**, pick your repo, and use:
    - Framework preset: **Astro**
    - Build command: `npm run build`
@@ -99,7 +99,7 @@ Signing in with GitHub avoids pasting a token. It needs a small free helper work
 1. **Deploy the sign-in helper.** Open [the sveltia-cms-auth deploy link](https://deploy.workers.cloudflare.com/?url=https://github.com/sveltia/sveltia-cms-auth), keep the project name `sveltia-cms-auth`, and click **Deploy**. Copy its address, for example `https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev`.
 2. **Create a GitHub App.** Open [this pre-filled form](https://github.com/settings/apps/new?name=Sveltia+CMS+Auth&url=https://github.com/sveltia/sveltia-cms-auth&webhook_active=false&contents=write&pull_requests=write). Give it any unique name. Set **Redirect URI** to your helper address followed by `/callback` (without `/callback`, sign-in fails), and keep **Contents** and **Pull requests** at *Read and write*. Click **Create GitHub App**, copy the **Client ID**, click **Generate a new client secret**, copy the secret, then open **Install App → Install** and install it on your blog repository. Check that the App now shows at [github.com/settings/installations](https://github.com/settings/installations): if it is only created and not installed, signing in works but saving fails with "Resource not accessible by integration".
 3. **Fill in the helper settings.** In Cloudflare, open **Workers & Pages → sveltia-cms-auth → Settings → Variables and Secrets** and add `GITHUB_CLIENT_ID` (Text), `GITHUB_CLIENT_SECRET` (Secret), and `ALLOWED_DOMAINS` (Text: your site's host without `https://`, for example `my-blog.pages.dev`). Click **Deploy**.
-4. **Tell the editor about the helper.** Add this under `backend:` in `public/admin/config.yml` and commit:
+4. **Tell the editor about the helper.** In `public/admin/config.yml`, replace the demo's `base_url:` line under `backend:` with your helper address (add the line if it is missing) and commit:
 
    ```yaml
    base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
@@ -153,7 +153,7 @@ To change colors, corner radius or the font, edit the variables at the top of `s
 | What | Where |
 |---|---|
 | Site address | `SITE_URL` environment variable, or `site` in `astro.config.mjs` (Netlify and Vercel are read automatically) |
-| GitHub repo and branch the editor saves to | `backend` in `public/admin/config.yml` |
+| GitHub repo and branch the editor saves to | Detected from your GitHub repo at build time, on the `main` branch. To set them yourself, edit `backend` in `public/admin/config.yml`. |
 | Title, menu, analytics, ads, comments, contact form | **Site Settings** in the editor (saved to `src/data/settings.json`) |
 | Admin button in the menu | **Site Settings → Show Admin Link**. When off, open the editor at `/admin`. |
 | Languages | **Site Settings → Enabled Languages** switches each language on or off on the site (saved to `src/data/settings.json`). `i18n.locales` and `i18n.default_locale` in `public/admin/config.yml` list the languages the editor offers and the site builds; the default language is always on. Language names, date formats and date codes live in `src/utils/i18n.ts`. |
