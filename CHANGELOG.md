@@ -14,7 +14,7 @@ All notable changes to Pressless are listed here. Versions follow [Semantic Vers
 
 ### Changed
 - The editor is easier to find your way in: Site Settings is a list of five parts, each with a line that says what is inside, instead of one long page. The menu has icons, and the accent color is Pressless Blue.
-- Posts in the editor have the tabs **Write**, **Publish** and **SEO & FAQ**, with plainer field names, such as **Quick Answer**. Your content and settings are not changed; the first save can change the order of lines in `src/data/settings.json`.
+- Posts in the editor have two tabs: **Write** holds everything readers see in the post, **Publish** holds the status, dates, category, tags and search description. Field names are plainer, such as **Quick Answer** and **Menu Links**. Your content and settings are not changed; the first save can change the order of lines in the saved file.
 - Signing in is shorter: the guides link to a GitHub page where the token's name, 90-day expiration and permission are already filled in. You only pick your repository.
 - A new site shows only **Sign In Using Access Token** until you set up your own sign-in helper. Before, it also showed a **Sign In with GitHub** button that could not work yet.
 - The README lists the free plan limits of Cloudflare Pages, Netlify and GitHub Pages.

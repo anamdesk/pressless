@@ -44,7 +44,20 @@ collections:
         fields:
           - { label: "Title", name: "title", widget: "string", i18n: true }
           - { label: "Featured Image", name: "thumbnail", widget: "image", required: false, i18n: duplicate }
+          - label: "Quick Answer"
+            name: "directAnswer"
+            widget: "text"
+            required: false
+            i18n: true
           - { label: "Content", name: "body", widget: "markdown", i18n: true }
+          - label: "FAQ"
+            name: "faqs"
+            widget: "list"
+            required: false
+            i18n: true
+            fields:
+              - { label: "Question", name: "question", widget: "string" }
+              - { label: "Answer", name: "answer", widget: "text" }
       - name: publish_tab
         label: Publish
         fields:
@@ -62,23 +75,7 @@ collections:
             required: false
             i18n: duplicate
           - { label: "Tags", name: "tags", widget: "list", required: false, i18n: true }
-      - name: seo_aeo_tab
-        label: SEO & FAQ
-        fields:
           - { label: "Search Description", name: "description", widget: "text", required: false, i18n: true, hint: "One or two sentences that can show in search results, link previews and your post list. If empty, the Quick Answer is used." }
-          - label: "Quick Answer"
-            name: "directAnswer"
-            widget: "text"
-            required: false
-            i18n: true
-          - label: "FAQ"
-            name: "faqs"
-            widget: "list"
-            required: false
-            i18n: true
-            fields:
-              - { label: "Question", name: "question", widget: "string" }
-              - { label: "Answer", name: "answer", widget: "text" }
 
   - name: categories
     label: Categories
@@ -128,12 +125,12 @@ collections:
             pattern: ['^(https?://[^\s/]+\.[^\s/]+/?)?$', "Enter the full address, for example https://blog.example.com"]
             hint: "The address visitors use, for example https://blog.example.com. Fill it in on Cloudflare Workers or when you use your own domain. On Cloudflare Pages, Netlify and Vercel it is found by itself."
           - { label: "Site Logo", name: "logo", widget: "image", required: false }
-          - { label: "Default Social Share Image (OG Image)", name: "defaultOgImage", widget: "image", required: false }
+          - { label: "Share Image", name: "defaultOgImage", widget: "image", required: false }
           - { label: "Posts Per Page", name: "postsPerPage", widget: "number", value_type: "int", min: 1, max: 50, default: 5 }
           - { label: "Footer Copyright Text", name: "footerText", widget: "string", default: "© 2026 All Rights Reserved" }
       - name: menu
         label: Languages & Menu
-        summary: "**Languages & Menu:** languages, menu links, Admin button, social media"
+        summary: "**Languages & Menu:** languages, menu links, Admin link, social media"
         file: src/data/settings.json
         fields:
           - label: "Enabled Languages"
@@ -144,7 +141,7 @@ collections:
             default: ["en", "id", "zh"]
             hint: "Languages shown on the site. Content in a disabled language stays in the repo but is not built. The default language always stays on."
           - { label: "Show Admin Link", name: "showAdminLink", widget: "boolean", default: true, required: false, hint: "Show the Admin button in the menu to every visitor. When off, open the editor at /admin." }
-          - label: "Navigation Menu (Optional Override)"
+          - label: "Menu Links"
             name: "navItems"
             widget: "list"
             required: false
@@ -166,7 +163,7 @@ collections:
         summary: "**Contact & Comments:** contact form, comments"
         file: src/data/settings.json
         fields:
-          - { label: "Web3Forms Access Key (Contact Page)", name: "web3formsKey", widget: "string", required: false }
+          - { label: "Contact Form Key (Web3Forms)", name: "web3formsKey", widget: "string", required: false }
           - { label: "Enable Comments (Giscus)", name: "enableComments", widget: "boolean", default: false }
           - { label: "Giscus Repo", name: "giscusRepo", widget: "string", required: false, default: "anamdesk/pressless" }
           - { label: "Giscus Repo ID", name: "giscusRepoId", widget: "string", required: false }
