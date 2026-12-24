@@ -111,7 +111,7 @@ Signing in with GitHub avoids pasting a token. It needs a small free helper work
 
 ## Local development
 
-You need [Node.js](https://nodejs.org) 22 or newer.
+You need [Node.js](https://nodejs.org) 22.23.4 or newer.
 
 ```sh
 npm install

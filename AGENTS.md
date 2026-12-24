@@ -53,6 +53,7 @@ If another section of this file contradicts these rules, these rules win.
 | `src/utils/posts.ts` | Core: `getLivePosts(lang?)`, reads live posts from Astro content |
 | `src/utils/post-rules.ts` | Core: `isLive` and `livePosts` publish rules and newest-first order |
 | `src/utils/site-nav.ts` | Core: `getSiteNav(lang)`, menu and category links for the layout; `getCategoryLink`, name and address of a post's category |
+| `src/utils/route-paths.ts` | Core: `getTagPaths` and `getCategoryPaths`, the pages to build for tags and categories in a language |
 | `src/utils/related-posts.ts` | Core: `relatedPosts`, posts that share a category or tag |
 | `src/utils/post-schema.ts` | Core: `postSchemas`, Article and FAQ JSON-LD for a post |
 | `src/content.config.ts` | Core: content collection setup (posts, pages, categories) |
@@ -79,7 +80,7 @@ npm run build    # build + search index
 ## Recipes
 
 - **Add a field to posts, pages or categories:** update `src/content-schemas.ts` and `public/admin/config.yml` (same `name`, and set `i18n: true` or `i18n: duplicate`), then use it in the theme. The schema sync test fails if the two sides differ.
-- **Add a site setting:** add it to `src/data/settings.json` (empty or default value), to the `settings` collection in `public/admin/config.yml`, and use it via `import settings from '.../data/settings.json'`. The schema sync test fails if the two sides differ.
+- **Add a site setting:** add it to `src/data/settings.json` (empty or default value), to the part it belongs to in the `settings` collection in `public/admin/config.yml` (General, Languages & Menu, Contact & Comments, Analytics & Ads or Custom Code; update that part's `summary` if it no longer covers what is inside), and use it via `import settings from '.../data/settings.json'`. The schema sync test fails if the two sides differ.
 - **Add an optional feature:** gate it behind a boolean setting, like `enableComments`.
 - **Add reader-facing text:** add it to `src/utils/labels.ts` for every language in `SUPPORTED` (`en`, `id`, `zh`). Routes live once under `src/pages/[...lang]/` and pick labels by `lang`.
 - **Translate a page or post:** give the files in each language folder the same slug (`en/foo.md` ↔ `id/foo.md` ↔ `zh/foo.md`). Only these pairs get `hreflang` tags and a direct language-switcher link.

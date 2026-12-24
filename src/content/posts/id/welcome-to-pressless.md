@@ -10,8 +10,8 @@ tags:
 description: Pos pertamamu di Pressless. Kenali apa saja yang bisa dilakukan dari editor.
 directAnswer: Dengan Pressless kamu bisa menerbitkan apa saja tanpa merawat server atau database. Tulis di editor /admin, simpan sebagai Markdown di Git, dan situs tampil sebagai halaman statis yang cepat.
 faqs:
-  - question: Bagaimana cara mengedit konten di situs ini?
-    answer: Buka /admin/index.html di browser Chromium lalu pilih repositori lokal atau login melalui GitHub.
+  - question: Bagaimana cara menulis artikel baru?
+    answer: Buka /admin, masuk, lalu klik New Post. Setelah disimpan, perubahan tayang begitu situs selesai dibangun ulang.
 ---
 
 Selamat datang di **Pressless**: terbitkan apa saja, tanpa perlu merawat apa pun. Ini artikel contoh, jadi silakan ubah atau hapus dari editor di `/admin`.
